@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Rounded', 'SF Pro Display', 'Inter', sans-serif">
+  <rect width="960" height="620" fill="#14161B"/>
+
+  <text x="250" y="38" fill="#C4F36B" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1.2">DARK THEME WIDGETS (OLED)</text>
+  <text x="710" y="38" fill="#E5E7EB" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1.2">LIGHT THEME WIDGETS</text>
+
+  <!-- ==================== DARK MEDIUM WIDGET ==================== -->
+  <g transform="translate(72, 62)">
+    <rect width="356" height="170" rx="26" fill="#08090B" stroke="#2E313A" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#8E8E93" font-size="11" font-weight="700" letter-spacing="0.8">TODAY · WED 9 DEC</text>
+    <rect x="284" y="18" width="52" height="22" rx="11" fill="#C4F36B" fill-opacity="0.18"/>
+    <text x="310" y="33" fill="#C4F36B" font-size="12" font-weight="700" text-anchor="middle">60%</text>
+
+    <g transform="translate(18, 50)">
+      <rect width="154" height="48" rx="13" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+      <circle cx="22" cy="24" r="10" fill="#C4F36B"/>
+      <path d="M18 24 L21 27 L27 21" fill="none" stroke="#08090B" stroke-width="2" stroke-linecap="round"/>
+      <text x="40" y="28" fill="#FFFFFF" font-size="13" font-weight="600">Workout</text>
+    </g>
+    <g transform="translate(184, 50)">
+      <rect width="154" height="48" rx="13" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+      <circle cx="22" cy="24" r="10" fill="#C4F36B"/>
+      <path d="M18 24 L21 27 L27 21" fill="none" stroke="#08090B" stroke-width="2" stroke-linecap="round"/>
+      <text x="40" y="28" fill="#FFFFFF" font-size="13" font-weight="600">Read book</text>
+    </g>
+    <g transform="translate(18, 108)">
+      <rect width="154" height="48" rx="13" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+      <circle cx="22" cy="24" r="10" fill="#C4F36B"/>
+      <path d="M18 24 L21 27 L27 21" fill="none" stroke="#08090B" stroke-width="2" stroke-linecap="round"/>
+      <text x="40" y="28" fill="#FFFFFF" font-size="13" font-weight="600">Japanese</text>
+    </g>
+    <g transform="translate(184, 108)">
+      <rect width="154" height="48" rx="13" fill="#24272D" stroke="#383C47" stroke-width="1"/>
+      <circle cx="22" cy="24" r="10" fill="none" stroke="#6B7280" stroke-width="1.8"/>
+      <text x="40" y="28" fill="#FFFFFF" font-size="13" font-weight="600">Evening walk</text>
+    </g>
+  </g>
+
+  <!-- ==================== LIGHT MEDIUM WIDGET ==================== -->
+  <g transform="translate(532, 62)">
+    <rect width="356" height="170" rx="26" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#6B7280" font-size="11" font-weight="700" letter-spacing="0.8">TODAY · WED 9 DEC</text>
+    <rect x="284" y="18" width="52" height="22" rx="11" fill="#5B8F00" fill-opacity="0.14"/>
+    <text x="310" y="33" fill="#4D7C0F" font-size="12" font-weight="700" text-anchor="middle">60%</text>
+
+    <g transform="translate(18, 50)">
+      <rect width="154" height="48" rx="13" fill="#F6F6F6" stroke="#ECF0F4" stroke-width="1"/>
+      <circle cx="22" cy="24" r="10" fill="#5B8F00"/>
+      <path d="M18 24 L21 27 L27 21" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+      <text x="40" y="28" fill="#010101" font-size="13" font-weight="600">Workout</text>
+    </g>
+    <g transform="translate(184, 50)">
+      <rect width="154" height="48" rx="13" fill="#F6F6F6" stroke="#ECF0F4" stroke-width="1"/>
+      <circle cx="22" cy="24" r="10" fill="#5B8F00"/>
+      <path d="M18 24 L21 27 L27 21" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+      <text x="40" y="28" fill="#010101" font-size="13" font-weight="600">Read book</text>
+    </g>
+    <g transform="translate(18, 108)">
+      <rect width="154" height="48" rx="13" fill="#F6F6F6" stroke="#ECF0F4" stroke-width="1"/>
+      <circle cx="22" cy="24" r="10" fill="#5B8F00"/>
+      <path d="M18 24 L21 27 L27 21" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+      <text x="40" y="28" fill="#010101" font-size="13" font-weight="600">Japanese</text>
+    </g>
+    <g transform="translate(184, 108)">
+      <rect width="154" height="48" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <circle cx="22" cy="24" r="10" fill="none" stroke="#9CA3AF" stroke-width="1.8"/>
+      <text x="40" y="28" fill="#010101" font-size="13" font-weight="600">Evening walk</text>
+    </g>
+  </g>
+
+  <!-- ==================== DARK LARGE WIDGET ==================== -->
+  <g transform="translate(72, 256)">
+    <rect width="356" height="330" rx="28" fill="#08090B" stroke="#2E313A" stroke-width="1.5"/>
+    <text x="22" y="34" fill="#8E8E93" font-size="11" font-weight="700" letter-spacing="0.8">THIS WEEK</text>
+    <text x="334" y="34" fill="#C4F36B" font-size="12" font-weight="700" text-anchor="end">82% · 12d streak</text>
+
+    <g transform="translate(22, 48)">
+      <text x="16" y="12" fill="#6B7280" font-size="10.5" font-weight="700" text-anchor="middle">M</text>
+      <circle cx="16" cy="29" r="10" fill="#C4F36B"/>
+      <text x="64" y="12" fill="#6B7280" font-size="10.5" font-weight="700" text-anchor="middle">T</text>
+      <circle cx="64" cy="29" r="10" fill="#C4F36B"/>
+      <text x="112" y="12" fill="#FFFFFF" font-size="10.5" font-weight="700" text-anchor="middle">W</text>
+      <circle cx="112" cy="29" r="10" fill="none" stroke="#C4F36B" stroke-width="2.4"/>
+      <text x="160" y="12" fill="#6B7280" font-size="10.5" font-weight="700" text-anchor="middle">T</text>
+      <circle cx="160" cy="29" r="10" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+      <text x="208" y="12" fill="#6B7280" font-size="10.5" font-weight="700" text-anchor="middle">F</text>
+      <circle cx="208" cy="29" r="10" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+      <text x="256" y="12" fill="#6B7280" font-size="10.5" font-weight="700" text-anchor="middle">S</text>
+      <circle cx="256" cy="29" r="10" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+      <text x="304" y="12" fill="#6B7280" font-size="10.5" font-weight="700" text-anchor="middle">S</text>
+      <circle cx="304" cy="29" r="10" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+    </g>
+
+    <line x1="22" y1="102" x2="334" y2="102" stroke="#24272D" stroke-width="1"/>
+    <text x="22" y="124" fill="#8E8E93" font-size="11" font-weight="700" letter-spacing="0.8">TODAY · 3 OF 5</text>
+
+    <g transform="translate(20, 136)">
+      <rect width="316" height="36" rx="10" fill="#16181D"/>
+      <circle cx="20" cy="18" r="8" fill="#C4F36B"/>
+      <text x="38" y="22" fill="#FFFFFF" font-size="13" font-weight="600">Morning workout</text>
+      <text x="302" y="22" fill="#8E8E93" font-size="12" text-anchor="end">45 min</text>
+    </g>
+    <g transform="translate(20, 178)">
+      <rect width="316" height="36" rx="10" fill="#16181D"/>
+      <circle cx="20" cy="18" r="8" fill="#C4F36B"/>
+      <text x="38" y="22" fill="#FFFFFF" font-size="13" font-weight="600">Read a book</text>
+      <text x="302" y="22" fill="#8E8E93" font-size="12" text-anchor="end">20 min</text>
+    </g>
+    <g transform="translate(20, 220)">
+      <rect width="316" height="36" rx="10" fill="#24272D"/>
+      <circle cx="20" cy="18" r="8" fill="none" stroke="#C4F36B" stroke-width="1.6"/>
+      <text x="38" y="22" fill="#FFFFFF" font-size="13" font-weight="600">Drink 3L water</text>
+      <text x="302" y="22" fill="#C4F36B" font-size="12" font-weight="700" text-anchor="end">1.5 / 3L</text>
+    </g>
+    <g transform="translate(20, 262)">
+      <rect width="316" height="36" rx="10" fill="#16181D"/>
+      <circle cx="20" cy="18" r="8" fill="none" stroke="#6B7280" stroke-width="1.6"/>
+      <text x="38" y="22" fill="#FFFFFF" font-size="13" font-weight="600">Evening walk</text>
+      <text x="302" y="22" fill="#8E8E93" font-size="12" text-anchor="end">30 min</text>
+    </g>
+  </g>
+
+  <!-- ==================== LIGHT LARGE WIDGET ==================== -->
+  <g transform="translate(532, 256)">
+    <rect width="356" height="330" rx="28" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+    <text x="22" y="34" fill="#6B7280" font-size="11" font-weight="700" letter-spacing="0.8">THIS WEEK</text>
+    <text x="334" y="34" fill="#4D7C0F" font-size="12" font-weight="700" text-anchor="end">82% · 12d streak</text>
+
+    <g transform="translate(22, 48)">
+      <text x="16" y="12" fill="#6B7280" font-size="10.5" font-weight="700" text-anchor="middle">M</text>
+      <circle cx="16" cy="29" r="10" fill="#5B8F00"/>
+      <text x="64" y="12" fill="#6B7280" font-size="10.5" font-weight="700" text-anchor="middle">T</text>
+      <circle cx="64" cy="29" r="10" fill="#5B8F00"/>
+      <text x="112" y="12" fill="#010101" font-size="10.5" font-weight="700" text-anchor="middle">W</text>
+      <circle cx="112" cy="29" r="10" fill="none" stroke="#5B8F00" stroke-width="2.4"/>
+      <text x="160" y="12" fill="#6B7280" font-size="10.5" font-weight="700" text-anchor="middle">T</text>
+      <circle cx="160" cy="29" r="10" fill="#F6F6F6" stroke="#E5E7EB" stroke-width="1"/>
+      <text x="208" y="12" fill="#6B7280" font-size="10.5" font-weight="700" text-anchor="middle">F</text>
+      <circle cx="208" cy="29" r="10" fill="#F6F6F6" stroke="#E5E7EB" stroke-width="1"/>
+      <text x="256" y="12" fill="#6B7280" font-size="10.5" font-weight="700" text-anchor="middle">S</text>
+      <circle cx="256" cy="29" r="10" fill="#F6F6F6" stroke="#E5E7EB" stroke-width="1"/>
+      <text x="304" y="12" fill="#6B7280" font-size="10.5" font-weight="700" text-anchor="middle">S</text>
+      <circle cx="304" cy="29" r="10" fill="#F6F6F6" stroke="#E5E7EB" stroke-width="1"/>
+    </g>
+
+    <line x1="22" y1="102" x2="334" y2="102" stroke="#ECF0F4" stroke-width="1"/>
+    <text x="22" y="124" fill="#6B7280" font-size="11" font-weight="700" letter-spacing="0.8">TODAY · 3 OF 5</text>
+
+    <g transform="translate(20, 136)">
+      <rect width="316" height="36" rx="10" fill="#F6F6F6"/>
+      <circle cx="20" cy="18" r="8" fill="#5B8F00"/>
+      <text x="38" y="22" fill="#010101" font-size="13" font-weight="600">Morning workout</text>
+      <text x="302" y="22" fill="#6B7280" font-size="12" text-anchor="end">45 min</text>
+    </g>
+    <g transform="translate(20, 178)">
+      <rect width="316" height="36" rx="10" fill="#F6F6F6"/>
+      <circle cx="20" cy="18" r="8" fill="#5B8F00"/>
+      <text x="38" y="22" fill="#010101" font-size="13" font-weight="600">Read a book</text>
+      <text x="302" y="22" fill="#6B7280" font-size="12" text-anchor="end">20 min</text>
+    </g>
+    <g transform="translate(20, 220)">
+      <rect width="316" height="36" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+      <circle cx="20" cy="18" r="8" fill="none" stroke="#5B8F00" stroke-width="1.6"/>
+      <text x="38" y="22" fill="#010101" font-size="13" font-weight="600">Drink 3L water</text>
+      <text x="302" y="22" fill="#4D7C0F" font-size="12" font-weight="700" text-anchor="end">1.5 / 3L</text>
+    </g>
+    <g transform="translate(20, 262)">
+      <rect width="316" height="36" rx="10" fill="#F6F6F6"/>
+      <circle cx="20" cy="18" r="8" fill="none" stroke="#9CA3AF" stroke-width="1.6"/>
+      <text x="38" y="22" fill="#010101" font-size="13" font-weight="600">Evening walk</text>
+      <text x="302" y="22" fill="#6B7280" font-size="12" text-anchor="end">30 min</text>
+    </g>
+  </g>
+</svg>

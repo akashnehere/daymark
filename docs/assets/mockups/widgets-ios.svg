@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Rounded', 'SF Pro Display', 'Inter', sans-serif">
+  <rect width="1120" height="680" fill="#0D0F13"/>
+
+  <!-- Section Headers -->
+  <text x="210" y="40" fill="#9CA3AF" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1.2">LOCK SCREEN WIDGETS (WIDGETKIT)</text>
+  <text x="770" y="40" fill="#9CA3AF" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1.2">HOME SCREEN WIDGETS (INTERACTIVE APP INTENTS)</text>
+
+  <!-- ==================== LOCK SCREEN PREVIEW PANEL ==================== -->
+  <rect x="40" y="60" width="340" height="570" rx="44" fill="#08090B" stroke="#2E313A" stroke-width="2"/>
+  <text x="210" y="120" fill="#9CA3AF" font-size="14" font-weight="600" text-anchor="middle">Wednesday, 9 December</text>
+  <text x="210" y="192" fill="#F5F7FA" font-size="64" font-weight="700" text-anchor="middle">9:41</text>
+
+  <!-- Lock Screen Circular -->
+  <g transform="translate(86, 250)">
+    <circle cx="0" cy="0" r="32" fill="#16181D" fill-opacity="0.85"/>
+    <circle cx="0" cy="0" r="26" fill="none" stroke="#2E313A" stroke-width="5"/>
+    <circle cx="0" cy="0" r="26" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-dasharray="98 163" transform="rotate(-90)"/>
+    <text x="0" y="3" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">60%</text>
+    <text x="0" y="15" fill="#9CA3AF" font-size="8.5" font-weight="600" text-anchor="middle">3/5</text>
+  </g>
+
+  <!-- Lock Screen Rectangular -->
+  <g transform="translate(136, 218)">
+    <rect width="206" height="64" rx="14" fill="#16181D" fill-opacity="0.85"/>
+    <text x="14" y="19" fill="#9CA3AF" font-size="9.5" font-weight="700" letter-spacing="0.8">DAYMARK · TODAY</text>
+    <text x="14" y="36" fill="#FFFFFF" font-size="12" font-weight="600">• Water · 1.5 / 3L</text>
+    <text x="14" y="52" fill="#D1D5DB" font-size="11.5">• Evening walk · 30 min</text>
+  </g>
+
+  <text x="210" y="330" fill="#6B7280" font-size="11.5" text-anchor="middle">Tap opens DAYMARK Today</text>
+
+  <!-- iOS 18 ControlWidget Preview -->
+  <g transform="translate(68, 520)">
+    <circle cx="24" cy="24" r="24" fill="#24272D" stroke="#383C47" stroke-width="1"/>
+    <path d="M16 24 L22 30 L33 18" fill="none" stroke="#C4F36B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="64" y="21" fill="#FFFFFF" font-size="13" font-weight="600">Control Center / Lock Corner</text>
+    <text x="64" y="38" fill="#8E8E93" font-size="11.5">QuickCheckInControl (iOS 18+)</text>
+  </g>
+
+  <!-- ==================== HOME SCREEN MEDIUM WIDGET ==================== -->
+  <g transform="translate(430, 60)">
+    <text x="0" y="-6" fill="#6B7280" font-size="11" font-weight="600">systemMedium (Interactive AppIntents)</text>
+    <rect x="0" y="8" width="356" height="170" rx="26" fill="#08090B" stroke="#2E313A" stroke-width="1.5"/>
+
+    <text x="20" y="36" fill="#8E8E93" font-size="11" font-weight="700" letter-spacing="0.8">TODAY · WED 9 DEC</text>
+    <rect x="284" y="20" width="52" height="22" rx="11" fill="#C4F36B" fill-opacity="0.18"/>
+    <text x="310" y="35" fill="#C4F36B" font-size="12" font-weight="700" text-anchor="middle">60%</text>
+
+    <!-- 2x2 Interactive Habit Tiles -->
+    <g transform="translate(18, 52)">
+      <rect width="154" height="50" rx="13" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+      <circle cx="22" cy="25" r="10" fill="#C4F36B"/>
+      <path d="M18 25 L21 28 L27 22" fill="none" stroke="#08090B" stroke-width="2" stroke-linecap="round"/>
+      <text x="40" y="29" fill="#FFFFFF" font-size="13" font-weight="600">Workout</text>
+    </g>
+    <g transform="translate(184, 52)">
+      <rect width="154" height="50" rx="13" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+      <circle cx="22" cy="25" r="10" fill="#C4F36B"/>
+      <path d="M18 25 L21 28 L27 22" fill="none" stroke="#08090B" stroke-width="2" stroke-linecap="round"/>
+      <text x="40" y="29" fill="#FFFFFF" font-size="13" font-weight="600">Read book</text>
+    </g>
+    <g transform="translate(18, 112)">
+      <rect width="154" height="50" rx="13" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+      <circle cx="22" cy="25" r="10" fill="#C4F36B"/>
+      <path d="M18 25 L21 28 L27 22" fill="none" stroke="#08090B" stroke-width="2" stroke-linecap="round"/>
+      <text x="40" y="29" fill="#FFFFFF" font-size="13" font-weight="600">Japanese</text>
+    </g>
+    <g transform="translate(184, 112)">
+      <rect width="154" height="50" rx="13" fill="#24272D" stroke="#383C47" stroke-width="1"/>
+      <circle cx="22" cy="25" r="10" fill="none" stroke="#6B7280" stroke-width="1.8"/>
+      <text x="40" y="29" fill="#FFFFFF" font-size="13" font-weight="600">Evening walk</text>
+    </g>
+  </g>
+
+  <!-- ==================== HOME SCREEN LARGE WIDGET ==================== -->
+  <g transform="translate(430, 270)">
+    <text x="0" y="-6" fill="#6B7280" font-size="11" font-weight="600">systemLarge (Weekly Overview + Interactive Checklist)</text>
+    <rect x="0" y="8" width="356" height="360" rx="28" fill="#08090B" stroke="#2E313A" stroke-width="1.5"/>
+
+    <!-- Top Weekly Strip -->
+    <text x="22" y="38" fill="#8E8E93" font-size="11" font-weight="700" letter-spacing="0.8">THIS WEEK</text>
+    <text x="334" y="38" fill="#C4F36B" font-size="12" font-weight="700" text-anchor="end">82% consistency · 12d streak</text>
+
+    <g transform="translate(22, 54)">
+      <text x="16" y="12" fill="#6B7280" font-size="10.5" font-weight="700" text-anchor="middle">M</text>
+      <circle cx="16" cy="30" r="11" fill="#C4F36B"/>
+      <text x="64" y="12" fill="#6B7280" font-size="10.5" font-weight="700" text-anchor="middle">T</text>
+      <circle cx="64" cy="30" r="11" fill="#C4F36B"/>
+      <text x="112" y="12" fill="#FFFFFF" font-size="10.5" font-weight="700" text-anchor="middle">W</text>
+      <circle cx="112" cy="30" r="11" fill="none" stroke="#C4F36B" stroke-width="2.5"/>
+      <text x="160" y="12" fill="#6B7280" font-size="10.5" font-weight="700" text-anchor="middle">T</text>
+      <circle cx="160" cy="30" r="11" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+      <text x="208" y="12" fill="#6B7280" font-size="10.5" font-weight="700" text-anchor="middle">F</text>
+      <circle cx="208" cy="30" r="11" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+      <text x="256" y="12" fill="#6B7280" font-size="10.5" font-weight="700" text-anchor="middle">S</text>
+      <circle cx="256" cy="30" r="11" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+      <text x="304" y="12" fill="#6B7280" font-size="10.5" font-weight="700" text-anchor="middle">S</text>
+      <circle cx="304" cy="30" r="11" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+    </g>
+
+    <line x1="22" y1="112" x2="334" y2="112" stroke="#24272D" stroke-width="1"/>
+    <text x="22" y="134" fill="#8E8E93" font-size="11" font-weight="700" letter-spacing="0.8">TODAY · 3 OF 5</text>
+
+    <!-- 5 Interactive Rows -->
+    <g transform="translate(20, 146)">
+      <rect width="316" height="38" rx="11" fill="#16181D"/>
+      <circle cx="20" cy="19" r="8.5" fill="#C4F36B"/>
+      <path d="M16.5 19 L19 21.5 L24 16.5" fill="none" stroke="#08090B" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="38" y="23" fill="#FFFFFF" font-size="13" font-weight="600">Morning workout</text>
+      <text x="302" y="23" fill="#8E8E93" font-size="12" text-anchor="end">45 min</text>
+    </g>
+    <g transform="translate(20, 190)">
+      <rect width="316" height="38" rx="11" fill="#16181D"/>
+      <circle cx="20" cy="19" r="8.5" fill="#C4F36B"/>
+      <path d="M16.5 19 L19 21.5 L24 16.5" fill="none" stroke="#08090B" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="38" y="23" fill="#FFFFFF" font-size="13" font-weight="600">Read a book</text>
+      <text x="302" y="23" fill="#8E8E93" font-size="12" text-anchor="end">20 min</text>
+    </g>
+    <g transform="translate(20, 234)">
+      <rect width="316" height="38" rx="11" fill="#16181D"/>
+      <circle cx="20" cy="19" r="8.5" fill="#C4F36B"/>
+      <path d="M16.5 19 L19 21.5 L24 16.5" fill="none" stroke="#08090B" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="38" y="23" fill="#FFFFFF" font-size="13" font-weight="600">Japanese practice</text>
+      <text x="302" y="23" fill="#8E8E93" font-size="12" text-anchor="end">15 min</text>
+    </g>
+    <g transform="translate(20, 278)">
+      <rect width="316" height="38" rx="11" fill="#24272D"/>
+      <circle cx="20" cy="19" r="8.5" fill="none" stroke="#C4F36B" stroke-width="1.6"/>
+      <text x="38" y="23" fill="#FFFFFF" font-size="13" font-weight="600">Drink 3L water</text>
+      <text x="302" y="23" fill="#C4F36B" font-size="12" font-weight="700" text-anchor="end">1.5 / 3L</text>
+    </g>
+    <g transform="translate(20, 322)">
+      <rect width="316" height="38" rx="11" fill="#16181D"/>
+      <circle cx="20" cy="19" r="8.5" fill="none" stroke="#6B7280" stroke-width="1.6"/>
+      <text x="38" y="23" fill="#FFFFFF" font-size="13" font-weight="600">Evening walk</text>
+      <text x="302" y="23" fill="#8E8E93" font-size="12" text-anchor="end">30 min</text>
+    </g>
+  </g>
+
+  <!-- Design Notes Box -->
+  <g transform="translate(820, 68)">
+    <rect width="260" height="562" rx="20" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+    <text x="20" y="34" fill="#FFFFFF" font-size="14" font-weight="700">Visual Blend Notes</text>
+    <line x1="20" y1="48" x2="240" y2="48" stroke="#24272D" stroke-width="1"/>
+
+    <text x="20" y="76" fill="#C4F36B" font-size="12" font-weight="700">From ChatGPT Blueprint</text>
+    <text x="20" y="98" fill="#D1D5DB" font-size="12">• OLED black (#08090B) canvas</text>
+    <text x="20" y="118" fill="#D1D5DB" font-size="12">• #24272D elevated cards</text>
+    <text x="20" y="138" fill="#D1D5DB" font-size="12">• #C4F36B muted lime accent</text>
+    <text x="20" y="158" fill="#D1D5DB" font-size="12">• 3/5 &amp; 60% progress card</text>
+    <text x="20" y="178" fill="#D1D5DB" font-size="12">• 4 WidgetKit surfaces</text>
+
+    <text x="20" y="220" fill="#61C7FA" font-size="12" font-weight="700">From dimeApp</text>
+    <text x="20" y="242" fill="#D1D5DB" font-size="12">• Floating CustomTabBar + white</text>
+    <text x="28" y="260" fill="#D1D5DB" font-size="12">+ capsule button</text>
+    <text x="20" y="282" fill="#D1D5DB" font-size="12">• SF Pro Rounded typography</text>
+    <text x="20" y="302" fill="#D1D5DB" font-size="12">• 30x30 tinted squircle icons</text>
+    <text x="20" y="322" fill="#D1D5DB" font-size="12">• Continuous corner radii</text>
+    <text x="20" y="342" fill="#D1D5DB" font-size="12">• RingView &amp; SummaryBlocks</text>
+    <text x="20" y="362" fill="#D1D5DB" font-size="12">• Top floating ToastCapsule</text>
+    <text x="20" y="382" fill="#D1D5DB" font-size="12">• Grouped Settings rows</text>
+    <text x="20" y="402" fill="#D1D5DB" font-size="12">• In-place AppIntent widgets</text>
+    <text x="20" y="422" fill="#D1D5DB" font-size="12">• iOS 18 ControlWidget button</text>
+  </g>
+</svg>

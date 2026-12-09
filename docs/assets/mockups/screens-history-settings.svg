@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 860" width="840" height="860" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Rounded', 'SF Pro Display', 'Inter', sans-serif">
+  <rect width="840" height="860" fill="#0D0F13"/>
+
+  <text x="220" y="34" fill="#9CA3AF" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="1.2">04 · HISTORY &amp; RETROACTIVE EDIT</text>
+  <text x="620" y="34" fill="#9CA3AF" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="1.2">05 · SETTINGS (DIME-INSPIRED) + TOAST</text>
+
+  <!-- ==================== PHONE 4: HISTORY ==================== -->
+  <g transform="translate(40, 52)">
+    <rect x="0" y="0" width="360" height="760" rx="52" fill="#181A20" stroke="#2E313A" stroke-width="2"/>
+    <rect x="10" y="10" width="340" height="740" rx="44" fill="#08090B"/>
+    <rect x="128" y="22" width="104" height="28" rx="14" fill="#000000" stroke="#1F222A" stroke-width="1"/>
+    <text x="38" y="40" fill="#F5F7FA" font-size="13" font-weight="600">9:41</text>
+
+    <text x="30" y="104" fill="#FFFFFF" font-size="32" font-weight="700">History.</text>
+    <rect x="242" y="78" width="90" height="32" rx="16" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+    <text x="287" y="98" fill="#FFFFFF" font-size="12.5" font-weight="600" text-anchor="middle">Habits</text>
+
+    <!-- Calendar Card -->
+    <rect x="28" y="128" width="304" height="214" rx="18" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+    <text x="46" y="156" fill="#FFFFFF" font-size="15" font-weight="700">December 2026</text>
+    <text x="296" y="156" fill="#8E8E93" font-size="15" font-weight="700" text-anchor="end">&lt;   &gt;</text>
+
+    <!-- Weekday Headers -->
+    <text x="52" y="186" fill="#6B7280" font-size="11" font-weight="700" text-anchor="middle">M</text>
+    <text x="94" y="186" fill="#6B7280" font-size="11" font-weight="700" text-anchor="middle">T</text>
+    <text x="136" y="186" fill="#6B7280" font-size="11" font-weight="700" text-anchor="middle">W</text>
+    <text x="178" y="186" fill="#6B7280" font-size="11" font-weight="700" text-anchor="middle">T</text>
+    <text x="220" y="186" fill="#6B7280" font-size="11" font-weight="700" text-anchor="middle">F</text>
+    <text x="262" y="186" fill="#6B7280" font-size="11" font-weight="700" text-anchor="middle">S</text>
+    <text x="304" y="186" fill="#6B7280" font-size="11" font-weight="700" text-anchor="middle">S</text>
+
+    <!-- Week 1 -->
+    <text x="94" y="216" fill="#D1D5DB" font-size="13" font-weight="600" text-anchor="middle">1</text>
+    <circle cx="94" cy="226" r="2.5" fill="#C4F36B"/>
+    <text x="136" y="216" fill="#D1D5DB" font-size="13" font-weight="600" text-anchor="middle">2</text>
+    <circle cx="136" cy="226" r="2.5" fill="#C4F36B"/>
+    <text x="178" y="216" fill="#D1D5DB" font-size="13" font-weight="600" text-anchor="middle">3</text>
+    <circle cx="178" cy="226" r="2.5" fill="#C4F36B"/>
+    <text x="220" y="216" fill="#D1D5DB" font-size="13" font-weight="600" text-anchor="middle">4</text>
+    <circle cx="220" cy="226" r="2.5" fill="#F59E0B"/>
+    <text x="262" y="216" fill="#D1D5DB" font-size="13" font-weight="600" text-anchor="middle">5</text>
+    <circle cx="262" cy="226" r="2.5" fill="#C4F36B"/>
+    <text x="304" y="216" fill="#D1D5DB" font-size="13" font-weight="600" text-anchor="middle">6</text>
+    <circle cx="304" cy="226" r="2.5" fill="#C4F36B"/>
+
+    <!-- Week 2 (Selected Dec 8) -->
+    <text x="52" y="264" fill="#D1D5DB" font-size="13" font-weight="600" text-anchor="middle">7</text>
+    <circle cx="52" cy="274" r="2.5" fill="#C4F36B"/>
+    <circle cx="94" cy="260" r="15" fill="#C4F36B"/>
+    <text x="94" y="265" fill="#08090B" font-size="13" font-weight="700" text-anchor="middle">8</text>
+    <text x="136" y="264" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">9</text>
+    <circle cx="136" cy="274" r="2.5" fill="#C4F36B" fill-opacity="0.6"/>
+    <text x="178" y="264" fill="#4B5563" font-size="13" text-anchor="middle">10</text>
+    <text x="220" y="264" fill="#4B5563" font-size="13" text-anchor="middle">11</text>
+    <text x="262" y="264" fill="#4B5563" font-size="13" text-anchor="middle">12</text>
+    <text x="304" y="264" fill="#4B5563" font-size="13" text-anchor="middle">13</text>
+
+    <text x="46" y="320" fill="#8E8E93" font-size="11.5">Tap any past day to inspect or correct entries.</text>
+
+    <!-- Selected Day Breakdown -->
+    <text x="30" y="370" fill="#8E8E93" font-size="11" font-weight="700" letter-spacing="0.9">TUESDAY, 8 DECEMBER · 4/5 (80%)</text>
+
+    <g transform="translate(28, 384)">
+      <rect width="304" height="58" rx="14" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+      <rect x="14" y="13" width="32" height="32" rx="10" fill="#279AF4" fill-opacity="0.22"/>
+      <circle cx="30" cy="29" r="6" fill="#279AF4"/>
+      <text x="58" y="34" fill="#FFFFFF" font-size="15" font-weight="600">Morning workout</text>
+      <circle cx="276" cy="29" r="12" fill="#C4F36B"/>
+      <path d="M271 29 L275 33 L282 25" fill="none" stroke="#08090B" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(28, 452)">
+      <rect width="304" height="58" rx="14" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+      <rect x="14" y="13" width="32" height="32" rx="10" fill="#61C7FA" fill-opacity="0.22"/>
+      <circle cx="30" cy="29" r="6" fill="#61C7FA"/>
+      <text x="58" y="34" fill="#FFFFFF" font-size="15" font-weight="600">Drink 3L water</text>
+      <rect x="242" y="18" width="48" height="22" rx="11" fill="#C4F36B" fill-opacity="0.16"/>
+      <text x="266" y="33" fill="#C4F36B" font-size="11.5" font-weight="700" text-anchor="middle">3/3L</text>
+    </g>
+
+    <g transform="translate(28, 520)">
+      <rect width="304" height="58" rx="14" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+      <rect x="14" y="13" width="32" height="32" rx="10" fill="#5FAF9F" fill-opacity="0.22"/>
+      <circle cx="30" cy="29" r="6" fill="#5FAF9F"/>
+      <text x="58" y="34" fill="#FFFFFF" font-size="15" font-weight="600">Evening walk</text>
+      <circle cx="276" cy="29" r="12" fill="none" stroke="#3A3F4B" stroke-width="1.8"/>
+    </g>
+
+    <!-- CustomTabBar -->
+    <rect x="10" y="666" width="340" height="84" rx="34" fill="#08090B" fill-opacity="0.92"/>
+    <g transform="translate(28, 678)">
+      <text x="28" y="38" fill="#6B7280" font-size="10.5" font-weight="500" text-anchor="middle">Today</text>
+      <text x="87" y="38" fill="#6B7280" font-size="10.5" font-weight="500" text-anchor="middle">Insights</text>
+      <rect x="120" y="4" width="64" height="38" rx="19" fill="#FFFFFF"/>
+      <path d="M152 16 V30 M145 23 H159" stroke="#08090B" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="216" cy="18" r="3" fill="#C4F36B"/>
+      <text x="216" y="38" fill="#FFFFFF" font-size="10.5" font-weight="700" text-anchor="middle">History</text>
+      <text x="276" y="38" fill="#6B7280" font-size="10.5" font-weight="500" text-anchor="middle">Settings</text>
+    </g>
+    <rect x="120" y="735" width="120" height="4" rx="2" fill="#4B5563"/>
+  </g>
+
+  <!-- ==================== PHONE 5: SETTINGS + TOAST ==================== -->
+  <g transform="translate(440, 52)">
+    <rect x="0" y="0" width="360" height="760" rx="52" fill="#181A20" stroke="#2E313A" stroke-width="2"/>
+    <rect x="10" y="10" width="340" height="740" rx="44" fill="#08090B"/>
+    <rect x="128" y="22" width="104" height="28" rx="14" fill="#000000" stroke="#1F222A" stroke-width="1"/>
+    <text x="38" y="40" fill="#F5F7FA" font-size="13" font-weight="600">9:41</text>
+
+    <!-- Floating Top ToastCapsule (Dime signature) -->
+    <rect x="78" y="58" width="204" height="34" rx="17" fill="#24272D" stroke="#383C47" stroke-width="1"/>
+    <circle cx="98" cy="75" r="7" fill="#C4F36B"/>
+    <path d="M95 75 L97.5 77.5 L101.5 73" fill="none" stroke="#08090B" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="114" y="79" fill="#FFFFFF" font-size="12.5" font-weight="600">Backup exported to Files</text>
+
+    <text x="30" y="128" fill="#FFFFFF" font-size="32" font-weight="700">Settings.</text>
+
+    <!-- Group 1: General -->
+    <text x="34" y="158" fill="#8E8E93" font-size="11" font-weight="700" letter-spacing="0.9">GENERAL</text>
+    <rect x="28" y="168" width="304" height="176" rx="16" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+    <g transform="translate(28, 168)">
+      <!-- Row 1 -->
+      <rect x="14" y="10" width="26" height="26" rx="7" fill="#C4F36B"/>
+      <text x="52" y="28" fill="#FFFFFF" font-size="14.5" font-weight="500">Manage Habits</text>
+      <text x="288" y="28" fill="#6B7280" font-size="14" text-anchor="end">5 active &gt;</text>
+      <line x1="52" y1="44" x2="290" y2="44" stroke="#24272D" stroke-width="1"/>
+      <!-- Row 2 -->
+      <rect x="14" y="54" width="26" height="26" rx="7" fill="#279AF4"/>
+      <text x="52" y="72" fill="#FFFFFF" font-size="14.5" font-weight="500">Week Starts On</text>
+      <text x="288" y="72" fill="#8E8E93" font-size="14" text-anchor="end">Monday &gt;</text>
+      <line x1="52" y1="88" x2="290" y2="88" stroke="#24272D" stroke-width="1"/>
+      <!-- Row 3 -->
+      <rect x="14" y="98" width="26" height="26" rx="7" fill="#C56AF7"/>
+      <text x="52" y="116" fill="#FFFFFF" font-size="14.5" font-weight="500">Haptics</text>
+      <text x="288" y="116" fill="#8E8E93" font-size="14" text-anchor="end">Subtle &gt;</text>
+      <line x1="52" y1="132" x2="290" y2="132" stroke="#24272D" stroke-width="1"/>
+      <!-- Row 4 -->
+      <rect x="14" y="142" width="26" height="26" rx="7" fill="#5FAF9F"/>
+      <text x="52" y="160" fill="#FFFFFF" font-size="14.5" font-weight="500">Authentication</text>
+      <text x="288" y="160" fill="#8E8E93" font-size="14" text-anchor="end">Face ID &gt;</text>
+    </g>
+
+    <!-- Group 2: Appearance & Widgets -->
+    <text x="34" y="372" fill="#8E8E93" font-size="11" font-weight="700" letter-spacing="0.9">APPEARANCE &amp; WIDGETS</text>
+    <rect x="28" y="382" width="304" height="132" rx="16" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+    <g transform="translate(28, 382)">
+      <rect x="14" y="10" width="26" height="26" rx="7" fill="#6E7BF1"/>
+      <text x="52" y="28" fill="#FFFFFF" font-size="14.5" font-weight="500">Theme</text>
+      <text x="288" y="28" fill="#8E8E93" font-size="14" text-anchor="end">OLED Dark &gt;</text>
+      <line x1="52" y1="44" x2="290" y2="44" stroke="#24272D" stroke-width="1"/>
+
+      <rect x="14" y="54" width="26" height="26" rx="7" fill="#F3BF56"/>
+      <text x="52" y="72" fill="#FFFFFF" font-size="14.5" font-weight="500">Font</text>
+      <text x="288" y="72" fill="#8E8E93" font-size="14" text-anchor="end">SF Pro Rounded &gt;</text>
+      <line x1="52" y1="88" x2="290" y2="88" stroke="#24272D" stroke-width="1"/>
+
+      <rect x="14" y="98" width="26" height="26" rx="7" fill="#EC7A58"/>
+      <text x="52" y="116" fill="#FFFFFF" font-size="14.5" font-weight="500">Lock Screen Privacy</text>
+      <rect x="244" y="101" width="44" height="24" rx="12" fill="#24272D"/>
+      <circle cx="256" cy="113" r="9" fill="#8E8E93"/>
+    </g>
+
+    <!-- Group 3: Data -->
+    <text x="34" y="542" fill="#8E8E93" font-size="11" font-weight="700" letter-spacing="0.9">LOCAL DATA</text>
+    <rect x="28" y="552" width="304" height="88" rx="16" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
+    <g transform="translate(28, 552)">
+      <rect x="14" y="10" width="26" height="26" rx="7" fill="#61C7FA"/>
+      <text x="52" y="28" fill="#FFFFFF" font-size="14.5" font-weight="500">Export JSON Backup</text>
+      <text x="288" y="28" fill="#6B7280" font-size="14" text-anchor="end">&gt;</text>
+      <line x1="52" y1="44" x2="290" y2="44" stroke="#24272D" stroke-width="1"/>
+      <rect x="14" y="54" width="26" height="26" rx="7" fill="#FE473A"/>
+      <text x="52" y="72" fill="#FE473A" font-size="14.5" font-weight="500">Erase All Data</text>
+    </g>
+
+    <!-- CustomTabBar -->
+    <rect x="10" y="666" width="340" height="84" rx="34" fill="#08090B" fill-opacity="0.92"/>
+    <g transform="translate(28, 678)">
+      <text x="28" y="38" fill="#6B7280" font-size="10.5" font-weight="500" text-anchor="middle">Today</text>
+      <text x="87" y="38" fill="#6B7280" font-size="10.5" font-weight="500" text-anchor="middle">Insights</text>
+      <rect x="120" y="4" width="64" height="38" rx="19" fill="#FFFFFF"/>
+      <path d="M152 16 V30 M145 23 H159" stroke="#08090B" stroke-width="2.6" stroke-linecap="round"/>
+      <text x="216" y="38" fill="#6B7280" font-size="10.5" font-weight="500" text-anchor="middle">History</text>
+      <circle cx="276" cy="18" r="3" fill="#C4F36B"/>
+      <text x="276" y="38" fill="#FFFFFF" font-size="10.5" font-weight="700" text-anchor="middle">Settings</text>
+    </g>
+    <rect x="120" y="735" width="120" height="4" rx="2" fill="#4B5563"/>
+  </g>
+</svg>

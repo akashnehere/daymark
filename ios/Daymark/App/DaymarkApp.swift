@@ -1,0 +1,90 @@
+import DaymarkCore
+import SwiftUI
+
+@main
+struct DaymarkApp: App {
+    @State private var store = DaymarkStore()
+    @State private var appLock = AppLockManager()
+    @State private var deepLinkedHabitId: UUID?
+    @State private var currentTab: DaymarkTab = .today
+
+    @Environment(\.scenePhase) private var scenePhase
+
+    @AppStorage(
+        AppGroupConfig.DefaultsKey.colourScheme,
+        store: AppGroupConfig.sharedDefaults
+    ) private var colourSchemeRaw: Int = AppThemeMode.dark.rawValue
+
+    private var themeMode: AppThemeMode {
+        AppThemeMode(rawValue: colourSchemeRaw) ?? .dark
+    }
+
+    var body: some Scene {
+        WindowGroup {
+            ZStack {
+                ContentView(
+                    currentTab: $currentTab,
+                    deepLinkedHabitId: $deepLinkedHabitId
+                )
+                .environment(store)
+                .environment(appLock)
+
+                if appLock.isLocked {
+                    AppLockView(
+                        biometryLabel: appLock.biometryLabel,
+                        errorMessage: appLock.authError
+                    ) {
+                        Task { await appLock.authenticate() }
+                    }
+                    .transition(.opacity)
+                }
+            }
+            .preferredColorScheme(themeMode.colorScheme)
+            .onAppear {
+                appLock.evaluateOnLaunchIfNeeded()
+                ReminderScheduler.shared.onOpenHabit = { habitId in
+                    currentTab = .today
+                    deepLinkedHabitId = habitId
+                }
+                Task { await ReminderScheduler.shared.refreshAuthorizationStatus() }
+            }
+            .onChange(of: scenePhase) { _, newPhase in
+                appLock.handleScenePhase(newPhase)
+                if newPhase == .active {
+                    store.refreshFromDisk()
+                    Task {
+                        await ReminderScheduler.shared.refreshAuthorizationStatus()
+                        await store.syncWithCloudIfEnabled()
+                    }
+                } else if newPhase == .background {
+                    Task { await store.triggerBackupNow() }
+                }
+            }
+            .onOpenURL { url in
+                handleDeepLink(url)
+            }
+        }
+    }
+
+    private func handleDeepLink(_ url: URL) {
+        guard url.scheme == "daymark" else { return }
+        switch url.host {
+        case "today":
+            currentTab = .today
+        case "insights":
+            currentTab = .insights
+        case "history":
+            currentTab = .history
+        case "settings":
+            currentTab = .settings
+        case "habit":
+            currentTab = .today
+            if let uuidString = url.pathComponents.dropFirst().first,
+               let id = UUID(uuidString: uuidString) {
+                deepLinkedHabitId = id
+            }
+        default:
+            currentTab = .today
+        }
+    }
+}

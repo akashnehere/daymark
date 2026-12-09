@@ -1,0 +1,740 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		DM000001 /* DaymarkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100001 /* DaymarkApp.swift */; };
+		DM000002 /* DaymarkStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100002 /* DaymarkStore.swift */; };
+		DM000003 /* Color+Daymark.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100003 /* Color+Daymark.swift */; };
+		DM000004 /* Font+App.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100004 /* Font+App.swift */; };
+		DM000005 /* HapticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100005 /* HapticsManager.swift */; };
+		DM000006 /* View+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100006 /* View+Extensions.swift */; };
+		DM000007 /* CustomTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100007 /* CustomTabBar.swift */; };
+		DM000008 /* RingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100008 /* RingView.swift */; };
+		DM000009 /* ToastWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100009 /* ToastWindow.swift */; };
+		DM000010 /* InsightsSummaryBlockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100010 /* InsightsSummaryBlockView.swift */; };
+		DM000011 /* NumericStepperSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100011 /* NumericStepperSheet.swift */; };
+		DM000012 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100012 /* ContentView.swift */; };
+		DM000013 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100013 /* TodayView.swift */; };
+		DM000014 /* HabitEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100014 /* HabitEditorSheet.swift */; };
+		DM000015 /* HabitsCatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100015 /* HabitsCatalogView.swift */; };
+		DM000016 /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100016 /* InsightsView.swift */; };
+		DM000017 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100017 /* HistoryView.swift */; };
+		DM000018 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100018 /* SettingsView.swift */; };
+		DM000022 /* ReminderScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100022 /* ReminderScheduler.swift */; };
+		DM000023 /* AppLockManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100023 /* AppLockManager.swift */; };
+		DM000024 /* AppLockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100024 /* AppLockView.swift */; };
+		DM000025 /* SettingsSubviewStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100025 /* SettingsSubviewStyle.swift */; };
+		DM000026 /* SettingsWeekStartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100026 /* SettingsWeekStartView.swift */; };
+		DM000027 /* SettingsHapticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100027 /* SettingsHapticsView.swift */; };
+		DM000028 /* SettingsAuthenticationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100028 /* SettingsAuthenticationView.swift */; };
+		DM000029 /* SettingsAppearanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100029 /* SettingsAppearanceView.swift */; };
+		DM000030 /* SettingsNotificationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100030 /* SettingsNotificationsView.swift */; };
+		DM000031 /* SettingsEraseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100031 /* SettingsEraseView.swift */; };
+		DM000032 /* LinearProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100032 /* LinearProgressBar.swift */; };
+		DM000033 /* CheckpointView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100033 /* CheckpointView.swift */; };
+		DM000034 /* DataSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100034 /* DataSyncManager.swift */; };
+		DM000035 /* SettingsBackupsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100035 /* SettingsBackupsView.swift */; };
+		DM000036 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DM100036 /* PrivacyInfo.xcprivacy */; };
+		DM000113 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DM100112 /* PrivacyInfo.xcprivacy */; };
+		DM000019 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DM100019 /* Assets.xcassets */; };
+		DM000020 /* DaymarkCore in Frameworks */ = {isa = PBXBuildFile; productRef = DM600001 /* DaymarkCore */; };
+		DM000021 /* DaymarkWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DM200002 /* DaymarkWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		DM000101 /* DaymarkWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100101 /* DaymarkWidgetsBundle.swift */; };
+		DM000102 /* DaymarkTimelineProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100102 /* DaymarkTimelineProvider.swift */; };
+		DM000103 /* LockSummaryWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100103 /* LockSummaryWidget.swift */; };
+		DM000104 /* TodayHabitsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100104 /* TodayHabitsWidget.swift */; };
+		DM000105 /* WeeklyOverviewWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100105 /* WeeklyOverviewWidget.swift */; };
+		DM000106 /* HabitIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100106 /* HabitIntents.swift */; };
+		DM000107 /* QuickCheckInControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100107 /* QuickCheckInControl.swift */; };
+		DM000108 /* Color+Daymark.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100003 /* Color+Daymark.swift */; };
+		DM000109 /* Font+App.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100004 /* Font+App.swift */; };
+		DM000110 /* RingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100008 /* RingView.swift */; };
+		DM000111 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DM100108 /* Assets.xcassets */; };
+		DM000112 /* DaymarkCore in Frameworks */ = {isa = PBXBuildFile; productRef = DM600002 /* DaymarkCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DM700001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DM900001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DM300002;
+			remoteInfo = DaymarkWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		DM710001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				DM000021 /* DaymarkWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		DM100001 /* DaymarkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaymarkApp.swift; sourceTree = "<group>"; };
+		DM100002 /* DaymarkStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaymarkStore.swift; sourceTree = "<group>"; };
+		DM100003 /* Color+Daymark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Daymark.swift"; sourceTree = "<group>"; };
+		DM100004 /* Font+App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Font+App.swift"; sourceTree = "<group>"; };
+		DM100005 /* HapticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticsManager.swift; sourceTree = "<group>"; };
+		DM100006 /* View+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Extensions.swift"; sourceTree = "<group>"; };
+		DM100007 /* CustomTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomTabBar.swift; sourceTree = "<group>"; };
+		DM100008 /* RingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingView.swift; sourceTree = "<group>"; };
+		DM100009 /* ToastWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastWindow.swift; sourceTree = "<group>"; };
+		DM100010 /* InsightsSummaryBlockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsSummaryBlockView.swift; sourceTree = "<group>"; };
+		DM100011 /* NumericStepperSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumericStepperSheet.swift; sourceTree = "<group>"; };
+		DM100012 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		DM100013 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		DM100014 /* HabitEditorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitEditorSheet.swift; sourceTree = "<group>"; };
+		DM100015 /* HabitsCatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitsCatalogView.swift; sourceTree = "<group>"; };
+		DM100016 /* InsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsView.swift; sourceTree = "<group>"; };
+		DM100017 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		DM100018 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		DM100019 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		DM100020 /* Daymark.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Daymark.entitlements; sourceTree = "<group>"; };
+		DM100021 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		DM100022 /* ReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderScheduler.swift; sourceTree = "<group>"; };
+		DM100023 /* AppLockManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLockManager.swift; sourceTree = "<group>"; };
+		DM100024 /* AppLockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLockView.swift; sourceTree = "<group>"; };
+		DM100025 /* SettingsSubviewStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSubviewStyle.swift; sourceTree = "<group>"; };
+		DM100026 /* SettingsWeekStartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWeekStartView.swift; sourceTree = "<group>"; };
+		DM100027 /* SettingsHapticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsHapticsView.swift; sourceTree = "<group>"; };
+		DM100028 /* SettingsAuthenticationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsAuthenticationView.swift; sourceTree = "<group>"; };
+		DM100029 /* SettingsAppearanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsAppearanceView.swift; sourceTree = "<group>"; };
+		DM100030 /* SettingsNotificationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsNotificationsView.swift; sourceTree = "<group>"; };
+		DM100031 /* SettingsEraseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsEraseView.swift; sourceTree = "<group>"; };
+		DM100032 /* LinearProgressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinearProgressBar.swift; sourceTree = "<group>"; };
+		DM100033 /* CheckpointView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckpointView.swift; sourceTree = "<group>"; };
+		DM100034 /* DataSyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataSyncManager.swift; sourceTree = "<group>"; };
+		DM100035 /* SettingsBackupsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsBackupsView.swift; sourceTree = "<group>"; };
+		DM100036 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		DM100112 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		DM100101 /* DaymarkWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaymarkWidgetsBundle.swift; sourceTree = "<group>"; };
+		DM100102 /* DaymarkTimelineProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaymarkTimelineProvider.swift; sourceTree = "<group>"; };
+		DM100103 /* LockSummaryWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockSummaryWidget.swift; sourceTree = "<group>"; };
+		DM100104 /* TodayHabitsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayHabitsWidget.swift; sourceTree = "<group>"; };
+		DM100105 /* WeeklyOverviewWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyOverviewWidget.swift; sourceTree = "<group>"; };
+		DM100106 /* HabitIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitIntents.swift; sourceTree = "<group>"; };
+		DM100107 /* QuickCheckInControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickCheckInControl.swift; sourceTree = "<group>"; };
+		DM100108 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		DM100109 /* DaymarkWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DaymarkWidgets.entitlements; sourceTree = "<group>"; };
+		DM100110 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		DM200001 /* Daymark.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Daymark.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DM200002 /* DaymarkWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DaymarkWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DM400001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DM000020 /* DaymarkCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DM400002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DM000112 /* DaymarkCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		DM500000 = {
+			isa = PBXGroup;
+			children = (
+				DM500001 /* Daymark */,
+				DM500002 /* DaymarkWidgets */,
+				DM500003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DM500001 /* Daymark */ = {
+			isa = PBXGroup;
+			children = (
+				DM500010 /* App */,
+				DM500019 /* Services */,
+				DM500011 /* Utilities */,
+				DM500012 /* Components */,
+				DM500013 /* Views */,
+				DM100019 /* Assets.xcassets */,
+				DM100020 /* Daymark.entitlements */,
+				DM100021 /* Info.plist */,
+				DM100036 /* PrivacyInfo.xcprivacy */,
+			);
+			path = Daymark;
+			sourceTree = "<group>";
+		};
+		DM500002 /* DaymarkWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				DM100101 /* DaymarkWidgetsBundle.swift */,
+				DM100102 /* DaymarkTimelineProvider.swift */,
+				DM100103 /* LockSummaryWidget.swift */,
+				DM100104 /* TodayHabitsWidget.swift */,
+				DM100105 /* WeeklyOverviewWidget.swift */,
+				DM100106 /* HabitIntents.swift */,
+				DM100107 /* QuickCheckInControl.swift */,
+				DM100108 /* Assets.xcassets */,
+				DM100109 /* DaymarkWidgets.entitlements */,
+				DM100110 /* Info.plist */,
+				DM100112 /* PrivacyInfo.xcprivacy */,
+			);
+			path = DaymarkWidgets;
+			sourceTree = "<group>";
+		};
+		DM500003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DM200001 /* Daymark.app */,
+				DM200002 /* DaymarkWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		DM500010 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				DM100001 /* DaymarkApp.swift */,
+				DM100002 /* DaymarkStore.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		DM500011 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				DM100003 /* Color+Daymark.swift */,
+				DM100004 /* Font+App.swift */,
+				DM100005 /* HapticsManager.swift */,
+				DM100006 /* View+Extensions.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		DM500012 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				DM100007 /* CustomTabBar.swift */,
+				DM100008 /* RingView.swift */,
+				DM100009 /* ToastWindow.swift */,
+				DM100010 /* InsightsSummaryBlockView.swift */,
+				DM100011 /* NumericStepperSheet.swift */,
+				DM100032 /* LinearProgressBar.swift */,
+				DM100033 /* CheckpointView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		DM500013 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				DM100012 /* ContentView.swift */,
+				DM100024 /* AppLockView.swift */,
+				DM500014 /* Today */,
+				DM500015 /* Habits */,
+				DM500016 /* Insights */,
+				DM500017 /* History */,
+				DM500018 /* Settings */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		DM500014 /* Today */ = {
+			isa = PBXGroup;
+			children = (
+				DM100013 /* TodayView.swift */,
+			);
+			path = Today;
+			sourceTree = "<group>";
+		};
+		DM500015 /* Habits */ = {
+			isa = PBXGroup;
+			children = (
+				DM100014 /* HabitEditorSheet.swift */,
+				DM100015 /* HabitsCatalogView.swift */,
+			);
+			path = Habits;
+			sourceTree = "<group>";
+		};
+		DM500016 /* Insights */ = {
+			isa = PBXGroup;
+			children = (
+				DM100016 /* InsightsView.swift */,
+			);
+			path = Insights;
+			sourceTree = "<group>";
+		};
+		DM500017 /* History */ = {
+			isa = PBXGroup;
+			children = (
+				DM100017 /* HistoryView.swift */,
+			);
+			path = History;
+			sourceTree = "<group>";
+		};
+		DM500018 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				DM100018 /* SettingsView.swift */,
+				DM500020 /* Subviews */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		DM500020 /* Subviews */ = {
+			isa = PBXGroup;
+			children = (
+				DM100025 /* SettingsSubviewStyle.swift */,
+				DM100026 /* SettingsWeekStartView.swift */,
+				DM100027 /* SettingsHapticsView.swift */,
+				DM100028 /* SettingsAuthenticationView.swift */,
+				DM100029 /* SettingsAppearanceView.swift */,
+				DM100030 /* SettingsNotificationsView.swift */,
+				DM100031 /* SettingsEraseView.swift */,
+				DM100035 /* SettingsBackupsView.swift */,
+			);
+			path = Subviews;
+			sourceTree = "<group>";
+		};
+		DM500019 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				DM100022 /* ReminderScheduler.swift */,
+				DM100023 /* AppLockManager.swift */,
+				DM100034 /* DataSyncManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		DM300001 /* Daymark */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DM800001 /* Build configuration list for PBXNativeTarget "Daymark" */;
+			buildPhases = (
+				DM410001 /* Sources */,
+				DM400001 /* Frameworks */,
+				DM420001 /* Resources */,
+				DM710001 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DM720001 /* PBXTargetDependency */,
+			);
+			name = Daymark;
+			packageProductDependencies = (
+				DM600001 /* DaymarkCore */,
+			);
+			productName = Daymark;
+			productReference = DM200001 /* Daymark.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DM300002 /* DaymarkWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DM800002 /* Build configuration list for PBXNativeTarget "DaymarkWidgets" */;
+			buildPhases = (
+				DM410002 /* Sources */,
+				DM400002 /* Frameworks */,
+				DM420002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DaymarkWidgets;
+			packageProductDependencies = (
+				DM600002 /* DaymarkCore */,
+			);
+			productName = DaymarkWidgets;
+			productReference = DM200002 /* DaymarkWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DM900001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 2720;
+			};
+			buildConfigurationList = DM800000 /* Build configuration list for PBXProject "Daymark" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = DM500000;
+			packageReferences = (
+				DM610001 /* XCLocalSwiftPackageReference "../Packages/DaymarkCore" */,
+			);
+			productRefGroup = DM500003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DM300001 /* Daymark */,
+				DM300002 /* DaymarkWidgets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		DM420001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DM000019 /* Assets.xcassets in Resources */,
+				DM000036 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DM420002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DM000111 /* Assets.xcassets in Resources */,
+				DM000113 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DM410001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DM000001 /* DaymarkApp.swift in Sources */,
+				DM000002 /* DaymarkStore.swift in Sources */,
+				DM000003 /* Color+Daymark.swift in Sources */,
+				DM000004 /* Font+App.swift in Sources */,
+				DM000005 /* HapticsManager.swift in Sources */,
+				DM000006 /* View+Extensions.swift in Sources */,
+				DM000007 /* CustomTabBar.swift in Sources */,
+				DM000008 /* RingView.swift in Sources */,
+				DM000009 /* ToastWindow.swift in Sources */,
+				DM000010 /* InsightsSummaryBlockView.swift in Sources */,
+				DM000011 /* NumericStepperSheet.swift in Sources */,
+				DM000012 /* ContentView.swift in Sources */,
+				DM000013 /* TodayView.swift in Sources */,
+				DM000014 /* HabitEditorSheet.swift in Sources */,
+				DM000015 /* HabitsCatalogView.swift in Sources */,
+				DM000016 /* InsightsView.swift in Sources */,
+				DM000017 /* HistoryView.swift in Sources */,
+				DM000018 /* SettingsView.swift in Sources */,
+				DM000022 /* ReminderScheduler.swift in Sources */,
+				DM000023 /* AppLockManager.swift in Sources */,
+				DM000024 /* AppLockView.swift in Sources */,
+				DM000025 /* SettingsSubviewStyle.swift in Sources */,
+				DM000026 /* SettingsWeekStartView.swift in Sources */,
+				DM000027 /* SettingsHapticsView.swift in Sources */,
+				DM000028 /* SettingsAuthenticationView.swift in Sources */,
+				DM000029 /* SettingsAppearanceView.swift in Sources */,
+				DM000030 /* SettingsNotificationsView.swift in Sources */,
+				DM000031 /* SettingsEraseView.swift in Sources */,
+				DM000032 /* LinearProgressBar.swift in Sources */,
+				DM000033 /* CheckpointView.swift in Sources */,
+				DM000034 /* DataSyncManager.swift in Sources */,
+				DM000035 /* SettingsBackupsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DM410002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DM000101 /* DaymarkWidgetsBundle.swift in Sources */,
+				DM000102 /* DaymarkTimelineProvider.swift in Sources */,
+				DM000103 /* LockSummaryWidget.swift in Sources */,
+				DM000104 /* TodayHabitsWidget.swift in Sources */,
+				DM000105 /* WeeklyOverviewWidget.swift in Sources */,
+				DM000106 /* HabitIntents.swift in Sources */,
+				DM000107 /* QuickCheckInControl.swift in Sources */,
+				DM000108 /* Color+Daymark.swift in Sources */,
+				DM000109 /* Font+App.swift in Sources */,
+				DM000110 /* RingView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DM720001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DM300002 /* DaymarkWidgets */;
+			targetProxy = DM700001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		DM810001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = GQ8JKPH997;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				STRIP_INSTALLED_PRODUCT = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		DM810002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = GQ8JKPH997;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		DM810011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Daymark/Daymark.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Daymark/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DayMark;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.akashnehere.daymark;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		DM810012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Daymark/Daymark.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Daymark/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DayMark;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.akashnehere.daymark;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		DM810021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = DaymarkWidgets/DaymarkWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DaymarkWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "DayMark Widgets";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.akashnehere.daymark.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		DM810022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = DaymarkWidgets/DaymarkWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DaymarkWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "DayMark Widgets";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.akashnehere.daymark.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		DM800000 /* Build configuration list for PBXProject "Daymark" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DM810001 /* Debug */,
+				DM810002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DM800001 /* Build configuration list for PBXNativeTarget "Daymark" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DM810011 /* Debug */,
+				DM810012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DM800002 /* Build configuration list for PBXNativeTarget "DaymarkWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DM810021 /* Debug */,
+				DM810022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		DM610001 /* XCLocalSwiftPackageReference "../Packages/DaymarkCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/DaymarkCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DM600001 /* DaymarkCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DM610001 /* XCLocalSwiftPackageReference "../Packages/DaymarkCore" */;
+			productName = DaymarkCore;
+		};
+		DM600002 /* DaymarkCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DM610001 /* XCLocalSwiftPackageReference "../Packages/DaymarkCore" */;
+			productName = DaymarkCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = DM900001 /* Project object */;
+}
