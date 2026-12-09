@@ -299,4 +299,51 @@ struct HabitRepositoryAndBackupTests {
         let logs = try repo.fetchLogs()
         #expect(logs.contains { $0.habitId == workout.id })
     }
+
+    @Test("Goals persist through SQLite v4 migration, progress computation, and backup round-trip")
+    func goalPersistenceProgressAndBackup() throws {
+        let repo = try HabitRepository(inMemory: true)
+        let today = try #require(LocalDateKey(rawValue: "2026-12-09"))
+
+        let timelineGoal = Goal(
+            name: "30-Day Exercise Challenge",
+            symbolName: "figure.run",
+            colorHex: "#279AF4",
+            startDate: today.addingDays(-10),
+            endDate: today.addingDays(20),
+            progressMode: .timeline,
+            reminderEnabled: true,
+            reminderTime: "08:30"
+        )
+        #expect(timelineGoal.daysRemaining(from: today) == 20)
+        #expect(abs(timelineGoal.progressRatio(on: today) - (10.0 / 30.0)) < 0.001)
+
+        let targetGoal = Goal(
+            name: "Read 10 Books",
+            symbolName: "book.fill",
+            colorHex: "#C56AF7",
+            startDate: today.addingDays(-5),
+            endDate: today.addingDays(25),
+            progressMode: .target,
+            targetValue: 10,
+            currentValue: 4,
+            unit: "books"
+        )
+        #expect(targetGoal.progressPercent(on: today) == 40)
+
+        try repo.upsertGoal(timelineGoal)
+        try repo.upsertGoal(targetGoal)
+
+        let backup = try repo.exportBackup()
+        let encoded = try BackupCodec.encode(backup)
+        try repo.eraseAllData()
+        #expect(try repo.fetchGoals().isEmpty)
+
+        let decoded = try BackupCodec.decodeAndValidate(encoded)
+        try repo.importBackup(decoded, replaceExisting: true)
+        let restored = try repo.fetchGoals()
+        #expect(restored.count == 2)
+        #expect(restored.contains { $0.id == timelineGoal.id && $0.reminderTime == "08:30" })
+        #expect(restored.contains { $0.id == targetGoal.id && $0.currentValue == 4 && $0.unit == "books" })
+    }
 }

@@ -60,27 +60,27 @@ private struct ScrollToTopModifier: ViewModifier {
     }
 }
 
-/// Centralized colour scheme mapping (0 = System, 1 = Light, 2 = OLED Dark).
+/// Centralized colour scheme mapping (0 = System, 1 = Light, 2 = Dark).
 enum AppThemeMode: Int, CaseIterable, Identifiable {
-    case system = 0
-    case light = 1
     case dark = 2
+    case light = 1
+    case system = 0
 
     var id: Int { rawValue }
 
     var title: String {
         switch self {
-        case .system: return "System"
+        case .dark: return "Dark"
         case .light: return "Light"
-        case .dark: return "OLED Dark"
+        case .system: return "System"
         }
     }
 
     var colorScheme: ColorScheme? {
         switch self {
-        case .system: return nil
-        case .light: return .light
         case .dark: return .dark
+        case .light: return .light
+        case .system: return nil
         }
     }
 }

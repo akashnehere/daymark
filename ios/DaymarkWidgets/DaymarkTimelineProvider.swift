@@ -55,11 +55,11 @@ struct DaymarkWidgetEntry: TimelineEntry {
             weeklyConsistency: 82,
             bestStreak: 12,
             habits: [
-                WidgetHabitRow(id: UUID(), name: "Morning workout", unit: "min", targetValue: 45, currentValue: 45, isCheckbox: true, isCompleted: true, streakCount: 12, streakUnit: .days, colorHex: "#279AF4", symbolName: "figure.run", pinnedForWidget: true),
-                WidgetHabitRow(id: UUID(), name: "Read a book", unit: "20 min", targetValue: 1, currentValue: 1, isCheckbox: true, isCompleted: true, streakCount: 8, streakUnit: .days, colorHex: "#C56AF7", symbolName: "book.fill", pinnedForWidget: true),
+                WidgetHabitRow(id: UUID(), name: "Morning workout", unit: "min", targetValue: 45, currentValue: 45, isCheckbox: false, isCompleted: true, streakCount: 12, streakUnit: .days, colorHex: "#279AF4", symbolName: "figure.run", pinnedForWidget: true),
+                WidgetHabitRow(id: UUID(), name: "Evening vitamins", unit: "1 dose", targetValue: 1, currentValue: 1, isCheckbox: true, isCompleted: true, streakCount: 8, streakUnit: .days, colorHex: "#EC7A58", symbolName: "pills.fill", pinnedForWidget: true),
                 WidgetHabitRow(id: UUID(), name: "Japanese practice", unit: "15 min", targetValue: 1, currentValue: 1, isCheckbox: true, isCompleted: true, streakCount: 5, streakUnit: .days, colorHex: "#F3BF56", symbolName: "character.book.closed.fill", pinnedForWidget: true),
                 WidgetHabitRow(id: UUID(), name: "Drink 3L water", unit: "L", targetValue: 3, currentValue: 1.5, isCheckbox: false, isCompleted: false, streakCount: 3, streakUnit: .days, colorHex: "#61C7FA", symbolName: "drop.fill", pinnedForWidget: true),
-                WidgetHabitRow(id: UUID(), name: "Evening walk", unit: "30 min", targetValue: 1, currentValue: 0, isCheckbox: true, isCompleted: false, streakCount: 6, streakUnit: .days, colorHex: "#5FAF9F", symbolName: "figure.walk", pinnedForWidget: false)
+                WidgetHabitRow(id: UUID(), name: "Stand up from desk", unit: "Posture break", targetValue: 1, currentValue: 0, isCheckbox: true, isCompleted: false, streakCount: 6, streakUnit: .days, colorHex: "#5FAF9F", symbolName: "figure.walk", pinnedForWidget: false)
             ],
             weekStrip: [
                 WeekDayStatus(id: today.addingDays(-2), letter: "M", isToday: false, isCompleted: true, isScheduled: true),

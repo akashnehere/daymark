@@ -19,12 +19,20 @@ struct SettingsNotificationsView: View {
         }
     }
 
+    private var activeGoalReminders: [Goal] {
+        store.snapshot.goals.filter { $0.status == .active && $0.reminderEnabled }
+    }
+
     private var plannedNotificationCount: Int {
         let items: [(Habit, HabitSchedule, Reminder)] = activeReminders.map { pair in
             let schedule = store.snapshot.schedulesByHabit[pair.habit.id] ?? HabitSchedule(habitId: pair.habit.id)
             return (pair.habit, schedule, pair.reminder)
         }
-        return ReminderTriggerPlanner.planTriggers(for: items).count
+        return ReminderTriggerPlanner.planTriggers(
+            for: items,
+            goals: store.snapshot.goals,
+            referenceDate: store.todayKey
+        ).count
     }
 
     var body: some View {
@@ -91,10 +99,10 @@ struct SettingsNotificationsView: View {
             }
 
             VStack(alignment: .leading, spacing: 0) {
-                SettingsSectionTitle("Scheduled Habit Reminders (\(activeReminders.count))")
+                SettingsSectionTitle("Scheduled Reminders (\(activeReminders.count + activeGoalReminders.count))")
 
-                if activeReminders.isEmpty {
-                    Text("No active habit reminders configured. Edit any habit to enable fixed-time or repeating reminders.")
+                if activeReminders.isEmpty && activeGoalReminders.isEmpty {
+                    Text("No active reminders configured. Edit any habit or goal to enable daily or repeating reminders.")
                         .font(.app(.subheadline))
                         .foregroundColor(Color.SubtitleText)
                         .padding(.vertical, 14)
@@ -102,6 +110,33 @@ struct SettingsNotificationsView: View {
                         .settingsSectionRows()
                 } else {
                     VStack(spacing: 0) {
+                        ForEach(Array(activeGoalReminders.enumerated()), id: \.element.id) { idx, goal in
+                            HStack(spacing: 10) {
+                                Circle()
+                                    .fill(Color(hex: goal.colorHex))
+                                    .frame(width: 9, height: 9)
+
+                                Text(goal.name)
+                                    .font(.app(.body, weight: .medium))
+                                    .foregroundColor(Color.PrimaryText)
+                                    .lineLimit(1)
+
+                                Spacer()
+
+                                let daysLeft = max(0, goal.daysRemaining(from: store.todayKey))
+                                Text("Daily \(goal.reminderTime ?? "09:00") · \(daysLeft)d left")
+                                    .font(.app(.subheadline))
+                                    .monospacedDigit()
+                                    .foregroundColor(Color.SubtitleText)
+                            }
+                            .frame(maxWidth: .infinity, minHeight: .settingsRowHeight)
+                            .overlay(alignment: .bottom) {
+                                if idx < activeGoalReminders.count - 1 || !activeReminders.isEmpty {
+                                    Divider().background(Color.Outline)
+                                }
+                            }
+                        }
+
                         ForEach(Array(activeReminders.enumerated()), id: \.element.habit.id) { idx, pair in
                             HStack(spacing: 10) {
                                 Circle()
@@ -131,7 +166,7 @@ struct SettingsNotificationsView: View {
                     .settingsSectionRows()
                 }
 
-                SettingsSectionFooter("Using \(plannedNotificationCount) of \(ReminderTriggerPlanner.defaultMaxPendingSlots) local iOS reminder slots across active habits.")
+                SettingsSectionFooter("Using \(plannedNotificationCount) of \(ReminderTriggerPlanner.defaultMaxPendingSlots) local iOS reminder slots across active goals and habits.")
             }
         }
         .settingsSubviewPage(title: "Notifications")

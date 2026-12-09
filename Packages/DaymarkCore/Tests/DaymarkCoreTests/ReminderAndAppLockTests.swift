@@ -80,6 +80,36 @@ struct ReminderAndAppLockTests {
         #expect(specs.count == 60)
     }
 
+    @Test("Goal daily reminder schedules while active and stops after end date")
+    func goalDailyReminderPlanning() throws {
+        let today = try #require(LocalDateKey(rawValue: "2026-12-09"))
+        let activeGoal = Goal(
+            name: "Exercise Goal",
+            startDate: today.addingDays(-2),
+            endDate: today.addingDays(5),
+            reminderEnabled: true,
+            reminderTime: "07:45"
+        )
+        let expiredGoal = Goal(
+            name: "Past Goal",
+            startDate: today.addingDays(-10),
+            endDate: today.addingDays(-1),
+            reminderEnabled: true,
+            reminderTime: "08:00"
+        )
+
+        let specs = ReminderTriggerPlanner.planTriggers(
+            for: [],
+            goals: [activeGoal, expiredGoal],
+            referenceDate: today
+        )
+        #expect(specs.count == 1)
+        #expect(specs.first?.isGoal == true)
+        #expect(specs.first?.habitId == activeGoal.id)
+        #expect(specs.first?.hour == 7 && specs.first?.minute == 45)
+        #expect(specs.first?.body == "5 days remaining for your goal.")
+    }
+
     @Test("AppLockPolicy evaluates cold launch, inactive transitions, and grace periods accurately")
     func appLockGracePeriods() {
         let bg = Date(timeIntervalSince1970: 1_000_000)

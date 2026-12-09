@@ -7,6 +7,8 @@ struct DaymarkWidgetsBundle: WidgetBundle {
         LockSummaryWidget()
         TodayHabitsWidget()
         WeeklyOverviewWidget()
+        GoalCountdownWidget()
+        GoalLockScreenWidget()
         if #available(iOS 18.0, *) {
             QuickCheckInControl()
         }

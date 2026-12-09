@@ -25,4 +25,22 @@ public enum ScheduleEngine {
             return true
         }
     }
+
+    /// Returns the first scheduled `LocalDateKey` on or after `startDate` within `maxLookaheadDays`.
+    public static func nextScheduledDate(
+        for habit: Habit,
+        schedule: HabitSchedule,
+        from startDate: LocalDateKey,
+        maxLookaheadDays: Int = 90
+    ) -> LocalDateKey? {
+        guard habit.status == .active, maxLookaheadDays >= 0 else { return nil }
+        let searchStart = max(startDate, habit.startDate)
+        for offset in 0...maxLookaheadDays {
+            let candidate = searchStart.addingDays(offset)
+            if isScheduled(habit: habit, schedule: schedule, on: candidate) {
+                return candidate
+            }
+        }
+        return nil
+    }
 }

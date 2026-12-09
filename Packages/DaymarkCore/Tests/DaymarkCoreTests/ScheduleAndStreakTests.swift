@@ -94,6 +94,13 @@ struct ScheduleAndStreakTests {
         #expect(ScheduleEngine.isScheduled(habit: habit, schedule: schedule, on: start.addingDays(1)) == false)
         #expect(ScheduleEngine.isScheduled(habit: habit, schedule: schedule, on: start.addingDays(2)) == false)
         #expect(ScheduleEngine.isScheduled(habit: habit, schedule: schedule, on: start.addingDays(3)) == true)
+        #expect(ScheduleEngine.nextScheduledDate(for: habit, schedule: schedule, from: start.addingDays(1)) == start.addingDays(3))
+
+        let sundayWorkout = Habit(name: "Sunday Run", startDate: start)
+        let sundaySchedule = HabitSchedule(habitId: sundayWorkout.id, scheduleType: .weekdays, daysOfWeek: [7])
+        // 2026-12-01 is Tuesday (ISO 2); next Sunday (ISO 7) is 2026-12-06
+        let nextSunday = ScheduleEngine.nextScheduledDate(for: sundayWorkout, schedule: sundaySchedule, from: start)
+        #expect(nextSunday?.rawValue == "2026-12-06")
     }
 
     @Test("Weekly quota streak counts consecutive qualifying weeks")

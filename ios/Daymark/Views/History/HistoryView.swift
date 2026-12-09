@@ -72,6 +72,9 @@ struct HistoryView: View {
                     headerRow
                     calendarCard
                     dayLogSection
+                    if !goalsOnSelectedDate.isEmpty {
+                        dayGoalsSection
+                    }
                 }
                 .padding(.horizontal, 18)
                 .padding(.top, 12)
@@ -323,6 +326,59 @@ struct HistoryView: View {
                         .animation(reduceMotion ? nil : .spring(response: 0.34, dampingFraction: 0.82), value: item.currentValue)
                     }
                     .buttonStyle(HabitRowButtonStyle())
+                }
+            }
+        }
+    }
+
+    private var goalsOnSelectedDate: [Goal] {
+        store.snapshot.goals.filter {
+            $0.status != .archived && $0.startDate <= selectedDate && selectedDate <= $0.endDate
+        }
+    }
+
+    private var dayGoalsSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("GOALS ON THIS DATE")
+                .font(.app(.caption2, weight: .bold))
+                .tracking(0.8)
+                .foregroundColor(Color.SubtitleText)
+
+            ForEach(goalsOnSelectedDate) { goal in
+                VStack(spacing: 8) {
+                    HStack(spacing: 12) {
+                        Image(systemName: goal.symbolName)
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundColor(Color(hex: goal.colorHex))
+                            .frame(width: 32, height: 32)
+                            .background(
+                                Color(hex: goal.colorHex).opacity(0.20),
+                                in: RoundedRectangle(cornerRadius: 9, style: .continuous)
+                            )
+
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(goal.name)
+                                .font(.app(.subheadline, weight: .semibold))
+                                .foregroundColor(Color.PrimaryText)
+                            Text("\(goal.startDate.startOfDay().formatted(date: .abbreviated, time: .omitted)) – \(goal.endDate.startOfDay().formatted(date: .abbreviated, time: .omitted))")
+                                .font(.app(.caption))
+                                .foregroundColor(Color.SubtitleText)
+                        }
+
+                        Spacer()
+
+                        Text("\(goal.progressPercent(on: selectedDate))%")
+                            .font(.app(.caption, weight: .bold))
+                            .monospacedDigit()
+                            .foregroundColor(Color.AccentLimeText)
+                    }
+
+                    LinearProgressBar(percent: goal.progressRatio(on: selectedDate))
+                }
+                .padding(13)
+                .background(Color.TertiaryBackground, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Color.Outline, lineWidth: 1)
                 }
             }
         }

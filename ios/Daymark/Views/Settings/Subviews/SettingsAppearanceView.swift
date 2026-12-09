@@ -54,7 +54,7 @@ struct SettingsAppearanceView: View {
             }
             .settingsSectionRows()
 
-            SettingsSectionFooter("OLED Dark uses true near-black (#08090B) surfaces paired with muted lime (#C4F36B).")
+            SettingsSectionFooter("Dark uses true near-black (#08090B) surfaces paired with lime (#C4F36B); System follows your iPhone appearance.")
         }
         .settingsSubviewPage(title: "Theme")
     }
@@ -66,9 +66,12 @@ struct SettingsFontView: View {
         store: AppGroupConfig.sharedDefaults
     ) private var appFontRaw: Int = AppFont.sfProRounded.rawValue
 
-    @State private var selection: AppFont = .current
     @Environment(\.dismiss) private var dismiss
     @Namespace private var animation
+
+    private var currentSelection: AppFont {
+        AppFont(rawValue: appFontRaw) ?? .sfProRounded
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -76,30 +79,37 @@ struct SettingsFontView: View {
 
             VStack(spacing: 0) {
                 ForEach(AppFont.allCases) { option in
+                    let isSelected = currentSelection == option
                     HStack {
-                        Text(option.displayName)
-                            .font(.app(.body, weight: .medium, font: option))
-                            .foregroundColor(Color.PrimaryText)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(option.displayName)
+                                .font(.app(.body, weight: .semibold, font: option))
+                                .foregroundColor(Color.PrimaryText)
+                            Text(option.subtitle)
+                                .font(.app(.caption, font: option))
+                                .foregroundColor(Color.SubtitleText)
+                        }
 
                         Spacer()
 
-                        if selection == option {
+                        if isSelected {
                             Image(systemName: "checkmark")
                                 .font(.app(.subheadline, weight: .bold))
                                 .foregroundColor(Color.AccentLimeText)
                                 .matchedGeometryEffect(id: "fontTick", in: animation)
                         }
                     }
-                    .frame(maxWidth: .infinity, minHeight: .settingsRowHeight)
+                    .frame(maxWidth: .infinity, minHeight: 56)
                     .contentShape(Rectangle())
                     .accessibilityElement(children: .combine)
                     .accessibilityAddTraits(.isButton)
-                    .accessibilityAddTraits(selection == option ? .isSelected : [])
+                    .accessibilityAddTraits(isSelected ? .isSelected : [])
                     .onTapGesture {
                         HapticsManager.impact(.light)
                         withAnimation(.easeInOut(duration: 0.16)) {
-                            selection = option
+                            appFontRaw = option.rawValue
                         }
+                        WidgetCenter.shared.reloadAllTimelines()
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
                             dismiss()
                         }
@@ -116,11 +126,5 @@ struct SettingsFontView: View {
             SettingsSectionFooter("Shared across DayMark and all Lock Screen / Home Screen widgets.")
         }
         .settingsSubviewPage(title: "Font")
-        .onDisappear {
-            if appFontRaw != selection.rawValue {
-                appFontRaw = selection.rawValue
-                WidgetCenter.shared.reloadAllTimelines()
-            }
-        }
     }
 }

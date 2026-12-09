@@ -8,6 +8,7 @@ struct LockSummaryWidget: Widget {
         StaticConfiguration(kind: kind, provider: DaymarkTimelineProvider()) { entry in
             LockSummaryEntryView(entry: entry)
                 .containerBackground(.clear, for: .widget)
+                .widgetURL(URL(string: "daymark://today"))
         }
         .configurationDisplayName("Daily Progress")
         .description("Glanceable completion percentage and next habits on your Lock Screen.")
@@ -33,7 +34,6 @@ struct LockSummaryEntryView: View {
                 }
                 .gaugeStyle(.accessoryCircularCapacity)
             }
-            .widgetURL(URL(string: "daymark://today"))
 
         case .accessoryRectangular:
             VStack(alignment: .leading, spacing: 2) {
@@ -67,7 +67,6 @@ struct LockSummaryEntryView: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .widgetURL(URL(string: "daymark://today"))
 
         default:
             EmptyView()

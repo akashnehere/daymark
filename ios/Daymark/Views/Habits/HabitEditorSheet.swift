@@ -1,11 +1,20 @@
 import DaymarkCore
 import SwiftUI
 
+private enum EditorScheduleTab: String, CaseIterable, Identifiable {
+    case daily = "Daily"
+    case weekly = "Weekly"
+    case interval = "Interval"
+
+    var id: String { rawValue }
+}
+
 struct HabitEditorSheet: View {
     @Environment(DaymarkStore.self) private var store
     @Environment(\.dismiss) private var dismiss
 
     let habitToEdit: Habit?
+    var createKind: Binding<CreateEntryKind>? = nil
 
     @State private var name: String = ""
     @State private var trackingType: TrackingType = .checkbox
@@ -13,6 +22,7 @@ struct HabitEditorSheet: View {
     @State private var unit: String = ""
     @State private var colorHex: String = HabitPalette.colors[0]
     @State private var symbolName: String = "checkmark.circle.fill"
+    @State private var scheduleTab: EditorScheduleTab = .daily
     @State private var scheduleType: ScheduleType = .daily
     @State private var selectedWeekdays: Set<Int> = [1, 2, 3, 4, 5]
     @State private var intervalDays: Int = 2
@@ -30,19 +40,51 @@ struct HabitEditorSheet: View {
     private let intervalPresets: [Int] = [15, 30, 45, 60, 120]
 
     private let symbolOptions: [String] = [
-        "checkmark.circle.fill", "figure.run", "book.fill", "drop.fill",
-        "figure.walk", "brain.head.profile", "bed.double.fill", "dumbbell.fill",
-        "leaf.fill", "sun.max.fill", "music.note", "laptopcomputer"
+        "checkmark.circle.fill", "pills.fill", "cross.case.fill", "drop.fill",
+        "figure.run", "book.fill", "figure.walk", "brain.head.profile",
+        "bed.double.fill", "dumbbell.fill", "leaf.fill", "sun.max.fill",
+        "music.note", "laptopcomputer"
     ]
 
-    private let weekdayLabels: [(Int, String)] = [
-        (1, "M"), (2, "T"), (3, "W"), (4, "T"), (5, "F"), (6, "S"), (7, "S")
+    private let weekdayMeta: [(iso: Int, letter: String, shortName: String, fullName: String)] = [
+        (1, "M", "Mon", "Monday"),
+        (2, "T", "Tue", "Tuesday"),
+        (3, "W", "Wed", "Wednesday"),
+        (4, "T", "Thu", "Thursday"),
+        (5, "F", "Fri", "Friday"),
+        (6, "S", "Sat", "Saturday"),
+        (7, "S", "Sun", "Sunday")
     ]
+
+    private var orderedWeekdays: [(iso: Int, letter: String, shortName: String, fullName: String)] {
+        // store.firstWeekday uses Foundation numbering (1=Sun ... 7=Sat); convert to ISO (1=Mon ... 7=Sun).
+        let firstISO = store.firstWeekday == 1 ? 7 : (store.firstWeekday - 1)
+        let startIndex = weekdayMeta.firstIndex { $0.iso == firstISO } ?? 0
+        return Array(weekdayMeta[startIndex...]) + Array(weekdayMeta[..<startIndex])
+    }
+
+    private var selectedDaysSummary: String {
+        let sorted = selectedWeekdays.sorted()
+        if sorted == [1, 2, 3, 4, 5] { return "Weekdays (Mon–Fri)" }
+        if sorted == [6, 7] { return "Weekends (Sat–Sun)" }
+        if sorted == Array(1...7) { return "Every day" }
+        let names = sorted.compactMap { iso in weekdayMeta.first { $0.iso == iso }?.shortName }
+        return "Every " + names.joined(separator: ", ")
+    }
 
     var body: some View {
         NavigationStack {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 18) {
+                    if let createKind {
+                        Picker("Type", selection: createKind) {
+                            ForEach(CreateEntryKind.allCases) { kind in
+                                Text(kind.rawValue).tag(kind)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                    }
+
                     nameAndIconSection
                     colorPaletteSection
                     trackingTypeSection
@@ -118,7 +160,10 @@ struct HabitEditorSheet: View {
                         ForEach(symbolOptions, id: \.self) { symbol in
                             let selected = symbolName == symbol
                             Button {
-                                symbolName = symbol
+                                HapticsManager.impact(.light)
+                                withAnimation(.spring(response: 0.25, dampingFraction: 0.82)) {
+                                    symbolName = symbol
+                                }
                             } label: {
                                 Image(systemName: symbol)
                                     .font(.system(size: 15, weight: .semibold))
@@ -130,6 +175,7 @@ struct HabitEditorSheet: View {
                                     )
                             }
                             .buttonStyle(.plain)
+                            .accessibilityAddTraits(selected ? .isSelected : [])
                         }
                     }
                 }
@@ -248,43 +294,77 @@ struct HabitEditorSheet: View {
                 .foregroundColor(Color.SubtitleText)
 
             VStack(spacing: 12) {
-                Picker("Schedule", selection: $scheduleType) {
-                    Text("Daily").tag(ScheduleType.daily)
-                    Text("Weekdays").tag(ScheduleType.weekdays)
-                    Text("Interval").tag(ScheduleType.interval)
-                    Text("Weekly").tag(ScheduleType.weeklyQuota)
+                Picker("Schedule", selection: $scheduleTab) {
+                    ForEach(EditorScheduleTab.allCases) { tab in
+                        Text(tab.rawValue).tag(tab)
+                    }
                 }
                 .pickerStyle(.segmented)
-
-                if scheduleType == .weekdays {
-                    HStack(spacing: 6) {
-                        ForEach(weekdayLabels, id: \.0) { day, label in
-                            let active = selectedWeekdays.contains(day)
-                            Button {
-                                if active && selectedWeekdays.count > 1 {
-                                    selectedWeekdays.remove(day)
-                                } else {
-                                    selectedWeekdays.insert(day)
-                                }
-                            } label: {
-                                Text(label)
-                                    .font(.app(.caption, weight: .bold))
-                                    .foregroundColor(active ? Color.AccentLimeInk : Color.SubtitleText)
-                                    .frame(maxWidth: .infinity)
-                                    .frame(height: 36)
-                                    .background(
-                                        active ? Color.AccentLime : Color.SecondaryBackground,
-                                        in: Circle()
-                                    )
-                            }
-                            .buttonStyle(.plain)
+                .onChange(of: scheduleTab) { _, newTab in
+                    switch newTab {
+                    case .daily:
+                        scheduleType = .daily
+                    case .interval:
+                        scheduleType = .interval
+                    case .weekly:
+                        if scheduleType != .weekdays && scheduleType != .weeklyQuota {
+                            scheduleType = .weekdays
                         }
                     }
-                } else if scheduleType == .interval {
+                }
+
+                if scheduleTab == .weekly {
+                    Picker("Weekly Type", selection: $scheduleType) {
+                        Text("Specific Days").tag(ScheduleType.weekdays)
+                        Text("Times / Week").tag(ScheduleType.weeklyQuota)
+                    }
+                    .pickerStyle(.segmented)
+
+                    if scheduleType == .weekdays {
+                        HStack(spacing: 6) {
+                            ForEach(orderedWeekdays, id: \.iso) { item in
+                                let active = selectedWeekdays.contains(item.iso)
+                                Button {
+                                    HapticsManager.impact(.light)
+                                    withAnimation(.spring(response: 0.25, dampingFraction: 0.82)) {
+                                        if active && selectedWeekdays.count > 1 {
+                                            selectedWeekdays.remove(item.iso)
+                                        } else {
+                                            selectedWeekdays.insert(item.iso)
+                                        }
+                                    }
+                                } label: {
+                                    Text(item.letter)
+                                        .font(.app(.caption, weight: .bold))
+                                        .foregroundColor(active ? Color.AccentLimeInk : Color.SubtitleText)
+                                        .frame(maxWidth: .infinity)
+                                        .frame(height: 36)
+                                        .background(
+                                            active ? Color.AccentLime : Color.SecondaryBackground,
+                                            in: Circle()
+                                        )
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(item.fullName)
+                                .accessibilityAddTraits(active ? .isSelected : [])
+                            }
+                        }
+
+                        Text(selectedDaysSummary)
+                            .font(.app(.caption, weight: .medium))
+                            .foregroundColor(Color.AccentLimeText)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    } else {
+                        Stepper("\(weeklyTarget) \(weeklyTarget == 1 ? "time" : "times") per week", value: $weeklyTarget, in: 1...7)
+                            .font(.app(.subheadline, weight: .medium))
+
+                        Text("Complete on any \(weeklyTarget) \(weeklyTarget == 1 ? "day" : "days") each week.")
+                            .font(.app(.caption))
+                            .foregroundColor(Color.SubtitleText)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                } else if scheduleTab == .interval {
                     Stepper("Every \(intervalDays) days", value: $intervalDays, in: 2...30)
-                        .font(.app(.subheadline, weight: .medium))
-                } else if scheduleType == .weeklyQuota {
-                    Stepper("\(weeklyTarget) times per week", value: $weeklyTarget, in: 1...7)
                         .font(.app(.subheadline, weight: .medium))
                 }
             }
@@ -394,6 +474,14 @@ struct HabitEditorSheet: View {
 
             if let sched = store.snapshot.schedulesByHabit[habit.id] {
                 scheduleType = sched.scheduleType
+                switch sched.scheduleType {
+                case .daily:
+                    scheduleTab = .daily
+                case .weekdays, .weeklyQuota:
+                    scheduleTab = .weekly
+                case .interval:
+                    scheduleTab = .interval
+                }
                 if !sched.daysOfWeek.isEmpty {
                     selectedWeekdays = Set(sched.daysOfWeek)
                 }

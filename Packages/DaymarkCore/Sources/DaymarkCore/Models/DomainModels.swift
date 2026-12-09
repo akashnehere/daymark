@@ -210,12 +210,114 @@ public struct Reminder: Identifiable, Codable, Equatable, Sendable {
     }
 }
 
+public enum GoalStatus: String, Codable, CaseIterable, Sendable {
+    case active
+    case completed
+    case archived
+}
+
+public enum GoalProgressMode: String, Codable, CaseIterable, Sendable {
+    /// Progress bar advances automatically from `startDate` toward `endDate`.
+    case timeline
+    /// Progress bar advances via logged progress (`currentValue / targetValue`).
+    case target
+}
+
+public struct Goal: Identifiable, Codable, Equatable, Sendable {
+    public let id: UUID
+    public var name: String
+    public var symbolName: String
+    public var colorHex: String
+    public var startDate: LocalDateKey
+    public var endDate: LocalDateKey
+    public var progressMode: GoalProgressMode
+    public var targetValue: Double
+    public var currentValue: Double
+    public var unit: String
+    public var status: GoalStatus
+    public var reminderEnabled: Bool
+    public var reminderTime: String?
+    public var notificationIds: [String]
+    public var sortOrder: Int
+    public var createdAt: Date
+    public var updatedAt: Date
+
+    public init(
+        id: UUID = UUID(),
+        name: String,
+        symbolName: String = "flag.fill",
+        colorHex: String = HabitPalette.colors[0],
+        startDate: LocalDateKey = LocalDateKey(),
+        endDate: LocalDateKey = LocalDateKey().addingDays(30),
+        progressMode: GoalProgressMode = .timeline,
+        targetValue: Double = 100,
+        currentValue: Double = 0,
+        unit: String = "",
+        status: GoalStatus = .active,
+        reminderEnabled: Bool = false,
+        reminderTime: String? = "09:00",
+        notificationIds: [String] = [],
+        sortOrder: Int = 0,
+        createdAt: Date = .now,
+        updatedAt: Date = .now
+    ) {
+        self.id = id
+        self.name = name
+        self.symbolName = symbolName
+        self.colorHex = colorHex
+        self.startDate = startDate
+        self.endDate = max(startDate, endDate)
+        self.progressMode = progressMode
+        self.targetValue = max(0.01, targetValue)
+        self.currentValue = max(0, currentValue)
+        self.unit = unit
+        self.status = status
+        self.reminderEnabled = reminderEnabled
+        self.reminderTime = reminderTime
+        self.notificationIds = notificationIds
+        self.sortOrder = sortOrder
+        self.createdAt = createdAt
+        self.updatedAt = updatedAt
+    }
+
+    public func daysRemaining(from today: LocalDateKey = LocalDateKey()) -> Int {
+        LocalDateKey.daysBetween(today, endDate)
+    }
+
+    public func daysUntilStart(from today: LocalDateKey = LocalDateKey()) -> Int {
+        LocalDateKey.daysBetween(today, startDate)
+    }
+
+    public func totalDurationDays() -> Int {
+        max(1, LocalDateKey.daysBetween(startDate, endDate))
+    }
+
+    public func progressRatio(on today: LocalDateKey = LocalDateKey()) -> Double {
+        if status == .completed { return 1.0 }
+        switch progressMode {
+        case .target:
+            guard targetValue > 0 else { return 0 }
+            return min(1.0, max(0.0, currentValue / targetValue))
+        case .timeline:
+            if today <= startDate { return 0 }
+            if today >= endDate { return 1.0 }
+            let elapsed = max(0, LocalDateKey.daysBetween(startDate, today))
+            return min(1.0, max(0.0, Double(elapsed) / Double(totalDurationDays())))
+        }
+    }
+
+    public func progressPercent(on today: LocalDateKey = LocalDateKey()) -> Int {
+        Int((progressRatio(on: today) * 100).rounded())
+    }
+}
+
 public struct DaymarkSnapshot: Equatable, Sendable {
     public var categories: [HabitCategory]
     public var habits: [Habit]
     public var schedulesByHabit: [UUID: HabitSchedule]
     public var logsByHabit: [UUID: [LocalDateKey: HabitLog]]
     public var remindersByHabit: [UUID: Reminder]
+    public var goals: [Goal]
     public var settings: [String: String]
 
     public init(
@@ -224,6 +326,7 @@ public struct DaymarkSnapshot: Equatable, Sendable {
         schedulesByHabit: [UUID: HabitSchedule] = [:],
         logsByHabit: [UUID: [LocalDateKey: HabitLog]] = [:],
         remindersByHabit: [UUID: Reminder] = [:],
+        goals: [Goal] = [],
         settings: [String: String] = [:]
     ) {
         self.categories = categories
@@ -231,6 +334,7 @@ public struct DaymarkSnapshot: Equatable, Sendable {
         self.schedulesByHabit = schedulesByHabit
         self.logsByHabit = logsByHabit
         self.remindersByHabit = remindersByHabit
+        self.goals = goals
         self.settings = settings
     }
 }
@@ -245,6 +349,7 @@ public struct DaymarkBackup: Codable, Equatable, Sendable {
     public let schedules: [HabitSchedule]
     public let logs: [HabitLog]
     public let reminders: [Reminder]
+    public let goals: [Goal]
     public let settings: [String: String]
 
     public init(
@@ -255,6 +360,7 @@ public struct DaymarkBackup: Codable, Equatable, Sendable {
         schedules: [HabitSchedule],
         logs: [HabitLog],
         reminders: [Reminder],
+        goals: [Goal] = [],
         settings: [String: String] = [:]
     ) {
         self.schemaVersion = schemaVersion
@@ -264,6 +370,24 @@ public struct DaymarkBackup: Codable, Equatable, Sendable {
         self.schedules = schedules
         self.logs = logs
         self.reminders = reminders
+        self.goals = goals
         self.settings = settings
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case schemaVersion, exportedAt, categories, habits, schedules, logs, reminders, goals, settings
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        schemaVersion = try container.decode(Int.self, forKey: .schemaVersion)
+        exportedAt = try container.decode(Date.self, forKey: .exportedAt)
+        categories = try container.decode([HabitCategory].self, forKey: .categories)
+        habits = try container.decode([Habit].self, forKey: .habits)
+        schedules = try container.decode([HabitSchedule].self, forKey: .schedules)
+        logs = try container.decode([HabitLog].self, forKey: .logs)
+        reminders = try container.decode([Reminder].self, forKey: .reminders)
+        goals = try container.decodeIfPresent([Goal].self, forKey: .goals) ?? []
+        settings = try container.decodeIfPresent([String: String].self, forKey: .settings) ?? [:]
     }
 }

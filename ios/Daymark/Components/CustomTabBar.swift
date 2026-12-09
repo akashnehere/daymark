@@ -1,3 +1,4 @@
+import DaymarkCore
 import SwiftUI
 
 enum DaymarkTab: String, CaseIterable, Identifiable {
@@ -35,6 +36,10 @@ struct CustomTabBar: View {
 
     @Namespace private var tabIndicator
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AppStorage(
+        AppGroupConfig.DefaultsKey.appFont,
+        store: AppGroupConfig.sharedDefaults
+    ) private var appFontRaw: Int = AppFont.sfProRounded.rawValue
 
     var body: some View {
         HStack(spacing: 4) {
@@ -106,7 +111,7 @@ struct CustomTabBar: View {
                     .frame(height: 22)
 
                 Text(tab.rawValue)
-                    .font(.app(size: 10.5, weight: isSelected ? .bold : .medium))
+                    .font(.app(size: 10.5, weight: isSelected ? .bold : .medium, font: AppFont(rawValue: appFontRaw) ?? .sfProRounded))
                     .foregroundColor(isSelected ? Color.PrimaryText : Color.EvenLighterText)
                     .lineLimit(1)
 

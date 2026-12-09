@@ -5,12 +5,19 @@ struct TodayView: View {
     @Environment(DaymarkStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Binding var deepLinkedHabitId: UUID?
+    @Binding var deepLinkedGoalId: UUID?
     var scrollToTopTrigger: Int = 0
     var onOpenCatalog: () -> Void
     var onAddHabit: () -> Void
 
     @State private var stepperItem: TodayHabitItem?
     @State private var habitToEdit: Habit?
+    @State private var goalForProgress: Goal?
+    @State private var goalToEdit: Goal?
+
+    private var activeGoals: [Goal] {
+        store.snapshot.goals.filter { $0.status == .active }
+    }
 
     private var summary: DailyDashboardSummary {
         store.todaySummary
@@ -34,13 +41,22 @@ struct TodayView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     headerRow
 
-                    if store.snapshot.habits.isEmpty {
+                    if store.snapshot.habits.isEmpty && store.snapshot.goals.isEmpty {
                         firstLaunchEmptyState
-                    } else if summary.items.isEmpty {
-                        restDayCard
                     } else {
-                        dailyProgressCard
-                        habitsListSection
+                        if !activeGoals.isEmpty {
+                            goalsListSection
+                        }
+
+                        if store.snapshot.habits.isEmpty {
+                            // Goals-only workspace still stays clean without blocking Today
+                            EmptyView()
+                        } else if summary.items.isEmpty {
+                            restDayCard
+                        } else {
+                            dailyProgressCard
+                            habitsListSection
+                        }
                     }
                 }
                 .padding(.horizontal, 18)
@@ -72,8 +88,31 @@ struct TodayView: View {
             HabitEditorSheet(habitToEdit: habit)
                 .environment(store)
         }
-        .onChange(of: deepLinkedHabitId) { _, newId in
+        .sheet(item: $goalToEdit) { goal in
+            GoalEditorSheet(goalToEdit: goal)
+                .environment(store)
+        }
+        .sheet(item: $goalForProgress) { goal in
+            GoalProgressSheet(
+                goal: goal,
+                today: store.todayKey,
+                onUpdate: { newValue, explicitStatus in
+                    withAnimation(reduceMotion ? nil : .spring(response: 0.40, dampingFraction: 0.84)) {
+                        store.updateGoalProgress(id: goal.id, currentValue: newValue, status: explicitStatus)
+                    }
+                },
+                onEdit: {
+                    goalToEdit = goal
+                }
+            )
+            .presentationDetents([.height(360)])
+            .presentationDragIndicator(.visible)
+        }
+        .onChange(of: deepLinkedHabitId, initial: true) { _, newId in
             guard let newId else { return }
+            if !summary.items.contains(where: { $0.habit.id == newId }) {
+                store.refreshFromDisk()
+            }
             if let item = summary.items.first(where: { $0.habit.id == newId }) {
                 if item.habit.trackingType == .checkbox {
                     withAnimation(reduceMotion ? nil : .spring(response: 0.36, dampingFraction: 0.82)) {
@@ -84,6 +123,20 @@ struct TodayView: View {
                 }
             }
             deepLinkedHabitId = nil
+        }
+        .onChange(of: deepLinkedGoalId, initial: true) { _, newGoalId in
+            guard let newGoalId else { return }
+            if !store.snapshot.goals.contains(where: { $0.id == newGoalId }) {
+                store.refreshFromDisk()
+            }
+            if let goal = store.snapshot.goals.first(where: { $0.id == newGoalId }) {
+                if goal.progressMode == .target {
+                    goalForProgress = goal
+                } else {
+                    goalToEdit = goal
+                }
+            }
+            deepLinkedGoalId = nil
         }
     }
 
@@ -118,6 +171,51 @@ struct TodayView: View {
             }
             .buttonStyle(HabitRowButtonStyle())
             .accessibilityLabel("Manage Habits")
+        }
+    }
+
+    private var goalsListSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("GOALS · \(activeGoals.count) ACTIVE")
+                .font(.app(.caption2, weight: .bold))
+                .tracking(0.9)
+                .foregroundColor(Color.SubtitleText)
+
+            LazyVStack(spacing: 10) {
+                ForEach(activeGoals) { goal in
+                    TodayGoalCard(goal: goal, today: store.todayKey) {
+                        HapticsManager.impact(.light)
+                        if goal.progressMode == .target {
+                            goalForProgress = goal
+                        } else {
+                            goalToEdit = goal
+                        }
+                    }
+                    .contextMenu {
+                        Button {
+                            goalToEdit = goal
+                        } label: {
+                            Label("Edit Goal", systemImage: "pencil")
+                        }
+
+                        Button {
+                            withAnimation(reduceMotion ? nil : .spring(response: 0.36, dampingFraction: 0.82)) {
+                                store.setGoalStatus(id: goal.id, status: .completed)
+                            }
+                        } label: {
+                            Label("Mark Complete", systemImage: "checkmark.circle")
+                        }
+
+                        Button(role: .destructive) {
+                            withAnimation(reduceMotion ? nil : .spring(response: 0.36, dampingFraction: 0.82)) {
+                                store.deleteGoal(id: goal.id)
+                            }
+                        } label: {
+                            Label("Delete Goal", systemImage: "trash")
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -344,6 +442,94 @@ struct TodayView: View {
         if done == total { return "Every scheduled habit is complete." }
         let remaining = total - done
         return "\(remaining) more \(remaining == 1 ? "habit" : "habits") to complete today."
+    }
+}
+
+private struct TodayGoalCard: View {
+    let goal: Goal
+    let today: LocalDateKey
+    let onTap: () -> Void
+
+    private var goalColor: Color {
+        Color(hex: goal.colorHex)
+    }
+
+    private var countdownText: String {
+        let startsIn = goal.daysUntilStart(from: today)
+        if startsIn > 0 {
+            return "Starts in \(startsIn)d"
+        }
+        let daysLeft = goal.daysRemaining(from: today)
+        if daysLeft > 0 { return "\(daysLeft)d left" }
+        if daysLeft == 0 { return "Ends today" }
+        return "Overdue"
+    }
+
+    private var subtitleText: String {
+        let endLabel = goal.endDate.startOfDay().formatted(date: .abbreviated, time: .omitted)
+        let pct = goal.progressPercent(on: today)
+        if goal.progressMode == .target {
+            let current = NumericStepperSheet.formatNumber(goal.currentValue)
+            let target = NumericStepperSheet.formatNumber(goal.targetValue)
+            let unitPart = goal.unit.isEmpty ? "" : " \(goal.unit)"
+            return "\(current)/\(target)\(unitPart) · \(pct)% · Ends \(endLabel)"
+        }
+        return "\(pct)% · Ends \(endLabel)"
+    }
+
+    var body: some View {
+        Button(action: onTap) {
+            VStack(spacing: 10) {
+                HStack(spacing: 12) {
+                    Image(systemName: goal.symbolName)
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundColor(goalColor)
+                        .frame(width: 34, height: 34)
+                        .background(
+                            goalColor.opacity(0.20),
+                            in: RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        )
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(goal.name)
+                            .font(.app(.body, weight: .semibold))
+                            .foregroundColor(Color.PrimaryText)
+                            .lineLimit(1)
+
+                        Text(subtitleText)
+                            .font(.app(.caption, weight: .medium))
+                            .monospacedDigit()
+                            .foregroundColor(Color.SubtitleText)
+                            .lineLimit(1)
+                    }
+
+                    Spacer(minLength: 8)
+
+                    Text(countdownText)
+                        .font(.app(.caption, weight: .bold))
+                        .monospacedDigit()
+                        .foregroundColor(goal.daysRemaining(from: today) <= 1 ? Color.AccentLimeInk : Color.AccentLimeText)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(
+                            goal.daysRemaining(from: today) <= 1 ? Color.AccentLime : Color.AccentLime.opacity(0.16),
+                            in: Capsule()
+                        )
+                }
+
+                LinearProgressBar(percent: goal.progressRatio(on: today))
+            }
+            .padding(14)
+            .background(Color.TertiaryBackground, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 15, style: .continuous)
+                    .stroke(Color.Outline, lineWidth: 1)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(HabitRowButtonStyle())
+        .accessibilityElement(children: .combine)
+        .accessibilityValue("\(countdownText), \(goal.progressPercent(on: today)) percent")
     }
 }
 

@@ -80,13 +80,18 @@ struct InsightsView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     headerRow
 
-                    if store.snapshot.habits.isEmpty {
+                    if store.snapshot.habits.isEmpty && store.snapshot.goals.isEmpty {
                         emptyState
-                    } else if let model = dashboard {
-                        summaryPair(model)
-                        heatmapCard(model.heatmapCells)
-                        trendChartCard(model.trendPoints)
-                        habitBreakdownSection(model.performances)
+                    } else {
+                        if !activeGoals.isEmpty {
+                            goalsSection
+                        }
+                        if let model = dashboard, !store.snapshot.habits.isEmpty {
+                            summaryPair(model)
+                            heatmapCard(model.heatmapCells)
+                            trendChartCard(model.trendPoints)
+                            habitBreakdownSection(model.performances)
+                        }
                     }
                 }
                 .padding(.horizontal, 18)
@@ -346,6 +351,50 @@ struct InsightsView: View {
                         .font(.app(.subheadline, weight: .bold))
                         .monospacedDigit()
                         .foregroundColor(perf.consistencyPercent >= 80 ? Color.AccentLimeText : Color.PrimaryText)
+                }
+                .padding(14)
+                .background(Color.TertiaryBackground, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 13, style: .continuous).stroke(Color.Outline, lineWidth: 1)
+                }
+            }
+        }
+    }
+
+    private var activeGoals: [Goal] {
+        store.snapshot.goals.filter { $0.status == .active || $0.status == .completed }
+    }
+
+    private var goalsSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("GOALS")
+                .font(.app(.caption2, weight: .bold))
+                .tracking(0.8)
+                .foregroundColor(Color.SubtitleText)
+
+            ForEach(activeGoals) { goal in
+                VStack(spacing: 8) {
+                    HStack(spacing: 12) {
+                        Circle()
+                            .fill(Color(hex: goal.colorHex))
+                            .frame(width: 10, height: 10)
+
+                        Text(goal.name)
+                            .font(.app(.subheadline, weight: .semibold))
+                            .foregroundColor(Color.PrimaryText)
+                            .lineLimit(1)
+
+                        Spacer()
+
+                        let daysLeft = goal.daysRemaining(from: store.todayKey)
+                        let suffix = goal.status == .completed ? "Done" : (daysLeft >= 0 ? "\(daysLeft)d left" : "Ended")
+                        Text("\(goal.progressPercent(on: store.todayKey))% · \(suffix)")
+                            .font(.app(.subheadline, weight: .bold))
+                            .monospacedDigit()
+                            .foregroundColor(Color.AccentLimeText)
+                    }
+
+                    LinearProgressBar(percent: goal.progressRatio(on: store.todayKey))
                 }
                 .padding(14)
                 .background(Color.TertiaryBackground, in: RoundedRectangle(cornerRadius: 13, style: .continuous))

@@ -12,6 +12,7 @@ enum SettingsRoute: Hashable {
     case font
     case notifications
     case backups
+    case about
     case eraseData
 }
 
@@ -69,6 +70,11 @@ struct SettingsView: View {
     @State private var showExporter = false
     @State private var showImporter = false
     @State private var exportDocument = BackupDocument(data: Data())
+
+    private var appVersionLabel: String {
+        let short = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+        return "v\(short)"
+    }
 
     private var themeMode: AppThemeMode {
         AppThemeMode(rawValue: colourSchemeRaw) ?? .dark
@@ -261,18 +267,34 @@ struct SettingsView: View {
                         )
                     }
 
+                    section("ABOUT") {
+                        settingsNavRow(
+                            route: .about,
+                            icon: "info.circle.fill",
+                            iconBg: Color(hex: "#279AF4"),
+                            title: "About DayMark",
+                            trailing: appVersionLabel
+                        )
+                    }
+
                     #if DEBUG
                     section("DEVELOPER (DEBUG ONLY)") {
                         settingsButtonRow(
                             icon: "wand.and.stars",
                             iconBg: Color(hex: "#C56AF7"),
                             title: "Load Sample Routine",
-                            trailing: "5 habits"
+                            trailing: "7 habits · 4 goals"
                         ) {
                             store.loadSampleRoutine()
                         }
                     }
                     #endif
+
+                    Text("DayMark \(appVersionLabel) · Akash Nehere")
+                        .font(.app(.caption, weight: .medium))
+                        .foregroundColor(Color.EvenLighterText)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .padding(.top, 4)
                 }
                 .padding(.horizontal, 18)
                 .padding(.top, 12)
@@ -297,6 +319,8 @@ struct SettingsView: View {
                     SettingsNotificationsView()
                 case .backups:
                     SettingsBackupsView()
+                case .about:
+                    SettingsAboutView()
                 case .eraseData:
                     SettingsEraseView()
                 }

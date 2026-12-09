@@ -40,7 +40,10 @@
 		DM000034 /* DataSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100034 /* DataSyncManager.swift */; };
 		DM000035 /* SettingsBackupsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100035 /* SettingsBackupsView.swift */; };
 		DM000036 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DM100036 /* PrivacyInfo.xcprivacy */; };
+		DM000037 /* GoalEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100037 /* GoalEditorSheet.swift */; };
+		DM000038 /* SettingsAboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100038 /* SettingsAboutView.swift */; };
 		DM000113 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DM100112 /* PrivacyInfo.xcprivacy */; };
+		DM000114 /* GoalCountdownWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100113 /* GoalCountdownWidget.swift */; };
 		DM000019 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DM100019 /* Assets.xcassets */; };
 		DM000020 /* DaymarkCore in Frameworks */ = {isa = PBXBuildFile; productRef = DM600001 /* DaymarkCore */; };
 		DM000021 /* DaymarkWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DM200002 /* DaymarkWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -119,7 +122,10 @@
 		DM100034 /* DataSyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataSyncManager.swift; sourceTree = "<group>"; };
 		DM100035 /* SettingsBackupsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsBackupsView.swift; sourceTree = "<group>"; };
 		DM100036 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		DM100037 /* GoalEditorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalEditorSheet.swift; sourceTree = "<group>"; };
+		DM100038 /* SettingsAboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsAboutView.swift; sourceTree = "<group>"; };
 		DM100112 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		DM100113 /* GoalCountdownWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalCountdownWidget.swift; sourceTree = "<group>"; };
 		DM100101 /* DaymarkWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaymarkWidgetsBundle.swift; sourceTree = "<group>"; };
 		DM100102 /* DaymarkTimelineProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaymarkTimelineProvider.swift; sourceTree = "<group>"; };
 		DM100103 /* LockSummaryWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockSummaryWidget.swift; sourceTree = "<group>"; };
@@ -187,6 +193,7 @@
 				DM100103 /* LockSummaryWidget.swift */,
 				DM100104 /* TodayHabitsWidget.swift */,
 				DM100105 /* WeeklyOverviewWidget.swift */,
+				DM100113 /* GoalCountdownWidget.swift */,
 				DM100106 /* HabitIntents.swift */,
 				DM100107 /* QuickCheckInControl.swift */,
 				DM100108 /* Assets.xcassets */,
@@ -266,6 +273,7 @@
 			isa = PBXGroup;
 			children = (
 				DM100014 /* HabitEditorSheet.swift */,
+				DM100037 /* GoalEditorSheet.swift */,
 				DM100015 /* HabitsCatalogView.swift */,
 			);
 			path = Habits;
@@ -307,6 +315,7 @@
 				DM100030 /* SettingsNotificationsView.swift */,
 				DM100031 /* SettingsEraseView.swift */,
 				DM100035 /* SettingsBackupsView.swift */,
+				DM100038 /* SettingsAboutView.swift */,
 			);
 			path = Subviews;
 			sourceTree = "<group>";
@@ -456,6 +465,8 @@
 				DM000033 /* CheckpointView.swift in Sources */,
 				DM000034 /* DataSyncManager.swift in Sources */,
 				DM000035 /* SettingsBackupsView.swift in Sources */,
+				DM000037 /* GoalEditorSheet.swift in Sources */,
+				DM000038 /* SettingsAboutView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -473,6 +484,7 @@
 				DM000108 /* Color+Daymark.swift in Sources */,
 				DM000109 /* Font+App.swift in Sources */,
 				DM000110 /* RingView.swift in Sources */,
+				DM000114 /* GoalCountdownWidget.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
