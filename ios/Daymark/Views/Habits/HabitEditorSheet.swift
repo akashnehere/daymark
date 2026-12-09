@@ -14,7 +14,6 @@ struct HabitEditorSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     let habitToEdit: Habit?
-    var createKind: Binding<CreateEntryKind>? = nil
 
     @State private var name: String = ""
     @State private var trackingType: TrackingType = .checkbox
@@ -76,15 +75,6 @@ struct HabitEditorSheet: View {
         NavigationStack {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 18) {
-                    if let createKind {
-                        Picker("Type", selection: createKind) {
-                            ForEach(CreateEntryKind.allCases) { kind in
-                                Text(kind.rawValue).tag(kind)
-                            }
-                        }
-                        .pickerStyle(.segmented)
-                    }
-
                     nameAndIconSection
                     colorPaletteSection
                     trackingTypeSection

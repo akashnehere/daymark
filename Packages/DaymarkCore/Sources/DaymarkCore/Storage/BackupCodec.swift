@@ -7,9 +7,6 @@ public enum BackupError: Error, LocalizedError, Equatable {
     case orphanSchedule(UUID)
     case orphanLog(UUID)
     case orphanReminder(UUID)
-    case emptyGoalName(UUID)
-    case invalidGoalDates(UUID)
-    case invalidGoalTargetValue(UUID)
 
     public var errorDescription: String? {
         switch self {
@@ -25,12 +22,6 @@ public enum BackupError: Error, LocalizedError, Equatable {
             return "Log references unknown habit \(habitId.uuidString)"
         case .orphanReminder(let habitId):
             return "Reminder references unknown habit \(habitId.uuidString)"
-        case .emptyGoalName(let id):
-            return "Goal \(id.uuidString) has an empty name"
-        case .invalidGoalDates(let id):
-            return "Goal \(id.uuidString) has an end date before its start date"
-        case .invalidGoalTargetValue(let id):
-            return "Goal \(id.uuidString) has an invalid target value"
         }
     }
 }
@@ -76,18 +67,6 @@ public enum BackupCodec {
         }
         for reminder in backup.reminders where !habitIds.contains(reminder.habitId) {
             throw BackupError.orphanReminder(reminder.habitId)
-        }
-
-        for goal in backup.goals {
-            if goal.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                throw BackupError.emptyGoalName(goal.id)
-            }
-            if goal.endDate < goal.startDate {
-                throw BackupError.invalidGoalDates(goal.id)
-            }
-            if goal.targetValue <= 0 {
-                throw BackupError.invalidGoalTargetValue(goal.id)
-            }
         }
     }
 }

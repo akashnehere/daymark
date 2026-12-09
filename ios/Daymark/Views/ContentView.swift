@@ -10,11 +10,10 @@ private enum ContentActiveSheet: String, Identifiable {
 
 struct ContentView: View {
     @Environment(DaymarkStore.self) private var store
+    @Environment(AppLockManager.self) private var appLock
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Binding var currentTab: DaymarkTab
     @Binding var deepLinkedHabitId: UUID?
-    @Binding var deepLinkedGoalId: UUID?
-    @Binding var shouldOpenNewGoal: Bool
 
     @AppStorage(
         AppGroupConfig.DefaultsKey.appFont,
@@ -22,9 +21,11 @@ struct ContentView: View {
     ) private var appFontRaw: Int = AppFont.sfProRounded.rawValue
 
     @State private var activeSheet: ContentActiveSheet?
-    @State private var createKind: CreateEntryKind = .habit
     @State private var settingsPath = NavigationPath()
     @State private var scrollTriggers: [DaymarkTab: Int] = [:]
+    @State private var unseenWhatsNew: [WhatsNewRelease] = []
+    @State private var showWhatsNew = false
+    @State private var checkedWhatsNew = false
 
     private var showsTabBar: Bool {
         !(currentTab == .settings && !settingsPath.isEmpty)
@@ -38,11 +39,9 @@ struct ContentView: View {
                 tabLayer(for: .today) {
                     TodayView(
                         deepLinkedHabitId: $deepLinkedHabitId,
-                        deepLinkedGoalId: $deepLinkedGoalId,
                         scrollToTopTrigger: scrollTriggers[.today, default: 0],
                         onOpenCatalog: { activeSheet = .manageHabits },
                         onAddHabit: {
-                            createKind = .habit
                             activeSheet = .newHabit
                         }
                     )
@@ -97,37 +96,40 @@ struct ContentView: View {
             activeSheet = nil
             if !settingsPath.isEmpty { settingsPath = NavigationPath() }
         }
-        .onChange(of: deepLinkedGoalId, initial: true) { _, newId in
-            guard newId != nil else { return }
-            activeSheet = nil
-            if !settingsPath.isEmpty { settingsPath = NavigationPath() }
-        }
-        .onChange(of: shouldOpenNewGoal, initial: true) { _, openNew in
-            guard openNew else { return }
-            if !settingsPath.isEmpty { settingsPath = NavigationPath() }
-            currentTab = .today
-            createKind = .goal
-            activeSheet = .newHabit
-            shouldOpenNewGoal = false
-        }
         .sheet(item: $activeSheet) { sheet in
             switch sheet {
             case .newHabit:
-                Group {
-                    switch createKind {
-                    case .habit:
-                        HabitEditorSheet(habitToEdit: nil, createKind: $createKind)
-                    case .goal:
-                        GoalEditorSheet(goalToEdit: nil, createKind: $createKind)
-                    }
-                }
-                .environment(store)
+                HabitEditorSheet(habitToEdit: nil)
+                    .environment(store)
             case .manageHabits:
                 NavigationStack {
                     HabitsCatalogView()
                 }
                 .environment(store)
             }
+        }
+        .sheet(isPresented: $showWhatsNew) {
+            WhatsNewSheet(releases: unseenWhatsNew.isEmpty ? WhatsNew.latest : unseenWhatsNew)
+        }
+        .onAppear {
+            presentWhatsNewIfNeeded()
+        }
+        .onChange(of: appLock.isLocked) { _, locked in
+            if !locked {
+                presentWhatsNewIfNeeded()
+            }
+        }
+    }
+
+    private func presentWhatsNewIfNeeded() {
+        guard !checkedWhatsNew, !appLock.isLocked, deepLinkedHabitId == nil else { return }
+        checkedWhatsNew = true
+        let unseen = WhatsNew.unseenReleases
+        guard !unseen.isEmpty else { return }
+        unseenWhatsNew = unseen
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+            guard !appLock.isLocked, activeSheet == nil else { return }
+            showWhatsNew = true
         }
     }
 

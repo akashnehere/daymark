@@ -6,8 +6,6 @@ struct DaymarkApp: App {
     @State private var store = DaymarkStore()
     @State private var appLock = AppLockManager()
     @State private var deepLinkedHabitId: UUID?
-    @State private var deepLinkedGoalId: UUID?
-    @State private var shouldOpenNewGoal = false
     @State private var pendingDeepLinkURL: URL?
     @State private var currentTab: DaymarkTab = .today
 
@@ -27,9 +25,7 @@ struct DaymarkApp: App {
             ZStack {
                 ContentView(
                     currentTab: $currentTab,
-                    deepLinkedHabitId: $deepLinkedHabitId,
-                    deepLinkedGoalId: $deepLinkedGoalId,
-                    shouldOpenNewGoal: $shouldOpenNewGoal
+                    deepLinkedHabitId: $deepLinkedHabitId
                 )
                 .environment(store)
                 .environment(appLock)
@@ -50,10 +46,6 @@ struct DaymarkApp: App {
                 ReminderScheduler.shared.onOpenHabit = { habitId in
                     currentTab = .today
                     deepLinkedHabitId = habitId
-                }
-                ReminderScheduler.shared.onOpenGoal = { goalId in
-                    currentTab = .today
-                    deepLinkedGoalId = goalId
                 }
                 Task { await ReminderScheduler.shared.refreshAuthorizationStatus() }
             }
@@ -91,9 +83,6 @@ struct DaymarkApp: App {
         switch url.host?.lowercased() {
         case "today":
             currentTab = .today
-        case "new-goal":
-            currentTab = .today
-            shouldOpenNewGoal = true
         case "insights":
             currentTab = .insights
         case "history":
@@ -105,12 +94,6 @@ struct DaymarkApp: App {
             if let uuidString = url.pathComponents.dropFirst().first,
                let id = UUID(uuidString: uuidString) {
                 deepLinkedHabitId = id
-            }
-        case "goal":
-            currentTab = .today
-            if let uuidString = url.pathComponents.dropFirst().first,
-               let id = UUID(uuidString: uuidString) {
-                deepLinkedGoalId = id
             }
         default:
             currentTab = .today

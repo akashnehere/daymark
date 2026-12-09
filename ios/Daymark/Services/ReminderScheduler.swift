@@ -8,7 +8,6 @@ final class ReminderScheduler: NSObject, ObservableObject, UNUserNotificationCen
 
     @Published private(set) var authorizationStatus: UNAuthorizationStatus = .notDetermined
     var onOpenHabit: ((UUID) -> Void)?
-    var onOpenGoal: ((UUID) -> Void)?
 
     private override init() {
         super.init()
@@ -42,11 +41,11 @@ final class ReminderScheduler: NSObject, ObservableObject, UNUserNotificationCen
     func syncAll(snapshot: DaymarkSnapshot, repository: HabitRepository) async {
         let center = UNUserNotificationCenter.current()
 
-        // Cancel every previously scheduled DayMark habit and goal notification deterministically
+        // Cancel every previously scheduled DayMark habit notification deterministically
         let pending = await center.pendingNotificationRequests()
         let existingIds = pending
             .map(\.identifier)
-            .filter { $0.hasPrefix("daymark.rem.") || $0.hasPrefix("daymark.goal.rem.") }
+            .filter { $0.hasPrefix("daymark.rem.") }
         if !existingIds.isEmpty {
             center.removePendingNotificationRequests(withIdentifiers: existingIds)
         }
@@ -59,16 +58,9 @@ final class ReminderScheduler: NSObject, ObservableObject, UNUserNotificationCen
             return (habit, schedule, reminder)
         }
 
-        let activeGoalReminders = snapshot.goals.filter {
-            $0.status == .active && $0.reminderEnabled
-        }
-
-        guard !items.isEmpty || !activeGoalReminders.isEmpty else {
+        guard !items.isEmpty else {
             for habit in snapshot.habits where snapshot.remindersByHabit[habit.id] != nil {
                 try? repository.updateReminderNotificationIds(habitId: habit.id, notificationIds: [])
-            }
-            for goal in snapshot.goals where !goal.notificationIds.isEmpty {
-                try? repository.updateGoalNotificationIds(goalId: goal.id, notificationIds: [])
             }
             return
         }
@@ -78,15 +70,11 @@ final class ReminderScheduler: NSObject, ObservableObject, UNUserNotificationCen
             for item in items {
                 try? repository.updateReminderNotificationIds(habitId: item.habit.id, notificationIds: [])
             }
-            for goal in snapshot.goals where !goal.notificationIds.isEmpty {
-                try? repository.updateGoalNotificationIds(goalId: goal.id, notificationIds: [])
-            }
             return
         }
 
-        let specs = ReminderTriggerPlanner.planTriggers(for: items, goals: snapshot.goals)
+        let specs = ReminderTriggerPlanner.planTriggers(for: items)
         var idsByHabit: [UUID: [String]] = [:]
-        var idsByGoal: [UUID: [String]] = [:]
 
         for spec in specs {
             let content = UNMutableNotificationContent()
@@ -94,9 +82,7 @@ final class ReminderScheduler: NSObject, ObservableObject, UNUserNotificationCen
             content.body = spec.body
             content.sound = .default
             content.threadIdentifier = spec.habitId.uuidString
-            content.userInfo = spec.isGoal
-                ? ["goalId": spec.habitId.uuidString]
-                : ["habitId": spec.habitId.uuidString]
+            content.userInfo = ["habitId": spec.habitId.uuidString]
 
             var dateComponents = DateComponents()
             dateComponents.hour = spec.hour
@@ -110,11 +96,7 @@ final class ReminderScheduler: NSObject, ObservableObject, UNUserNotificationCen
 
             do {
                 try await center.add(request)
-                if spec.isGoal {
-                    idsByGoal[spec.habitId, default: []].append(spec.identifier)
-                } else {
-                    idsByHabit[spec.habitId, default: []].append(spec.identifier)
-                }
+                idsByHabit[spec.habitId, default: []].append(spec.identifier)
             } catch {
                 // Keep syncing remaining slots even if a single request fails
             }
@@ -123,12 +105,6 @@ final class ReminderScheduler: NSObject, ObservableObject, UNUserNotificationCen
         for habit in snapshot.habits where snapshot.remindersByHabit[habit.id] != nil {
             let scheduledIds = idsByHabit[habit.id] ?? []
             try? repository.updateReminderNotificationIds(habitId: habit.id, notificationIds: scheduledIds)
-        }
-        for goal in snapshot.goals {
-            let scheduledIds = idsByGoal[goal.id] ?? []
-            if goal.notificationIds != scheduledIds {
-                try? repository.updateGoalNotificationIds(goalId: goal.id, notificationIds: scheduledIds)
-            }
         }
     }
 
@@ -146,11 +122,7 @@ final class ReminderScheduler: NSObject, ObservableObject, UNUserNotificationCen
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
         let userInfo = response.notification.request.content.userInfo
-        if let rawId = userInfo["goalId"] as? String, let uuid = UUID(uuidString: rawId) {
-            Task { @MainActor in
-                ReminderScheduler.shared.onOpenGoal?(uuid)
-            }
-        } else if let rawId = userInfo["habitId"] as? String, let uuid = UUID(uuidString: rawId) {
+        if let rawId = userInfo["habitId"] as? String, let uuid = UUID(uuidString: rawId) {
             Task { @MainActor in
                 ReminderScheduler.shared.onOpenHabit?(uuid)
             }

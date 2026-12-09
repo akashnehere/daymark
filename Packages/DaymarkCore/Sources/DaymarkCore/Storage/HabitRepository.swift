@@ -2,13 +2,11 @@ import Foundation
 
 public enum RepositoryError: Error, LocalizedError, Equatable {
     case habitNotFound(UUID)
-    case goalNotFound(UUID)
     case invalidData(String)
 
     public var errorDescription: String? {
         switch self {
         case .habitNotFound(let id): return "Habit not found: \(id.uuidString)"
-        case .goalNotFound(let id): return "Goal not found: \(id.uuidString)"
         case .invalidData(let message): return "Invalid persisted data: \(message)"
         }
     }
@@ -47,40 +45,6 @@ public final class HabitRepository: Sendable {
                 try applyMigrationV3()
                 try db.setUserVersion(3)
             }
-            if version < 4 {
-                try applyMigrationV4()
-                try db.setUserVersion(4)
-            }
-        }
-    }
-
-    private func applyMigrationV4() throws {
-        let statements = [
-            """
-            CREATE TABLE IF NOT EXISTS goal (
-                id TEXT PRIMARY KEY NOT NULL,
-                name TEXT NOT NULL,
-                symbol_name TEXT NOT NULL,
-                color_hex TEXT NOT NULL,
-                start_date TEXT NOT NULL,
-                end_date TEXT NOT NULL,
-                progress_mode TEXT NOT NULL CHECK (progress_mode IN ('timeline', 'target')),
-                target_value REAL NOT NULL CHECK (target_value > 0),
-                current_value REAL NOT NULL DEFAULT 0,
-                unit TEXT NOT NULL DEFAULT '',
-                status TEXT NOT NULL CHECK (status IN ('active', 'completed', 'archived')),
-                reminder_enabled INTEGER NOT NULL DEFAULT 0,
-                reminder_time TEXT,
-                notification_ids_json TEXT NOT NULL DEFAULT '[]',
-                sort_order INTEGER NOT NULL DEFAULT 0,
-                created_at TEXT NOT NULL,
-                updated_at TEXT NOT NULL
-            );
-            """,
-            "CREATE INDEX IF NOT EXISTS idx_goal_status_order ON goal(status, sort_order);"
-        ]
-        for sql in statements {
-            try db.execute(sql)
         }
     }
 
@@ -232,7 +196,6 @@ public final class HabitRepository: Sendable {
         let schedules = try fetchSchedules()
         let logs = try fetchLogs()
         let reminders = try fetchReminders()
-        let goals = try fetchGoals()
         let settings = try fetchSettings()
 
         var schedulesByHabit: [UUID: HabitSchedule] = [:]
@@ -256,7 +219,6 @@ public final class HabitRepository: Sendable {
             schedulesByHabit: schedulesByHabit,
             logsByHabit: logsByHabit,
             remindersByHabit: remindersByHabit,
-            goals: goals,
             settings: settings
         )
     }
@@ -397,47 +359,6 @@ public final class HabitRepository: Sendable {
             (try row.text(0), try row.text(1))
         }
         return Dictionary(uniqueKeysWithValues: pairs)
-    }
-
-    public func fetchGoals() throws -> [Goal] {
-        try db.query(
-            """
-            SELECT id, name, symbol_name, color_hex, start_date, end_date,
-                   progress_mode, target_value, current_value, unit, status,
-                   reminder_enabled, reminder_time, notification_ids_json,
-                   sort_order, created_at, updated_at
-            FROM goal
-            ORDER BY sort_order ASC, end_date ASC, created_at ASC;
-            """
-        ) { row in
-            guard let id = UUID(uuidString: try row.text(0)),
-                  let startDate = LocalDateKey(rawValue: try row.text(4)),
-                  let endDate = LocalDateKey(rawValue: try row.text(5)),
-                  let progressMode = GoalProgressMode(rawValue: try row.text(6)),
-                  let status = GoalStatus(rawValue: try row.text(10)) else {
-                throw RepositoryError.invalidData("Corrupted goal row")
-            }
-            let ids: [String] = Self.decodeJSON(try row.text(13)) ?? []
-            return Goal(
-                id: id,
-                name: try row.text(1),
-                symbolName: try row.text(2),
-                colorHex: try row.text(3),
-                startDate: startDate,
-                endDate: endDate,
-                progressMode: progressMode,
-                targetValue: row.double(7),
-                currentValue: row.double(8),
-                unit: try row.text(9),
-                status: status,
-                reminderEnabled: row.bool(11),
-                reminderTime: row.optionalText(12),
-                notificationIds: ids,
-                sortOrder: row.integer(14),
-                createdAt: Self.parseDate(try row.text(15)) ?? .now,
-                updatedAt: Self.parseDate(try row.text(16)) ?? .now
-            )
-        }
     }
 
     // MARK: - Writes
@@ -617,72 +538,6 @@ public final class HabitRepository: Sendable {
         )
     }
 
-    public func upsertGoal(_ goal: Goal) throws {
-        try db.execute(
-            """
-            INSERT INTO goal (
-                id, name, symbol_name, color_hex, start_date, end_date,
-                progress_mode, target_value, current_value, unit, status,
-                reminder_enabled, reminder_time, notification_ids_json,
-                sort_order, created_at, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            ON CONFLICT(id) DO UPDATE SET
-                name = excluded.name,
-                symbol_name = excluded.symbol_name,
-                color_hex = excluded.color_hex,
-                start_date = excluded.start_date,
-                end_date = excluded.end_date,
-                progress_mode = excluded.progress_mode,
-                target_value = excluded.target_value,
-                current_value = excluded.current_value,
-                unit = excluded.unit,
-                status = excluded.status,
-                reminder_enabled = excluded.reminder_enabled,
-                reminder_time = excluded.reminder_time,
-                notification_ids_json = excluded.notification_ids_json,
-                sort_order = excluded.sort_order,
-                updated_at = excluded.updated_at;
-            """,
-            bindings: [
-                .text(goal.id.uuidString),
-                .text(goal.name),
-                .text(goal.symbolName),
-                .text(goal.colorHex),
-                .text(goal.startDate.rawValue),
-                .text(goal.endDate.rawValue),
-                .text(goal.progressMode.rawValue),
-                .real(goal.targetValue),
-                .real(goal.currentValue),
-                .text(goal.unit),
-                .text(goal.status.rawValue),
-                .integer(goal.reminderEnabled ? 1 : 0),
-                goal.reminderTime.map { .text($0) } ?? .null,
-                .text(Self.encodeJSON(goal.notificationIds)),
-                .integer(Int64(goal.sortOrder)),
-                .text(Self.formatDate(goal.createdAt)),
-                .text(Self.formatDate(goal.updatedAt))
-            ]
-        )
-    }
-
-    public func setGoalStatus(id: UUID, status: GoalStatus, updatedAt: Date = .now) throws {
-        try db.execute(
-            "UPDATE goal SET status = ?, updated_at = ? WHERE id = ?;",
-            bindings: [.text(status.rawValue), .text(Self.formatDate(updatedAt)), .text(id.uuidString)]
-        )
-    }
-
-    public func updateGoalNotificationIds(goalId: UUID, notificationIds: [String]) throws {
-        try db.execute(
-            "UPDATE goal SET notification_ids_json = ? WHERE id = ?;",
-            bindings: [.text(Self.encodeJSON(notificationIds)), .text(goalId.uuidString)]
-        )
-    }
-
-    public func deleteGoal(id: UUID) throws {
-        try db.execute("DELETE FROM goal WHERE id = ?;", bindings: [.text(id.uuidString)])
-    }
-
     public func setSetting(key: String, value: String, now: Date = .now) throws {
         try db.execute(
             """
@@ -703,7 +558,6 @@ public final class HabitRepository: Sendable {
             try db.execute("DELETE FROM habit_schedule;")
             try db.execute("DELETE FROM habit;")
             try db.execute("DELETE FROM habit_category;")
-            try db.execute("DELETE FROM goal;")
             try db.execute("DELETE FROM app_setting;")
         }
     }
@@ -727,7 +581,6 @@ public final class HabitRepository: Sendable {
             schedules: schedules,
             logs: logs,
             reminders: reminders,
-            goals: snapshot.goals,
             settings: snapshot.settings
         )
     }
@@ -756,11 +609,6 @@ public final class HabitRepository: Sendable {
                 var sanitized = reminder
                 sanitized.notificationIds = []
                 try insertOrUpdateReminderRow(sanitized)
-            }
-            for goal in backup.goals {
-                var sanitized = goal
-                sanitized.notificationIds = []
-                try upsertGoal(sanitized)
             }
             for (key, value) in backup.settings {
                 try setSetting(key: key, value: value)

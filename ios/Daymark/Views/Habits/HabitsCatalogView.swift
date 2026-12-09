@@ -6,17 +6,7 @@ struct HabitsCatalogView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var editingHabit: Habit?
-    @State private var editingGoal: Goal?
     @State private var showNewSheet = false
-    @State private var createKind: CreateEntryKind = .habit
-
-    private var activeGoals: [Goal] {
-        store.snapshot.goals.filter { $0.status == .active }
-    }
-
-    private var finishedGoals: [Goal] {
-        store.snapshot.goals.filter { $0.status != .active }
-    }
 
     private var activeHabits: [Habit] {
         store.snapshot.habits.filter { $0.status == .active }
@@ -28,22 +18,6 @@ struct HabitsCatalogView: View {
 
     var body: some View {
         List {
-            if !activeGoals.isEmpty {
-                Section("Active Goals") {
-                    ForEach(activeGoals) { goal in
-                        goalRow(goal)
-                    }
-                }
-            }
-
-            if !finishedGoals.isEmpty {
-                Section("Completed & Archived Goals") {
-                    ForEach(finishedGoals) { goal in
-                        goalRow(goal)
-                    }
-                }
-            }
-
             if !activeHabits.isEmpty {
                 Section("Active Habits") {
                     ForEach(activeHabits) { habit in
@@ -53,7 +27,7 @@ struct HabitsCatalogView: View {
             }
 
             if !pausedOrArchived.isEmpty {
-                Section("Paused & Archived Habits") {
+                Section("Paused & Archived") {
                     ForEach(pausedOrArchived) { habit in
                         habitRow(habit)
                     }
@@ -62,7 +36,7 @@ struct HabitsCatalogView: View {
         }
         .scrollContentBackground(.hidden)
         .background(Color.PrimaryBackground)
-        .navigationTitle("Goals & Habits")
+        .navigationTitle("Habits")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
@@ -70,96 +44,20 @@ struct HabitsCatalogView: View {
             }
             ToolbarItem(placement: .primaryAction) {
                 Button {
-                    createKind = .habit
                     showNewSheet = true
                 } label: {
                     Image(systemName: "plus")
                 }
-                .accessibilityLabel("New Habit or Goal")
+                .accessibilityLabel("New Habit")
             }
         }
         .sheet(item: $editingHabit) { habit in
             HabitEditorSheet(habitToEdit: habit)
                 .environment(store)
         }
-        .sheet(item: $editingGoal) { goal in
-            GoalEditorSheet(goalToEdit: goal)
-                .environment(store)
-        }
         .sheet(isPresented: $showNewSheet) {
-            Group {
-                switch createKind {
-                case .habit:
-                    HabitEditorSheet(habitToEdit: nil, createKind: $createKind)
-                case .goal:
-                    GoalEditorSheet(goalToEdit: nil, createKind: $createKind)
-                }
-            }
-            .environment(store)
-        }
-    }
-
-    private func goalRow(_ goal: Goal) -> some View {
-        Button {
-            editingGoal = goal
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: goal.symbolName)
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundColor(Color(hex: goal.colorHex))
-                    .frame(width: 30, height: 30)
-                    .background(
-                        Color(hex: goal.colorHex).opacity(0.20),
-                        in: RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    )
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(goal.name)
-                        .font(.app(.body, weight: .semibold))
-                        .foregroundColor(Color.PrimaryText)
-                    let daysLeft = goal.daysRemaining(from: store.todayKey)
-                    let countdownLabel = daysLeft >= 0 ? "\(daysLeft)d left" : "Ended"
-                    Text("\(goal.progressPercent(on: store.todayKey))% · \(countdownLabel)")
-                        .font(.app(.caption))
-                        .monospacedDigit()
-                        .foregroundColor(Color.SubtitleText)
-                }
-
-                Spacer()
-
-                if goal.status != .active {
-                    Text(goal.status.rawValue.capitalized)
-                        .font(.app(.caption2, weight: .bold))
-                        .foregroundColor(Color.AccentLimeText)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(Color.AccentLime.opacity(0.16), in: Capsule())
-                }
-            }
-        }
-        .listRowBackground(Color.TertiaryBackground)
-        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-            Button(role: .destructive) {
-                store.deleteGoal(id: goal.id)
-            } label: {
-                Label("Delete", systemImage: "trash")
-            }
-
-            if goal.status == .active {
-                Button {
-                    store.setGoalStatus(id: goal.id, status: .completed)
-                } label: {
-                    Label("Complete", systemImage: "checkmark")
-                }
-                .tint(Color.AccentLime)
-            } else {
-                Button {
-                    store.setGoalStatus(id: goal.id, status: .active)
-                } label: {
-                    Label("Reopen", systemImage: "arrow.uturn.backward")
-                }
-                .tint(Color.WarningAmber)
-            }
+            HabitEditorSheet(habitToEdit: nil)
+                .environment(store)
         }
     }
 

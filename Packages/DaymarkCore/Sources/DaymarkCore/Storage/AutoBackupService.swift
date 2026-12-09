@@ -49,7 +49,7 @@ public enum AutoBackupService {
         try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
 
         let backup = try repository.exportBackup()
-        guard !backup.habits.isEmpty || !backup.goals.isEmpty || !backup.logs.isEmpty || force else {
+        guard !backup.habits.isEmpty || !backup.logs.isEmpty || force else {
             return nil
         }
 
@@ -137,7 +137,6 @@ public enum AutoBackupService {
             schedules: lhs.schedules,
             logs: lhs.logs,
             reminders: lhs.reminders,
-            goals: lhs.goals,
             settings: lhs.settings
         )
         let fixedRHS = DaymarkBackup(
@@ -148,7 +147,6 @@ public enum AutoBackupService {
             schedules: rhs.schedules,
             logs: rhs.logs,
             reminders: rhs.reminders,
-            goals: rhs.goals,
             settings: rhs.settings
         )
         guard let lhsData = try? BackupCodec.encode(fixedLHS),

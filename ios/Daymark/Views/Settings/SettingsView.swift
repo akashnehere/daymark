@@ -69,11 +69,19 @@ struct SettingsView: View {
 
     @State private var showExporter = false
     @State private var showImporter = false
+    @State private var showWhatsNew = false
     @State private var exportDocument = BackupDocument(data: Data())
 
+    private var shortVersion: String {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+    }
+
+    private var buildNumber: String {
+        Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
+    }
+
     private var appVersionLabel: String {
-        let short = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
-        return "v\(short)"
+        "v\(shortVersion)"
     }
 
     private var themeMode: AppThemeMode {
@@ -275,6 +283,18 @@ struct SettingsView: View {
                             title: "About DayMark",
                             trailing: appVersionLabel
                         )
+
+                        divider
+
+                        settingsButtonRow(
+                            icon: "sparkles",
+                            iconBg: Color(hex: "#C56AF7"),
+                            title: "What's New",
+                            trailing: appVersionLabel
+                        ) {
+                            HapticsManager.impact(.light)
+                            showWhatsNew = true
+                        }
                     }
 
                     #if DEBUG
@@ -283,18 +303,14 @@ struct SettingsView: View {
                             icon: "wand.and.stars",
                             iconBg: Color(hex: "#C56AF7"),
                             title: "Load Sample Routine",
-                            trailing: "7 habits · 4 goals"
+                            trailing: "7 habits"
                         ) {
                             store.loadSampleRoutine()
                         }
                     }
                     #endif
 
-                    Text("DayMark \(appVersionLabel) · Akash Nehere")
-                        .font(.app(.caption, weight: .medium))
-                        .foregroundColor(Color.EvenLighterText)
-                        .frame(maxWidth: .infinity, alignment: .center)
-                        .padding(.top, 4)
+                    bottomAboutFooter
                 }
                 .padding(.horizontal, 18)
                 .padding(.top, 12)
@@ -339,6 +355,60 @@ struct SettingsView: View {
         .fileImporter(isPresented: $showImporter, allowedContentTypes: [.json]) { result in
             handleImport(result)
         }
+        .sheet(isPresented: $showWhatsNew) {
+            WhatsNewSheet()
+        }
+    }
+
+    private var bottomAboutFooter: some View {
+        VStack(spacing: 6) {
+            HStack(spacing: 4) {
+                Text("Version \(shortVersion) (\(buildNumber))")
+                    .font(.app(.footnote, weight: .medium))
+                    .foregroundColor(Color.SubtitleText)
+
+                Text("·")
+                    .font(.app(.footnote, weight: .medium))
+                    .foregroundColor(Color.SubtitleText)
+
+                Button {
+                    HapticsManager.impact(.light)
+                    showWhatsNew = true
+                } label: {
+                    Text("What's New")
+                        .font(.app(.footnote, weight: .semibold))
+                        .foregroundColor(Color.PrimaryText)
+                }
+                .buttonStyle(.plain)
+            }
+
+            (
+                Text("made with ❤️ by ")
+                    .foregroundColor(Color.SubtitleText)
+                + Text("Akash")
+                    .foregroundColor(Color.PrimaryText)
+                    .fontWeight(.semibold)
+                + Text(" from 🇮🇳")
+                    .foregroundColor(Color.SubtitleText)
+            )
+            .font(.app(.footnote, weight: .medium))
+            .multilineTextAlignment(.center)
+
+            VStack(spacing: 2) {
+                Text("BUILD YOUR EVERYDAY.")
+                    .font(.app(.caption2, weight: .bold))
+                    .tracking(1.0)
+                    .foregroundColor(Color.AccentLimeText)
+
+                Text("Your daily habits and routines.")
+                    .font(.app(.caption))
+                    .foregroundColor(Color.SubtitleText)
+            }
+            .padding(.top, 4)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 6)
+        .padding(.bottom, 12)
     }
 
     private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {

@@ -3,7 +3,6 @@ import Foundation
 public struct ReminderTriggerSpec: Equatable, Sendable {
     public let identifier: String
     public let habitId: UUID
-    public let isGoal: Bool
     public let title: String
     public let body: String
     public let hour: Int
@@ -14,7 +13,6 @@ public struct ReminderTriggerSpec: Equatable, Sendable {
     public init(
         identifier: String,
         habitId: UUID,
-        isGoal: Bool = false,
         title: String,
         body: String,
         hour: Int,
@@ -23,7 +21,6 @@ public struct ReminderTriggerSpec: Equatable, Sendable {
     ) {
         self.identifier = identifier
         self.habitId = habitId
-        self.isGoal = isGoal
         self.title = title
         self.body = body
         self.hour = hour
@@ -38,44 +35,9 @@ public enum ReminderTriggerPlanner {
 
     public static func planTriggers(
         for items: [(habit: Habit, schedule: HabitSchedule, reminder: Reminder)],
-        goals: [Goal] = [],
-        referenceDate: LocalDateKey = LocalDateKey(),
         maxTotalSlots: Int = defaultMaxPendingSlots
     ) -> [ReminderTriggerSpec] {
         var planned: [ReminderTriggerSpec] = []
-
-        for goal in goals {
-            guard goal.status == .active,
-                  goal.reminderEnabled,
-                  referenceDate <= goal.endDate else {
-                continue
-            }
-            guard planned.count < maxTotalSlots else { break }
-
-            let hm = parseHourMinute(goal.reminderTime ?? "09:00") ?? (9, 0)
-            let daysLeft = goal.daysRemaining(from: referenceDate)
-            let bodyText: String
-            if daysLeft == 0 {
-                bodyText = "Goal target date is today."
-            } else if daysLeft == 1 {
-                bodyText = "1 day remaining for your goal."
-            } else {
-                bodyText = "\(daysLeft) days remaining for your goal."
-            }
-
-            planned.append(
-                ReminderTriggerSpec(
-                    identifier: "daymark.goal.rem.\(goal.id.uuidString).daily",
-                    habitId: goal.id,
-                    isGoal: true,
-                    title: goal.name,
-                    body: bodyText,
-                    hour: hm.hour,
-                    minute: hm.minute,
-                    foundationWeekday: nil
-                )
-            )
-        }
 
         for (habit, schedule, reminder) in items {
             guard habit.status == .active, reminder.enabled else { continue }

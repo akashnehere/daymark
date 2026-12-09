@@ -11,9 +11,9 @@ struct SettingsAboutView: View {
 
     private let highlights: [(icon: String, color: String, title: String, subtitle: String)] = [
         ("checklist", "#5B8F00", "Habits & Schedules", "Daily, specific weekdays, interval, and weekly quota routines."),
-        ("flag.fill", "#279AF4", "Time-Bound Goals", "Start-to-end date countdowns with automatic or target progress."),
-        ("bell.badge.fill", "#F59E0B", "Smart Reminders", "Fixed-time alerts and repeating interval reminders for routines."),
-        ("rectangle.stack.fill", "#C56AF7", "Widgets & Lock Screen", "Interactive Home Screen check-ins and Goal countdown widgets.")
+        ("bell.badge.fill", "#F59E0B", "Smart Reminders", "Fixed-time alerts and repeating interval reminders for your day."),
+        ("chart.bar.xaxis", "#279AF4", "Insights & Heatmaps", "Streaks, completion trends, and 7D / 30D / 90D activity heatmaps."),
+        ("rectangle.stack.fill", "#C56AF7", "Widgets & Lock Screen", "Interactive Home Screen check-ins and Lock Screen progress widgets.")
     ]
 
     var body: some View {
@@ -95,7 +95,7 @@ struct SettingsAboutView: View {
                     }
                     .settingsSectionRows()
 
-                    SettingsSectionFooter("Built by Akash Nehere. Your habit logs and goals stay private on your device.")
+                    SettingsSectionFooter("made with ❤️ by Akash from 🇮🇳 · BUILD YOUR EVERYDAY. Your daily habits and routines.")
                 }
             }
         }
@@ -130,7 +130,12 @@ struct SettingsAboutView: View {
                     .font(.app(.title2, weight: .bold))
                     .foregroundColor(Color.PrimaryText)
 
-                Text("Focused daily habits & time-bound goals.")
+                Text("BUILD YOUR EVERYDAY.")
+                    .font(.app(.caption, weight: .bold))
+                    .tracking(0.8)
+                    .foregroundColor(Color.AccentLimeText)
+
+                Text("Your daily habits and routines.")
                     .font(.app(.subheadline))
                     .foregroundColor(Color.SubtitleText)
                     .multilineTextAlignment(.center)
