@@ -12,7 +12,6 @@ enum SettingsRoute: Hashable {
     case font
     case notifications
     case backups
-    case about
     case eraseData
 }
 
@@ -78,10 +77,6 @@ struct SettingsView: View {
 
     private var buildNumber: String {
         Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
-    }
-
-    private var appVersionLabel: String {
-        "v\(shortVersion)"
     }
 
     private var themeMode: AppThemeMode {
@@ -275,28 +270,6 @@ struct SettingsView: View {
                         )
                     }
 
-                    section("ABOUT") {
-                        settingsNavRow(
-                            route: .about,
-                            icon: "info.circle.fill",
-                            iconBg: Color(hex: "#279AF4"),
-                            title: "About DayMark",
-                            trailing: appVersionLabel
-                        )
-
-                        divider
-
-                        settingsButtonRow(
-                            icon: "sparkles",
-                            iconBg: Color(hex: "#C56AF7"),
-                            title: "What's New",
-                            trailing: appVersionLabel
-                        ) {
-                            HapticsManager.impact(.light)
-                            showWhatsNew = true
-                        }
-                    }
-
                     #if DEBUG
                     section("DEVELOPER (DEBUG ONLY)") {
                         settingsButtonRow(
@@ -335,8 +308,6 @@ struct SettingsView: View {
                     SettingsNotificationsView()
                 case .backups:
                     SettingsBackupsView()
-                case .about:
-                    SettingsAboutView()
                 case .eraseData:
                     SettingsEraseView()
                 }

@@ -40,7 +40,6 @@
 		DM000034 /* DataSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100034 /* DataSyncManager.swift */; };
 		DM000035 /* SettingsBackupsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100035 /* SettingsBackupsView.swift */; };
 		DM000036 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DM100036 /* PrivacyInfo.xcprivacy */; };
-		DM000038 /* SettingsAboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100038 /* SettingsAboutView.swift */; };
 		DM000039 /* WhatsNewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100039 /* WhatsNewSheet.swift */; };
 		DM000113 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DM100112 /* PrivacyInfo.xcprivacy */; };
 		DM000019 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DM100019 /* Assets.xcassets */; };
@@ -121,7 +120,6 @@
 		DM100034 /* DataSyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataSyncManager.swift; sourceTree = "<group>"; };
 		DM100035 /* SettingsBackupsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsBackupsView.swift; sourceTree = "<group>"; };
 		DM100036 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		DM100038 /* SettingsAboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsAboutView.swift; sourceTree = "<group>"; };
 		DM100039 /* WhatsNewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsNewSheet.swift; sourceTree = "<group>"; };
 		DM100112 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		DM100101 /* DaymarkWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaymarkWidgetsBundle.swift; sourceTree = "<group>"; };
@@ -312,7 +310,6 @@
 				DM100030 /* SettingsNotificationsView.swift */,
 				DM100031 /* SettingsEraseView.swift */,
 				DM100035 /* SettingsBackupsView.swift */,
-				DM100038 /* SettingsAboutView.swift */,
 			);
 			path = Subviews;
 			sourceTree = "<group>";
@@ -462,7 +459,6 @@
 				DM000033 /* CheckpointView.swift in Sources */,
 				DM000034 /* DataSyncManager.swift in Sources */,
 				DM000035 /* SettingsBackupsView.swift in Sources */,
-				DM000038 /* SettingsAboutView.swift in Sources */,
 				DM000039 /* WhatsNewSheet.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
