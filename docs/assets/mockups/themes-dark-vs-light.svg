@@ -174,7 +174,7 @@
       <circle cx="276" cy="32" r="13" fill="none" stroke="#CBD5E1" stroke-width="1.8"/>
     </g>
 
-    <!-- CustomTabBar Light (Dime signature #3C3C3C + capsule) -->
+    <!-- CustomTabBar Light (Light signature #3C3C3C + capsule) -->
     <rect x="10" y="666" width="340" height="84" rx="34" fill="#FFFFFF" fill-opacity="0.94"/>
     <g transform="translate(28, 678)">
       <circle cx="28" cy="18" r="3" fill="#5B8F00"/>

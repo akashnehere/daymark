@@ -17,6 +17,7 @@ struct WeeklyOverviewWidget: Widget {
 }
 
 struct WeeklyOverviewWidgetView: View {
+    @Environment(\.locale) private var locale
     let entry: DaymarkWidgetEntry
 
     var body: some View {
@@ -122,7 +123,7 @@ struct WeeklyOverviewWidgetView: View {
                     .monospacedDigit()
                     .foregroundColor(Color.AccentLimeText)
             } else if habit.streakCount > 0 {
-                let suffix = habit.streakUnit == .weeks ? "w" : "d"
+                let suffix = L10n.tr(habit.streakUnit == .weeks ? "w" : "d")
                 Text("\(habit.streakCount)\(suffix)")
                     .font(.app(size: 11.5, weight: .medium))
                     .monospacedDigit()
@@ -135,6 +136,6 @@ struct WeeklyOverviewWidgetView: View {
     }
 
     private func formatVal(_ val: Double) -> String {
-        val.rounded() == val ? String(Int(val)) : String(format: "%.1f", val)
+        L10n.formatNumber(val, maxFractionDigits: 1)
     }
 }

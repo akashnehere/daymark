@@ -147,10 +147,9 @@ struct DaymarkTimelineProvider: TimelineProvider {
             firstWeekday: validWeekday
         )
 
-        let letters = ["S", "M", "T", "W", "T", "F", "S"]
         let weekStrip: [WeekDayStatus] = (0..<7).map { offset in
             let dayKey = weekStart.addingDays(offset)
-            let dayLetter = letters[max(0, min(6, dayKey.foundationWeekday - 1))]
+            let dayLetter = L10n.isoWeekdayLetter(dayKey.isoWeekday)
             if dayKey > key {
                 return WeekDayStatus(id: dayKey, letter: dayLetter, isToday: false, isCompleted: false, isScheduled: false)
             }

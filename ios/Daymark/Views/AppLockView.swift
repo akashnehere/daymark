@@ -2,6 +2,7 @@ import SwiftUI
 
 struct AppLockView: View {
     let biometryLabel: String
+    let isFaceID: Bool
     let errorMessage: String?
     let onUnlock: () -> Void
 
@@ -41,7 +42,7 @@ struct AppLockView: View {
 
                 Button(action: onUnlock) {
                     HStack(spacing: 8) {
-                        Image(systemName: biometryLabel == "Face ID" ? "faceid" : "lock.open.fill")
+                        Image(systemName: isFaceID ? "faceid" : "lock.open.fill")
                         Text("Unlock with \(biometryLabel)")
                     }
                     .font(.app(.headline, weight: .bold))

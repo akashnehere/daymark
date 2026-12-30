@@ -25,7 +25,7 @@ extension Color {
         })
     }
 
-    // MARK: - Semantic Palette (ChatGPT OLED Dark + dimeApp Light Simplicity)
+    // MARK: - Semantic Palette (OLED Dark & Clean Light)
 
     static let PrimaryBackground = adaptive(light: "#FFFFFF", dark: "#08090B")
     static let SecondaryBackground = adaptive(light: "#FFFFFF", dark: "#24272D")

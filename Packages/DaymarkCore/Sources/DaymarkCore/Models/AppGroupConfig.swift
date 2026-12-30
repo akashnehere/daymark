@@ -1,6 +1,6 @@
 import Foundation
 
-/// Curated 24-color palette inspired by `dimeApp` (`Color.swift`).
+/// Curated 24-color palette for habit customization.
 public enum HabitPalette {
     public static let accentLimeHex = "#C4F36B"
 
@@ -45,6 +45,7 @@ public enum HabitPalette {
 public enum AppGroupConfig {
     public static let suiteName = "group.com.akashnehere.daymark"
     public static let databaseFilename = "daymark.sqlite"
+    public static let databaseChangedDarwinNotification = "com.akashnehere.daymark.databaseDidChange"
 
     public enum DefaultsKey {
         public static let appFont = "appFont"

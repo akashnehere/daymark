@@ -41,7 +41,12 @@
 		DM000035 /* SettingsBackupsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100035 /* SettingsBackupsView.swift */; };
 		DM000036 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DM100036 /* PrivacyInfo.xcprivacy */; };
 		DM000039 /* WhatsNewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100039 /* WhatsNewSheet.swift */; };
+		DM000040 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DM100040 /* Localizable.xcstrings */; };
+		DM000041 /* AppLocalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100041 /* AppLocalization.swift */; };
+		DM000043 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DM100043 /* InfoPlist.xcstrings */; };
 		DM000113 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DM100112 /* PrivacyInfo.xcprivacy */; };
+		DM000114 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DM100040 /* Localizable.xcstrings */; };
+		DM000115 /* AppLocalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100041 /* AppLocalization.swift */; };
 		DM000019 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DM100019 /* Assets.xcassets */; };
 		DM000020 /* DaymarkCore in Frameworks */ = {isa = PBXBuildFile; productRef = DM600001 /* DaymarkCore */; };
 		DM000021 /* DaymarkWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DM200002 /* DaymarkWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -57,6 +62,17 @@
 		DM000110 /* RingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100008 /* RingView.swift */; };
 		DM000111 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DM100108 /* Assets.xcassets */; };
 		DM000112 /* DaymarkCore in Frameworks */ = {isa = PBXBuildFile; productRef = DM600002 /* DaymarkCore */; };
+		DM000201 /* NotificationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100201 /* NotificationViewController.swift */; };
+		DM000202 /* NotificationHabitCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100202 /* NotificationHabitCardView.swift */; };
+		DM000203 /* Color+Daymark.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100003 /* Color+Daymark.swift */; };
+		DM000204 /* Font+App.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100004 /* Font+App.swift */; };
+		DM000205 /* RingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100008 /* RingView.swift */; };
+		DM000206 /* LinearProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100032 /* LinearProgressBar.swift */; };
+		DM000207 /* AppLocalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = DM100041 /* AppLocalization.swift */; };
+		DM000208 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DM100204 /* PrivacyInfo.xcprivacy */; };
+		DM000209 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DM100040 /* Localizable.xcstrings */; };
+		DM000210 /* DaymarkCore in Frameworks */ = {isa = PBXBuildFile; productRef = DM600003 /* DaymarkCore */; };
+		DM000211 /* DaymarkNotificationExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DM200003 /* DaymarkNotificationExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -66,6 +82,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = DM300002;
 			remoteInfo = DaymarkWidgets;
+		};
+		DM700002 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DM900001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DM300003;
+			remoteInfo = DaymarkNotificationExtension;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -77,6 +100,7 @@
 			dstSubfolderSpec = 13;
 			files = (
 				DM000021 /* DaymarkWidgets.appex in Embed Foundation Extensions */,
+				DM000211 /* DaymarkNotificationExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -121,6 +145,9 @@
 		DM100035 /* SettingsBackupsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsBackupsView.swift; sourceTree = "<group>"; };
 		DM100036 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		DM100039 /* WhatsNewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsNewSheet.swift; sourceTree = "<group>"; };
+		DM100040 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		DM100041 /* AppLocalization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLocalization.swift; sourceTree = "<group>"; };
+		DM100043 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		DM100112 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		DM100101 /* DaymarkWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaymarkWidgetsBundle.swift; sourceTree = "<group>"; };
 		DM100102 /* DaymarkTimelineProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaymarkTimelineProvider.swift; sourceTree = "<group>"; };
@@ -132,8 +159,14 @@
 		DM100108 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DM100109 /* DaymarkWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DaymarkWidgets.entitlements; sourceTree = "<group>"; };
 		DM100110 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		DM100201 /* NotificationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationViewController.swift; sourceTree = "<group>"; };
+		DM100202 /* NotificationHabitCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationHabitCardView.swift; sourceTree = "<group>"; };
+		DM100203 /* DaymarkNotificationExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DaymarkNotificationExtension.entitlements; sourceTree = "<group>"; };
+		DM100204 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		DM100205 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		DM200001 /* Daymark.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Daymark.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DM200002 /* DaymarkWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DaymarkWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		DM200003 /* DaymarkNotificationExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DaymarkNotificationExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -153,6 +186,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DM400003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DM000210 /* DaymarkCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -161,6 +202,7 @@
 			children = (
 				DM500001 /* Daymark */,
 				DM500002 /* DaymarkWidgets */,
+				DM500004 /* DaymarkNotificationExtension */,
 				DM500003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -174,6 +216,8 @@
 				DM500012 /* Components */,
 				DM500013 /* Views */,
 				DM100019 /* Assets.xcassets */,
+				DM100040 /* Localizable.xcstrings */,
+				DM100043 /* InfoPlist.xcstrings */,
 				DM100020 /* Daymark.entitlements */,
 				DM100021 /* Info.plist */,
 				DM100036 /* PrivacyInfo.xcprivacy */,
@@ -204,8 +248,21 @@
 			children = (
 				DM200001 /* Daymark.app */,
 				DM200002 /* DaymarkWidgets.appex */,
+				DM200003 /* DaymarkNotificationExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		DM500004 /* DaymarkNotificationExtension */ = {
+			isa = PBXGroup;
+			children = (
+				DM100201 /* NotificationViewController.swift */,
+				DM100202 /* NotificationHabitCardView.swift */,
+				DM100203 /* DaymarkNotificationExtension.entitlements */,
+				DM100205 /* Info.plist */,
+				DM100204 /* PrivacyInfo.xcprivacy */,
+			);
+			path = DaymarkNotificationExtension;
 			sourceTree = "<group>";
 		};
 		DM500010 /* App */ = {
@@ -224,6 +281,7 @@
 				DM100004 /* Font+App.swift */,
 				DM100005 /* HapticsManager.swift */,
 				DM100006 /* View+Extensions.swift */,
+				DM100041 /* AppLocalization.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -340,6 +398,7 @@
 			);
 			dependencies = (
 				DM720001 /* PBXTargetDependency */,
+				DM720002 /* PBXTargetDependency */,
 			);
 			name = Daymark;
 			packageProductDependencies = (
@@ -369,6 +428,26 @@
 			productReference = DM200002 /* DaymarkWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		DM300003 /* DaymarkNotificationExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DM800003 /* Build configuration list for PBXNativeTarget "DaymarkNotificationExtension" */;
+			buildPhases = (
+				DM410003 /* Sources */,
+				DM400003 /* Frameworks */,
+				DM420003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DaymarkNotificationExtension;
+			packageProductDependencies = (
+				DM600003 /* DaymarkCore */,
+			);
+			productName = DaymarkNotificationExtension;
+			productReference = DM200003 /* DaymarkNotificationExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -385,6 +464,13 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				hi,
+				mr,
+				es,
+				fr,
+				de,
+				ja,
+				"zh-Hans",
 				Base,
 			);
 			mainGroup = DM500000;
@@ -397,6 +483,7 @@
 			targets = (
 				DM300001 /* Daymark */,
 				DM300002 /* DaymarkWidgets */,
+				DM300003 /* DaymarkNotificationExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -408,6 +495,8 @@
 			files = (
 				DM000019 /* Assets.xcassets in Resources */,
 				DM000036 /* PrivacyInfo.xcprivacy in Resources */,
+				DM000040 /* Localizable.xcstrings in Resources */,
+				DM000043 /* InfoPlist.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -417,6 +506,16 @@
 			files = (
 				DM000111 /* Assets.xcassets in Resources */,
 				DM000113 /* PrivacyInfo.xcprivacy in Resources */,
+				DM000114 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DM420003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DM000208 /* PrivacyInfo.xcprivacy in Resources */,
+				DM000209 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -460,6 +559,7 @@
 				DM000034 /* DataSyncManager.swift in Sources */,
 				DM000035 /* SettingsBackupsView.swift in Sources */,
 				DM000039 /* WhatsNewSheet.swift in Sources */,
+				DM000041 /* AppLocalization.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -477,6 +577,21 @@
 				DM000108 /* Color+Daymark.swift in Sources */,
 				DM000109 /* Font+App.swift in Sources */,
 				DM000110 /* RingView.swift in Sources */,
+				DM000115 /* AppLocalization.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DM410003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DM000201 /* NotificationViewController.swift in Sources */,
+				DM000202 /* NotificationHabitCardView.swift in Sources */,
+				DM000203 /* Color+Daymark.swift in Sources */,
+				DM000204 /* Font+App.swift in Sources */,
+				DM000205 /* RingView.swift in Sources */,
+				DM000206 /* LinearProgressBar.swift in Sources */,
+				DM000207 /* AppLocalization.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -487,6 +602,11 @@
 			isa = PBXTargetDependency;
 			target = DM300002 /* DaymarkWidgets */;
 			targetProxy = DM700001 /* PBXContainerItemProxy */;
+		};
+		DM720002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DM300003 /* DaymarkNotificationExtension */;
+			targetProxy = DM700002 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -688,6 +808,52 @@
 			};
 			name = Release;
 		};
+		DM810031 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = DaymarkNotificationExtension/DaymarkNotificationExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DaymarkNotificationExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "DayMark Notifications";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.akashnehere.daymark.notifications;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		DM810032 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = DaymarkNotificationExtension/DaymarkNotificationExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DaymarkNotificationExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "DayMark Notifications";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.akashnehere.daymark.notifications;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -718,6 +884,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		DM800003 /* Build configuration list for PBXNativeTarget "DaymarkNotificationExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DM810031 /* Debug */,
+				DM810032 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -734,6 +909,11 @@
 			productName = DaymarkCore;
 		};
 		DM600002 /* DaymarkCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DM610001 /* XCLocalSwiftPackageReference "../Packages/DaymarkCore" */;
+			productName = DaymarkCore;
+		};
+		DM600003 /* DaymarkCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = DM610001 /* XCLocalSwiftPackageReference "../Packages/DaymarkCore" */;
 			productName = DaymarkCore;

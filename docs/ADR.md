@@ -6,18 +6,18 @@
 
 - **Status:** Accepted
 - **Context:** The initial ChatGPT blueprint proposed Angular + Capacitor + a native SwiftUI/WidgetKit layer. However, DAYMARK is personal iPhone-only software where Home Screen widgets, Lock Screen gauges, Control Center widgets, tactile gestures, and zero-lag check-ins are the core product.
-- **Decision:** Build exclusively as a **100% native iOS app** in Swift and SwiftUI (`iOS 17.0+`, with `iOS 18+` `ControlWidget` support), adopting UI and engineering patterns from `dimeApp`.
+- **Decision:** Build exclusively as a **100% native iOS app** in Swift and SwiftUI (`iOS 17.0+`, with `iOS 18+` `ControlWidget` support), adopting restrained native iOS UI and engineering patterns.
 - **Consequences:**
   - *Pros:* Eliminates the WebView-to-Swift bridge and split-brain storage sync; enables shared Swift domain code (`DaymarkCore`) across app, widgets, and `AppIntents`; unlocks `SF Pro Rounded`, native `Charts`, `LocalAuthentication`, `RingView` animations, and `ControlWidget`.
   - *Cons:* iOS-only (no web browser or Android client), and requires Xcode for simulator/device builds.
 
 ---
 
-## ADR-002: OLED Black Theme (`#08090B` / `#C4F36B`) Combined with `dimeApp` Simplicity
+## ADR-002: OLED Black Theme (`#08090B` / `#C4F36B`) Combined with native iOS patterns Simplicity
 
 - **Status:** Accepted
-- **Context:** The ChatGPT concept introduced a crisp OLED black + muted lime (`#C4F36B`) aesthetic. `dimeApp` demonstrates proven iOS ergonomics: continuous-corner cards (`style: .continuous`), a floating 4-tab bar with a center `+` capsule, `SF Pro Rounded` typography, tinted squircle icon badges, and floating top glass toasts.
-- **Decision:** Combine **DAYMARK's OLED dark + `#C4F36B` color tokens** with **`dimeApp`'s component simplicity and interaction grammar** (`CustomTabBar`, `RingView`, `ToastWindow`, `InsightsSummaryBlockView`, grouped `SettingsView`).
+- **Context:** The ChatGPT concept introduced a crisp OLED black + muted lime (`#C4F36B`) aesthetic. Minimal native iOS patterns emphasize proven ergonomics: continuous-corner cards (`style: .continuous`), a floating 4-tab bar with a center `+` capsule, `SF Pro Rounded` typography, tinted squircle icon badges, and floating top glass toasts.
+- **Decision:** Combine **DAYMARK's OLED dark + `#C4F36B` color tokens** with **clean iOS-native component simplicity and interaction grammar** (`CustomTabBar`, `RingView`, `ToastWindow`, `InsightsSummaryBlockView`, grouped `SettingsView`).
 - **Consequences:**
   - *Pros:* Distinct personal-product visual identity without generic fitness-app clutter or heavy chrome; high contrast and battery efficiency on OLED iPhone displays.
   - *Cons:* Requires maintaining custom semantic color assets rather than relying solely on stock iOS grouped list styling.
@@ -27,7 +27,7 @@
 ## ADR-003: Shared App Group SQLite (`GRDB.swift`) Over CoreData or `UserDefaults` JSON
 
 - **Status:** Accepted
-- **Context:** `DaymarkWidgets` interactive `AppIntents` execute in the widget extension process while the main app may be suspended or terminated. `dimeApp` uses CoreData with CloudKit mirroring; however, DAYMARK deliberately omits iCloud/cloud sync in v1 to stay 100% local-first.
+- **Context:** `DaymarkWidgets` interactive `AppIntents` execute in the widget extension process while the main app may be suspended or terminated. CloudKit mirroring is optional in DAYMARK, which deliberately omits iCloud/cloud sync in v1 to stay 100% local-first.
 - **Decision:** Store a single **SQLite database** inside the App Group container (`group.com.akashnehere.daymark/daymark.sqlite`, with `Application Support/Daymark/daymark.sqlite` fallback when unprovisioned), accessed via a thread-safe `HabitRepository` (direct SQLite3 C API in WAL mode, versioned `PRAGMA user_version` migrations v1–v3) inside `DaymarkCore`.
 - **Consequences:**
   - *Pros:* Simple deterministic SQL migrations, atomic `UNIQUE(habit_id, log_date)` upserts (`INSERT ... ON CONFLICT DO UPDATE`), safe concurrent reads/writes between app and widget extension via SQLite WAL + file coordination, and instant `:memory:` database testing.

@@ -18,6 +18,7 @@ struct LockSummaryWidget: Widget {
 
 struct LockSummaryEntryView: View {
     @Environment(\.widgetFamily) private var family
+    @Environment(\.locale) private var locale
     let entry: DaymarkWidgetEntry
 
     var body: some View {
@@ -28,7 +29,7 @@ struct LockSummaryEntryView: View {
                 Gauge(value: entry.ratio) {
                     Text("\(entry.completedCount)/\(entry.scheduledCount)")
                 } currentValueLabel: {
-                    Text("\(entry.percentage)%")
+                    Text(L10n.formatPercent(entry.percentage, locale: locale))
                         .font(.app(size: 13, weight: .bold))
                         .monospacedDigit()
                 }

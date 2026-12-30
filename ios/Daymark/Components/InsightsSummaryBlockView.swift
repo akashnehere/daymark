@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Inset summary tile inspired by `dimeApp/Components/Buttons/InsightsSummaryBlock.swift`.
+/// Compact inset summary tile for analytics metrics.
 struct InsightsSummaryBlockView: View {
     let title: String
     let value: String

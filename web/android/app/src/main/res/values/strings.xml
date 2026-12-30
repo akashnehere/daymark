@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">DayMark</string>
+    <string name="title_activity_main">DayMark</string>
+    <string name="package_name">com.akashnehere.daymark</string>
+    <string name="custom_url_scheme">com.akashnehere.daymark</string>
+</resources>

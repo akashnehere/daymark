@@ -12,13 +12,17 @@ private enum EditorScheduleTab: String, CaseIterable, Identifiable {
 struct HabitEditorSheet: View {
     @Environment(DaymarkStore.self) private var store
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     let habitToEdit: Habit?
 
     @State private var name: String = ""
     @State private var trackingType: TrackingType = .checkbox
     @State private var targetValueText: String = "1"
+    @State private var defaultIncrementText: String = "0.25"
     @State private var unit: String = ""
+    @State private var useCustomUnit: Bool = false
+    @State private var customUnitText: String = ""
     @State private var colorHex: String = HabitPalette.colors[0]
     @State private var symbolName: String = "checkmark.circle.fill"
     @State private var scheduleTab: EditorScheduleTab = .daily
@@ -33,8 +37,16 @@ struct HabitEditorSheet: View {
     @State private var intervalMinutes: Int = 45
     @State private var windowStartDate: Date = Calendar.current.date(bySettingHour: 8, minute: 0, second: 0, of: .now) ?? .now
     @State private var windowEndDate: Date = Calendar.current.date(bySettingHour: 20, minute: 0, second: 0, of: .now) ?? .now
+    @State private var reminderTimeSensitive: Bool = false
     @State private var hasLoaded = false
     @State private var isSaving = false
+
+    private var resolvedUnit: String {
+        if trackingType == .numeric {
+            return useCustomUnit ? customUnitText.trimmingCharacters(in: .whitespacesAndNewlines) : unit
+        }
+        return unit.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
 
     private let intervalPresets: [Int] = [15, 30, 45, 60, 120]
 
@@ -45,30 +57,29 @@ struct HabitEditorSheet: View {
         "music.note", "laptopcomputer"
     ]
 
-    private let weekdayMeta: [(iso: Int, letter: String, shortName: String, fullName: String)] = [
-        (1, "M", "Mon", "Monday"),
-        (2, "T", "Tue", "Tuesday"),
-        (3, "W", "Wed", "Wednesday"),
-        (4, "T", "Thu", "Thursday"),
-        (5, "F", "Fri", "Friday"),
-        (6, "S", "Sat", "Saturday"),
-        (7, "S", "Sun", "Sunday")
-    ]
-
-    private var orderedWeekdays: [(iso: Int, letter: String, shortName: String, fullName: String)] {
+    private var orderedWeekdays: [Int] {
         // store.firstWeekday uses Foundation numbering (1=Sun ... 7=Sat); convert to ISO (1=Mon ... 7=Sun).
         let firstISO = store.firstWeekday == 1 ? 7 : (store.firstWeekday - 1)
-        let startIndex = weekdayMeta.firstIndex { $0.iso == firstISO } ?? 0
-        return Array(weekdayMeta[startIndex...]) + Array(weekdayMeta[..<startIndex])
+        let baseISO = Array(1...7)
+        let startIndex = baseISO.firstIndex(of: firstISO) ?? 0
+        return Array(baseISO[startIndex...]) + Array(baseISO[..<startIndex])
     }
 
     private var selectedDaysSummary: String {
         let sorted = selectedWeekdays.sorted()
-        if sorted == [1, 2, 3, 4, 5] { return "Weekdays (Mon–Fri)" }
-        if sorted == [6, 7] { return "Weekends (Sat–Sun)" }
-        if sorted == Array(1...7) { return "Every day" }
-        let names = sorted.compactMap { iso in weekdayMeta.first { $0.iso == iso }?.shortName }
-        return "Every " + names.joined(separator: ", ")
+        if sorted == [1, 2, 3, 4, 5] {
+            let mon = L10n.isoWeekdayShortName(1, locale: locale)
+            let fri = L10n.isoWeekdayShortName(5, locale: locale)
+            return String(localized: "Weekdays (\(mon)–\(fri))")
+        }
+        if sorted == [6, 7] {
+            let sat = L10n.isoWeekdayShortName(6, locale: locale)
+            let sun = L10n.isoWeekdayShortName(7, locale: locale)
+            return String(localized: "Weekends (\(sat)–\(sun))")
+        }
+        if sorted == Array(1...7) { return String(localized: "Every day") }
+        let names = sorted.map { L10n.isoWeekdayShortName($0, locale: locale) }
+        return String(localized: "Every \(L10n.joinList(names, locale: locale))")
     }
 
     var body: some View {
@@ -104,7 +115,7 @@ struct HabitEditorSheet: View {
             }
             .background(Color.PrimaryBackground.ignoresSafeArea())
             .scrollDismissesKeyboard(.interactively)
-            .navigationTitle(habitToEdit == nil ? "New Habit" : "Edit Habit")
+            .navigationTitle(LocalizedStringKey(habitToEdit == nil ? "New Habit" : "Edit Habit"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -229,6 +240,22 @@ struct HabitEditorSheet: View {
                     Text("Duration").tag(TrackingType.duration)
                 }
                 .pickerStyle(.segmented)
+                .onChange(of: trackingType) { _, newType in
+                    guard hasLoaded, habitToEdit == nil else { return }
+                    if newType == .numeric {
+                        if !HabitUnitCatalog.isNumericPreset(unit) {
+                            let first = HabitUnitCatalog.numericPresets[0]
+                            unit = first.symbol
+                            useCustomUnit = false
+                            targetValueText = NumericStepperSheet.formatNumber(first.defaultTarget)
+                            defaultIncrementText = NumericStepperSheet.formatNumber(first.defaultIncrement)
+                        }
+                    } else if newType == .duration {
+                        unit = String(localized: "min")
+                        targetValueText = NumericStepperSheet.formatNumber(30)
+                        defaultIncrementText = NumericStepperSheet.formatNumber(5)
+                    }
+                }
 
                 if trackingType != .checkbox {
                     HStack {
@@ -247,14 +274,38 @@ struct HabitEditorSheet: View {
                     Divider().background(Color.Outline)
 
                     HStack {
-                        Text("Unit")
-                            .font(.app(.subheadline))
-                            .foregroundColor(Color.SubtitleText)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Default Log Step")
+                                .font(.app(.subheadline))
+                                .foregroundColor(Color.SubtitleText)
+                            Text("Used for quick-add & notification actions")
+                                .font(.app(.caption2))
+                                .foregroundColor(Color.EvenLighterText)
+                        }
                         Spacer()
-                        TextField(trackingType == .duration ? "min" : "litres", text: $unit)
+                        TextField("0.25", text: $defaultIncrementText)
+                            .keyboardType(.decimalPad)
                             .multilineTextAlignment(.trailing)
-                            .font(.app(.body, weight: .semibold))
-                            .frame(width: 120)
+                            .font(.app(.body, weight: .bold))
+                            .monospacedDigit()
+                            .frame(width: 80)
+                    }
+
+                    Divider().background(Color.Outline)
+
+                    if trackingType == .numeric {
+                        numericUnitPicker
+                    } else {
+                        HStack {
+                            Text("Unit")
+                                .font(.app(.subheadline))
+                                .foregroundColor(Color.SubtitleText)
+                            Spacer()
+                            TextField("min", text: $unit)
+                                .multilineTextAlignment(.trailing)
+                                .font(.app(.body, weight: .semibold))
+                                .frame(width: 120)
+                        }
                     }
                 } else {
                     HStack {
@@ -286,7 +337,7 @@ struct HabitEditorSheet: View {
             VStack(spacing: 12) {
                 Picker("Schedule", selection: $scheduleTab) {
                     ForEach(EditorScheduleTab.allCases) { tab in
-                        Text(tab.rawValue).tag(tab)
+                        Text(LocalizedStringKey(tab.rawValue)).tag(tab)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -312,19 +363,19 @@ struct HabitEditorSheet: View {
 
                     if scheduleType == .weekdays {
                         HStack(spacing: 6) {
-                            ForEach(orderedWeekdays, id: \.iso) { item in
-                                let active = selectedWeekdays.contains(item.iso)
+                            ForEach(orderedWeekdays, id: \.self) { isoDay in
+                                let active = selectedWeekdays.contains(isoDay)
                                 Button {
                                     HapticsManager.impact(.light)
                                     withAnimation(.spring(response: 0.25, dampingFraction: 0.82)) {
                                         if active && selectedWeekdays.count > 1 {
-                                            selectedWeekdays.remove(item.iso)
+                                            selectedWeekdays.remove(isoDay)
                                         } else {
-                                            selectedWeekdays.insert(item.iso)
+                                            selectedWeekdays.insert(isoDay)
                                         }
                                     }
                                 } label: {
-                                    Text(item.letter)
+                                    Text(L10n.isoWeekdayLetter(isoDay, locale: locale))
                                         .font(.app(.caption, weight: .bold))
                                         .foregroundColor(active ? Color.AccentLimeInk : Color.SubtitleText)
                                         .frame(maxWidth: .infinity)
@@ -335,7 +386,7 @@ struct HabitEditorSheet: View {
                                         )
                                 }
                                 .buttonStyle(.plain)
-                                .accessibilityLabel(item.fullName)
+                                .accessibilityLabel(L10n.isoWeekdayFullName(isoDay, locale: locale))
                                 .accessibilityAddTraits(active ? .isSelected : [])
                             }
                         }
@@ -345,10 +396,12 @@ struct HabitEditorSheet: View {
                             .foregroundColor(Color.AccentLimeText)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     } else {
-                        Stepper("\(weeklyTarget) \(weeklyTarget == 1 ? "time" : "times") per week", value: $weeklyTarget, in: 1...7)
-                            .font(.app(.subheadline, weight: .medium))
+                        Stepper(value: $weeklyTarget, in: 1...7) {
+                            Text("\(weeklyTarget) times per week")
+                        }
+                        .font(.app(.subheadline, weight: .medium))
 
-                        Text("Complete on any \(weeklyTarget) \(weeklyTarget == 1 ? "day" : "days") each week.")
+                        Text("Complete on any \(weeklyTarget) days each week.")
                             .font(.app(.caption))
                             .foregroundColor(Color.SubtitleText)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -399,7 +452,7 @@ struct HabitEditorSheet: View {
                                         intervalMinutes = preset
                                     }
                                 } label: {
-                                    Text(ReminderTriggerPlanner.formatInterval(minutes: preset))
+                                    Text(L10n.formatInterval(minutes: preset))
                                         .font(.app(.caption, weight: .bold))
                                         .monospacedDigit()
                                         .foregroundColor(selected ? Color.AccentLimeInk : Color.SubtitleText)
@@ -415,7 +468,7 @@ struct HabitEditorSheet: View {
                         }
 
                         Stepper(
-                            "Every \(ReminderTriggerPlanner.formatInterval(minutes: intervalMinutes))",
+                            "Every \(L10n.formatInterval(minutes: intervalMinutes))",
                             value: $intervalMinutes,
                             in: 5...480,
                             step: 5
@@ -429,12 +482,98 @@ struct HabitEditorSheet: View {
 
                         intervalSummaryFooter
                     }
+
+                    Divider().background(Color.Outline)
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        Toggle("Important (Time Sensitive)", isOn: $reminderTimeSensitive)
+                            .tint(Color.AccentLime)
+                            .font(.app(.subheadline, weight: .medium))
+
+                        Text("Prioritized above notification summaries so alerts appear on top.")
+                            .font(.app(.caption2))
+                            .foregroundColor(Color.EvenLighterText)
+                    }
                 }
             }
             .padding(14)
             .background(Color.TertiaryBackground, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.Outline, lineWidth: 1)
+            }
+        }
+    }
+
+    private var numericUnitPicker: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("Unit")
+                    .font(.app(.subheadline))
+                    .foregroundColor(Color.SubtitleText)
+                Spacer()
+                Text(resolvedUnit.isEmpty ? String(localized: "None") : L10n.tr(resolvedUnit))
+                    .font(.app(.caption, weight: .bold))
+                    .foregroundColor(Color.AccentLimeText)
+            }
+
+            let columns = [GridItem(.adaptive(minimum: 68), spacing: 8)]
+            LazyVGrid(columns: columns, spacing: 8) {
+                ForEach(HabitUnitCatalog.numericPresets) { option in
+                    let selected = !useCustomUnit && unit.caseInsensitiveCompare(option.symbol) == .orderedSame
+                    Button {
+                        HapticsManager.impact(.light)
+                        useCustomUnit = false
+                        unit = option.symbol
+                        if habitToEdit == nil {
+                            targetValueText = NumericStepperSheet.formatNumber(option.defaultTarget)
+                            defaultIncrementText = NumericStepperSheet.formatNumber(option.defaultIncrement)
+                        }
+                    } label: {
+                        Text(LocalizedStringKey(option.symbol))
+                            .font(.app(.caption, weight: .bold))
+                            .foregroundColor(selected ? Color.AccentLimeInk : Color.PrimaryText)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 8)
+                            .background(
+                                selected ? Color.AccentLime : Color.SecondaryBackground,
+                                in: RoundedRectangle(cornerRadius: 9, style: .continuous)
+                            )
+                            .overlay {
+                                RoundedRectangle(cornerRadius: 9, style: .continuous)
+                                    .stroke(selected ? Color.clear : Color.Outline, lineWidth: 1)
+                            }
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(LocalizedStringKey(option.label))
+                }
+
+                Button {
+                    HapticsManager.impact(.light)
+                    useCustomUnit = true
+                } label: {
+                    Text("Custom")
+                        .font(.app(.caption, weight: .bold))
+                        .foregroundColor(useCustomUnit ? Color.AccentLimeInk : Color.PrimaryText)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 8)
+                        .background(
+                            useCustomUnit ? Color.AccentLime : Color.SecondaryBackground,
+                            in: RoundedRectangle(cornerRadius: 9, style: .continuous)
+                        )
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 9, style: .continuous)
+                                .stroke(useCustomUnit ? Color.clear : Color.Outline, lineWidth: 1)
+                        }
+                }
+                .buttonStyle(.plain)
+            }
+
+            if useCustomUnit {
+                TextField("Enter unit (e.g., cups, chapters, points)", text: $customUnitText)
+                    .font(.app(.subheadline, weight: .medium))
+                    .foregroundColor(Color.PrimaryText)
+                    .padding(10)
+                    .background(Color.SecondaryBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             }
         }
     }
@@ -457,7 +596,18 @@ struct HabitEditorSheet: View {
             name = habit.name
             trackingType = habit.trackingType
             targetValueText = NumericStepperSheet.formatNumber(habit.targetValue)
-            unit = habit.unit
+            defaultIncrementText = NumericStepperSheet.formatNumber(habit.resolvedDefaultIncrement)
+            if habit.trackingType == .numeric {
+                if let preset = HabitUnitCatalog.preset(for: habit.unit) {
+                    useCustomUnit = false
+                    unit = preset.symbol
+                } else {
+                    useCustomUnit = true
+                    customUnitText = habit.unit
+                }
+            } else {
+                unit = habit.unit
+            }
             colorHex = habit.colorHex
             symbolName = habit.symbolName
             pinnedForWidget = habit.pinnedForWidget
@@ -482,6 +632,7 @@ struct HabitEditorSheet: View {
             if let rem = store.snapshot.remindersByHabit[habit.id] {
                 reminderEnabled = rem.enabled
                 reminderMode = rem.mode
+                reminderTimeSensitive = rem.isTimeSensitive
                 if let timeStr = rem.reminderTime, let parsed = Self.dateFromHHmm(timeStr) {
                     reminderDate = parsed
                 }
@@ -496,6 +647,7 @@ struct HabitEditorSheet: View {
         } else {
             let used = store.snapshot.habits.map(\.colorHex)
             colorHex = HabitPalette.nextHabitColour(used: used)
+            unit = HabitUnitCatalog.numericPresets[0].symbol
         }
     }
 
@@ -503,14 +655,16 @@ struct HabitEditorSheet: View {
         guard !isSaving else { return }
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
-            Toasts.shared.showProblem("Enter a habit name")
+            Toasts.shared.showProblem(String(localized: "Enter a habit name"))
             return
         }
         isSaving = true
         defer { isSaving = false }
 
-        let parsedTarget = Double(targetValueText.replacingOccurrences(of: ",", with: ".")) ?? 1
+        let parsedTarget = L10n.parseDecimal(targetValueText, locale: locale) ?? 1
         let finalTarget = trackingType == .checkbox ? 1.0 : max(0.1, parsedTarget)
+        let parsedDefaultStep = L10n.parseDecimal(defaultIncrementText, locale: locale)
+        let finalDefaultStep: Double? = trackingType == .checkbox ? nil : parsedDefaultStep.map { max(0.01, $0) }
 
         let habit = Habit(
             id: habitToEdit?.id ?? UUID(),
@@ -518,7 +672,8 @@ struct HabitEditorSheet: View {
             categoryId: habitToEdit?.categoryId,
             trackingType: trackingType,
             targetValue: finalTarget,
-            unit: unit.trimmingCharacters(in: .whitespacesAndNewlines),
+            defaultIncrement: finalDefaultStep,
+            unit: resolvedUnit,
             colorHex: colorHex,
             symbolName: symbolName,
             startDate: habitToEdit?.startDate ?? store.todayKey,
@@ -549,6 +704,7 @@ struct HabitEditorSheet: View {
                     mode: .fixedTime,
                     reminderTime: Self.hhmm(from: reminderDate),
                     enabled: true,
+                    isTimeSensitive: reminderTimeSensitive,
                     notificationIds: existingRem?.notificationIds ?? []
                 )
             } else {
@@ -560,7 +716,7 @@ struct HabitEditorSheet: View {
                     intervalMinutes: intervalMinutes
                 )
                 guard !previewSlots.isEmpty else {
-                    Toasts.shared.showProblem("Set an end time after start time")
+                    Toasts.shared.showProblem(String(localized: "Set an end time after start time"))
                     return
                 }
                 reminder = Reminder(
@@ -573,6 +729,7 @@ struct HabitEditorSheet: View {
                     windowStart: startStr,
                     windowEnd: endStr,
                     enabled: true,
+                    isTimeSensitive: reminderTimeSensitive,
                     notificationIds: existingRem?.notificationIds ?? []
                 )
             }
@@ -606,7 +763,7 @@ struct HabitEditorSheet: View {
                 .foregroundColor(Color.WarningAmber)
                 .frame(maxWidth: .infinity, alignment: .leading)
         } else {
-            Text("\(slots.count) \(slots.count == 1 ? "reminder" : "reminders")/day · \(startStr)–\(endStr)")
+            Text("\(slots.count) reminders/day · \(startStr)–\(endStr)")
                 .font(.app(.caption, weight: .medium))
                 .monospacedDigit()
                 .foregroundColor(Color.AccentLimeText)

@@ -22,7 +22,7 @@
     <!-- Header -->
     <text x="30" y="84" fill="#8E8E93" font-size="11" font-weight="700" letter-spacing="1.1">WEDNESDAY, 9 DECEMBER</text>
     <text x="30" y="120" fill="#FFFFFF" font-size="32" font-weight="700">Today.</text>
-    <!-- Manage Habits top button (Dime toolbar circle) -->
+    <!-- Manage Habits top button (Minimal toolbar pill) -->
     <circle cx="312" cy="108" r="17" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
     <rect x="305" y="103" width="14" height="2" rx="1" fill="#F5F7FA"/>
     <rect x="305" y="108" width="14" height="2" rx="1" fill="#F5F7FA"/>
@@ -37,7 +37,7 @@
     <text x="46" y="222" fill="#8E8E93" font-size="12">Good progress. 2 left today.</text>
     <text x="46" y="239" fill="#6B7280" font-size="11">Current best streak: 12 days</text>
 
-    <!-- RingView (Dime style) -->
+    <!-- RingView (Minimal style) -->
     <g transform="translate(282, 197)">
       <circle cx="0" cy="0" r="32" fill="none" stroke="#24272D" stroke-width="7"/>
       <circle cx="0" cy="0" r="32" fill="none" stroke="#C4F36B" stroke-width="7" stroke-linecap="round" stroke-dasharray="120.6 201.0" transform="rotate(-90)"/>
@@ -104,7 +104,7 @@
       <circle cx="276" cy="32" r="13" fill="none" stroke="#3A3F4B" stroke-width="1.8"/>
     </g>
 
-    <!-- Floating CustomTabBar (Dime style) -->
+    <!-- Floating CustomTabBar (Minimal style) -->
     <rect x="10" y="666" width="340" height="84" rx="34" fill="#08090B" fill-opacity="0.92"/>
     <g transform="translate(28, 678)">
       <!-- Today active -->
@@ -115,7 +115,7 @@
       <rect x="85" y="9" width="4" height="15" rx="1" fill="#6B7280"/>
       <rect x="92" y="17" width="4" height="7" rx="1" fill="#6B7280"/>
       <text x="87" y="38" fill="#6B7280" font-size="10.5" font-weight="500" text-anchor="middle">Insights</text>
-      <!-- Center + Capsule (Dime signature) -->
+      <!-- Center + Capsule (Minimal capsule) -->
       <rect x="120" y="4" width="64" height="38" rx="19" fill="#FFFFFF"/>
       <path d="M152 16 V30 M145 23 H159" stroke="#08090B" stroke-width="2.6" stroke-linecap="round"/>
       <!-- History -->
@@ -192,7 +192,7 @@
     <text x="270" y="98" fill="#8E8E93" font-size="11.5" font-weight="600" text-anchor="middle">30D</text>
     <text x="309" y="98" fill="#8E8E93" font-size="11.5" font-weight="600" text-anchor="middle">All</text>
 
-    <!-- Dime-style InsightsSummaryBlockView Pair -->
+    <!-- InsightsSummaryBlockView Pair -->
     <g transform="translate(28, 128)">
       <rect width="146" height="68" rx="14" fill="#16181D" stroke="#2E313A" stroke-width="1"/>
       <rect x="10" y="18" width="32" height="32" rx="10" fill="#C4F36B" fill-opacity="0.22"/>

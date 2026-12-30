@@ -91,7 +91,7 @@ final class DataSyncManager {
         syncState = .syncing
         do {
             guard try await checkCloudKitAccountAvailable() else {
-                syncState = .problem("iCloud account unavailable")
+                syncState = .problem(String(localized: "iCloud account unavailable"))
                 return
             }
             if let remoteBackup = try await fetchBackupFromCloudKit() {
@@ -131,7 +131,7 @@ final class DataSyncManager {
 
     func formattedSummary(for entry: AutoBackupEntry) -> String {
         let kb = max(1, (entry.byteCount + 512) / 1024)
-        return "\(entry.habitCount) habits · \(entry.logCount) logs · \(kb) KB"
+        return String(localized: "\(entry.habitCount) habits · \(entry.logCount) logs · \(kb) KB")
     }
 
     private func resolveMirrorDirectory() -> (url: URL, needsStop: Bool)? {
@@ -168,7 +168,7 @@ final class DataSyncManager {
 
     private func pushBackupToCloudKit(from repository: HabitRepository) async throws {
         guard try await checkCloudKitAccountAvailable() else {
-            throw NSError(domain: "DaymarkSync", code: 1, userInfo: [NSLocalizedDescriptionKey: "Sign in to iCloud to sync backups."])
+            throw NSError(domain: "DaymarkSync", code: 1, userInfo: [NSLocalizedDescriptionKey: String(localized: "Sign in to iCloud to sync backups.")])
         }
 
         let backup = try repository.exportBackup()

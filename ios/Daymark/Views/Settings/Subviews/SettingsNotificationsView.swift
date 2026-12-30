@@ -6,6 +6,7 @@ import UserNotifications
 struct SettingsNotificationsView: View {
     @Environment(DaymarkStore.self) private var store
     @Environment(\.openURL) private var openURL
+    @Environment(\.locale) private var locale
     @ObservedObject private var scheduler = ReminderScheduler.shared
 
     private var activeReminders: [(habit: Habit, reminder: Reminder)] {
@@ -68,7 +69,7 @@ struct SettingsNotificationsView: View {
                         Button {
                             Task {
                                 await store.syncReminders()
-                                Toasts.shared.showDone("Reminders synced")
+                                Toasts.shared.showDone(String(localized: "Reminders synced"))
                             }
                         } label: {
                             HStack {
@@ -91,7 +92,7 @@ struct SettingsNotificationsView: View {
             }
 
             VStack(alignment: .leading, spacing: 0) {
-                SettingsSectionTitle("Scheduled Reminders (\(activeReminders.count))")
+                SettingsSectionTitle(verbatim: String(localized: "Scheduled Reminders (\(activeReminders.count))"))
 
                 if activeReminders.isEmpty {
                     Text("No active reminders configured. Edit any habit to enable daily or repeating interval reminders.")
@@ -131,7 +132,9 @@ struct SettingsNotificationsView: View {
                     .settingsSectionRows()
                 }
 
-                SettingsSectionFooter("Using \(plannedNotificationCount) of \(ReminderTriggerPlanner.defaultMaxPendingSlots) local iOS reminder slots across active habits.")
+                SettingsSectionFooter(
+                    "Using \(plannedNotificationCount) of \(ReminderTriggerPlanner.defaultMaxPendingSlots) local iOS reminder slots across active habits."
+                )
             }
         }
         .settingsSubviewPage(title: "Notifications")
@@ -142,10 +145,10 @@ struct SettingsNotificationsView: View {
 
     private var statusLabel: String {
         switch scheduler.authorizationStatus {
-        case .authorized, .provisional, .ephemeral: return "Allowed"
-        case .denied: return "Denied"
-        case .notDetermined: return "Not Requested"
-        @unknown default: return "Unknown"
+        case .authorized, .provisional, .ephemeral: return String(localized: "Allowed")
+        case .denied: return String(localized: "Denied")
+        case .notDetermined: return String(localized: "Not Requested")
+        @unknown default: return String(localized: "Unknown")
         }
     }
 
@@ -162,10 +165,10 @@ struct SettingsNotificationsView: View {
         case .fixedTime:
             return reminder.reminderTime ?? "08:00"
         case .interval:
-            let intervalText = ReminderTriggerPlanner.formatInterval(minutes: reminder.resolvedIntervalMinutes)
+            let intervalText = L10n.formatInterval(minutes: reminder.resolvedIntervalMinutes)
             let start = reminder.windowStart ?? "08:00"
             let end = reminder.windowEnd ?? "20:00"
-            return "Every \(intervalText) · \(start)–\(end)"
+            return String(localized: "Every \(intervalText) · \(start)–\(end)")
         }
     }
 }

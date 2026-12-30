@@ -9,26 +9,19 @@ struct SettingsWeekStartView: View {
     ) private var firstWeekday: Int = 2
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @Namespace private var animation
 
-    private let weekdays: [(Int, String)] = [
-        (1, "Sunday"),
-        (2, "Monday"),
-        (3, "Tuesday"),
-        (4, "Wednesday"),
-        (5, "Thursday"),
-        (6, "Friday"),
-        (7, "Saturday")
-    ]
+    private let weekdayIndices: [Int] = Array(1...7)
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             SettingsSectionTitle("Start of Week")
 
             VStack(spacing: 0) {
-                ForEach(weekdays, id: \.0) { day, label in
+                ForEach(weekdayIndices, id: \.self) { day in
                     HStack {
-                        Text(label)
+                        Text(L10n.foundationWeekdayFullName(day, locale: locale))
                             .font(.app(.body, weight: .medium))
                             .foregroundColor(Color.PrimaryText)
 

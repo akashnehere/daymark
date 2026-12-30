@@ -1,3 +1,4 @@
+import CoreFoundation
 import DaymarkCore
 import Foundation
 import Observation
@@ -10,6 +11,7 @@ final class DaymarkStore {
     private(set) var snapshot: DaymarkSnapshot
     private(set) var todayKey: LocalDateKey
     private(set) var dataVersion: Int = 0
+    private let darwinObserverRegistered: Bool
 
     var firstWeekday: Int {
         let raw = AppGroupConfig.sharedDefaults?.integer(forKey: AppGroupConfig.DefaultsKey.firstWeekday) ?? 2
@@ -27,6 +29,44 @@ final class DaymarkStore {
         self.repository = resolvedRepo
         self.todayKey = LocalDateKey()
         self.snapshot = (try? resolvedRepo?.fetchSnapshot()) ?? DaymarkSnapshot()
+        self.darwinObserverRegistered = (repository == nil)
+
+        if darwinObserverRegistered {
+            registerDarwinDatabaseObserver()
+        }
+    }
+
+    deinit {
+        if darwinObserverRegistered {
+            let center = CFNotificationCenterGetDarwinNotifyCenter()
+            let name = CFNotificationName(AppGroupConfig.databaseChangedDarwinNotification as CFString)
+            CFNotificationCenterRemoveObserver(
+                center,
+                Unmanaged.passUnretained(self).toOpaque(),
+                name,
+                nil
+            )
+        }
+    }
+
+    private func registerDarwinDatabaseObserver() {
+        let center = CFNotificationCenterGetDarwinNotifyCenter()
+        let name = CFNotificationName(AppGroupConfig.databaseChangedDarwinNotification as CFString)
+        let observer = Unmanaged.passUnretained(self).toOpaque()
+        CFNotificationCenterAddObserver(
+            center,
+            observer,
+            { _, rawObserver, _, _, _ in
+                guard let rawObserver else { return }
+                let store = Unmanaged<DaymarkStore>.fromOpaque(rawObserver).takeUnretainedValue()
+                Task { @MainActor in
+                    store.refreshFromDisk()
+                }
+            },
+            name.rawValue,
+            nil,
+            .deliverImmediately
+        )
     }
 
     var todaySummary: DailyDashboardSummary {
@@ -58,7 +98,7 @@ final class DaymarkStore {
 
     func toggleCheckbox(habitId: UUID, on date: LocalDateKey) {
         guard let repository else {
-            Toasts.shared.showProblem("Storage unavailable")
+            Toasts.shared.showProblem(String(localized: "Storage unavailable"))
             return
         }
         do {
@@ -74,18 +114,18 @@ final class DaymarkStore {
                afterSummary.completedCount == afterSummary.scheduledCount,
                afterSummary.completedCount > previousDoneCount {
                 HapticsManager.notify(.success)
-                Toasts.shared.showDone("All habits completed today")
+                Toasts.shared.showDone(String(localized: "All habits completed today"))
             }
             WidgetCenter.shared.reloadAllTimelines()
             DataSyncManager.shared.scheduleAutoBackup(repository: repository)
         } catch {
-            Toasts.shared.showProblem("Could not save habit")
+            Toasts.shared.showProblem(String(localized: "Could not save habit"))
         }
     }
 
     func updateProgress(habitId: UUID, on date: LocalDateKey, value: Double, status: LogStatus?) {
         guard let repository else {
-            Toasts.shared.showProblem("Storage unavailable")
+            Toasts.shared.showProblem(String(localized: "Storage unavailable"))
             return
         }
         do {
@@ -101,68 +141,68 @@ final class DaymarkStore {
 
             if !wasDone && updated.status == .completed,
                let habit = snapshot.habits.first(where: { $0.id == habitId }) {
-                Toasts.shared.showDone("\(habit.name) completed")
+                Toasts.shared.showDone(String(localized: "\(habit.name) completed"))
             }
             WidgetCenter.shared.reloadAllTimelines()
             DataSyncManager.shared.scheduleAutoBackup(repository: repository)
         } catch {
-            Toasts.shared.showProblem("Could not update progress")
+            Toasts.shared.showProblem(String(localized: "Could not update progress"))
         }
     }
 
     func saveHabit(_ habit: Habit, schedule: HabitSchedule, reminder: Reminder? = nil) {
         guard let repository else {
-            Toasts.shared.showProblem("Storage unavailable")
+            Toasts.shared.showProblem(String(localized: "Storage unavailable"))
             return
         }
         do {
             try repository.upsertHabit(habit, schedule: schedule, reminder: reminder)
             refreshFromDisk()
-            Toasts.shared.showDone("Habit saved")
+            Toasts.shared.showDone(String(localized: "Habit saved"))
             WidgetCenter.shared.reloadAllTimelines()
-            Task { await syncReminders() }
+            Task { await syncReminder(for: habit.id) }
             DataSyncManager.shared.scheduleAutoBackup(repository: repository)
         } catch {
-            Toasts.shared.showProblem("Could not save habit")
+            Toasts.shared.showProblem(String(localized: "Could not save habit"))
         }
     }
 
     func setHabitStatus(id: UUID, status: HabitStatus) {
         guard let repository else {
-            Toasts.shared.showProblem("Storage unavailable")
+            Toasts.shared.showProblem(String(localized: "Storage unavailable"))
             return
         }
         do {
             try repository.setHabitStatus(id: id, status: status)
             refreshFromDisk()
             WidgetCenter.shared.reloadAllTimelines()
-            Task { await syncReminders() }
+            Task { await syncReminder(for: id) }
             DataSyncManager.shared.scheduleAutoBackup(repository: repository)
         } catch {
-            Toasts.shared.showProblem("Could not update habit")
+            Toasts.shared.showProblem(String(localized: "Could not update habit"))
         }
     }
 
     func deleteHabit(id: UUID) {
         guard let repository else {
-            Toasts.shared.showProblem("Storage unavailable")
+            Toasts.shared.showProblem(String(localized: "Storage unavailable"))
             return
         }
         do {
             try repository.deleteHabit(id: id)
             refreshFromDisk()
-            Toasts.shared.showDone("Habit deleted")
+            Toasts.shared.showDone(String(localized: "Habit deleted"))
             WidgetCenter.shared.reloadAllTimelines()
-            Task { await syncReminders() }
+            Task { await ReminderScheduler.shared.clearNotifications(forHabitId: id) }
             DataSyncManager.shared.scheduleAutoBackup(repository: repository)
         } catch {
-            Toasts.shared.showProblem("Could not delete habit")
+            Toasts.shared.showProblem(String(localized: "Could not delete habit"))
         }
     }
 
     func exportBackupData() throws -> Data {
         guard let repository else {
-            throw RepositoryError.invalidData("Storage unavailable")
+            throw RepositoryError.invalidData(String(localized: "Storage unavailable"))
         }
         let backup = try repository.exportBackup()
         return try BackupCodec.encode(backup)
@@ -170,7 +210,7 @@ final class DaymarkStore {
 
     func importBackupData(_ data: Data) throws {
         guard let repository else {
-            throw RepositoryError.invalidData("Storage unavailable")
+            throw RepositoryError.invalidData(String(localized: "Storage unavailable"))
         }
         let backup = try BackupCodec.decodeAndValidate(data)
         try repository.importBackup(backup, replaceExisting: true)
@@ -178,7 +218,7 @@ final class DaymarkStore {
         WidgetCenter.shared.reloadAllTimelines()
         Task { await syncReminders() }
         DataSyncManager.shared.scheduleAutoBackup(repository: repository)
-        Toasts.shared.showDone("Backup restored")
+        Toasts.shared.showDone(String(localized: "Backup restored"))
     }
 
     func triggerBackupNow() async {
@@ -192,7 +232,7 @@ final class DaymarkStore {
 
     func eraseAllData() {
         guard let repository else {
-            Toasts.shared.showProblem("Storage unavailable")
+            Toasts.shared.showProblem(String(localized: "Storage unavailable"))
             return
         }
         do {
@@ -200,15 +240,21 @@ final class DaymarkStore {
             refreshFromDisk()
             WidgetCenter.shared.reloadAllTimelines()
             Task { await syncReminders() }
-            Toasts.shared.showDone("All data erased")
+            Toasts.shared.showDone(String(localized: "All data erased"))
         } catch {
-            Toasts.shared.showProblem("Could not erase data")
+            Toasts.shared.showProblem(String(localized: "Could not erase data"))
         }
     }
 
     func syncReminders() async {
         guard let repository else { return }
         await ReminderScheduler.shared.syncAll(snapshot: snapshot, repository: repository)
+        refreshFromDisk()
+    }
+
+    func syncReminder(for habitId: UUID) async {
+        guard let repository else { return }
+        await ReminderScheduler.shared.syncHabit(habitId, snapshot: snapshot, repository: repository)
         refreshFromDisk()
     }
 
@@ -219,35 +265,35 @@ final class DaymarkStore {
 
     func loadSampleRoutine() {
         guard let repository else {
-            Toasts.shared.showProblem("Storage unavailable")
+            Toasts.shared.showProblem(String(localized: "Storage unavailable"))
             return
         }
 
         let categories: [HabitCategory] = [
             HabitCategory(
                 id: Self.sampleUUID("55555555-5555-5555-5555-555555555501"),
-                name: "Health & Fitness",
+                name: String(localized: "Health & Fitness"),
                 colorHex: "#279AF4",
                 symbolName: "heart.fill",
                 sortOrder: 0
             ),
             HabitCategory(
                 id: Self.sampleUUID("55555555-5555-5555-5555-555555555502"),
-                name: "Hydration & Care",
+                name: String(localized: "Hydration & Care"),
                 colorHex: "#61C7FA",
                 symbolName: "drop.fill",
                 sortOrder: 1
             ),
             HabitCategory(
                 id: Self.sampleUUID("55555555-5555-5555-5555-555555555503"),
-                name: "Learning & Focus",
+                name: String(localized: "Learning & Focus"),
                 colorHex: "#C56AF7",
                 symbolName: "book.fill",
                 sortOrder: 2
             ),
             HabitCategory(
                 id: Self.sampleUUID("55555555-5555-5555-5555-555555555504"),
-                name: "Daily Living",
+                name: String(localized: "Daily Living"),
                 colorHex: "#5FAF9F",
                 symbolName: "leaf.fill",
                 sortOrder: 3
@@ -275,11 +321,11 @@ final class DaymarkStore {
             SampleHabitSeed(
                 habit: Habit(
                     id: Self.sampleUUID("11111111-1111-1111-1111-111111111101"),
-                    name: "Morning workout",
+                    name: String(localized: "Morning workout"),
                     categoryId: healthCatId,
                     trackingType: .duration,
                     targetValue: 45,
-                    unit: "min",
+                    unit: String(localized: "min"),
                     colorHex: "#279AF4",
                     symbolName: "figure.run",
                     startDate: start,
@@ -303,11 +349,11 @@ final class DaymarkStore {
             SampleHabitSeed(
                 habit: Habit(
                     id: Self.sampleUUID("11111111-1111-1111-1111-111111111102"),
-                    name: "Evening vitamins",
+                    name: String(localized: "Evening vitamins"),
                     categoryId: careCatId,
                     trackingType: .checkbox,
                     targetValue: 1,
-                    unit: "1 dose",
+                    unit: String(localized: "1 dose"),
                     colorHex: "#EC7A58",
                     symbolName: "pills.fill",
                     startDate: start,
@@ -331,11 +377,11 @@ final class DaymarkStore {
             SampleHabitSeed(
                 habit: Habit(
                     id: Self.sampleUUID("11111111-1111-1111-1111-111111111103"),
-                    name: "Drink 3L water",
+                    name: String(localized: "Drink 3L water"),
                     categoryId: careCatId,
                     trackingType: .numeric,
                     targetValue: 3.0,
-                    unit: "L",
+                    unit: String(localized: "L"),
                     colorHex: "#61C7FA",
                     symbolName: "drop.fill",
                     startDate: start,
@@ -363,11 +409,11 @@ final class DaymarkStore {
             SampleHabitSeed(
                 habit: Habit(
                     id: Self.sampleUUID("11111111-1111-1111-1111-111111111104"),
-                    name: "Japanese practice",
+                    name: String(localized: "Japanese practice"),
                     categoryId: learningCatId,
                     trackingType: .checkbox,
                     targetValue: 1,
-                    unit: "15 min",
+                    unit: String(localized: "15 min"),
                     colorHex: "#F3BF56",
                     symbolName: "character.book.closed.fill",
                     startDate: start,
@@ -385,11 +431,11 @@ final class DaymarkStore {
             SampleHabitSeed(
                 habit: Habit(
                     id: Self.sampleUUID("11111111-1111-1111-1111-111111111105"),
-                    name: "Stand up from desk",
+                    name: String(localized: "Stand up from desk"),
                     categoryId: healthCatId,
                     trackingType: .checkbox,
                     targetValue: 1,
-                    unit: "Posture break",
+                    unit: String(localized: "Posture break"),
                     colorHex: "#5FAF9F",
                     symbolName: "figure.walk",
                     startDate: start,
@@ -417,11 +463,11 @@ final class DaymarkStore {
             SampleHabitSeed(
                 habit: Habit(
                     id: Self.sampleUUID("11111111-1111-1111-1111-111111111106"),
-                    name: "Deep clean & reset",
+                    name: String(localized: "Deep clean & reset"),
                     categoryId: livingCatId,
                     trackingType: .checkbox,
                     targetValue: 1,
-                    unit: "session",
+                    unit: String(localized: "session"),
                     colorHex: "#7CB0AA",
                     symbolName: "leaf.fill",
                     startDate: start,
@@ -439,11 +485,11 @@ final class DaymarkStore {
             SampleHabitSeed(
                 habit: Habit(
                     id: Self.sampleUUID("11111111-1111-1111-1111-111111111107"),
-                    name: "Strength mobility",
+                    name: String(localized: "Strength mobility"),
                     categoryId: healthCatId,
                     trackingType: .duration,
                     targetValue: 25,
-                    unit: "min",
+                    unit: String(localized: "min"),
                     colorHex: "#6E7BF1",
                     symbolName: "dumbbell.fill",
                     startDate: start,
@@ -510,9 +556,9 @@ final class DaymarkStore {
             WidgetCenter.shared.reloadAllTimelines()
             DataSyncManager.shared.scheduleAutoBackup(repository: repository)
             Task { await syncReminders() }
-            Toasts.shared.showDone("Sample routine loaded")
+            Toasts.shared.showDone(String(localized: "Sample routine loaded"))
         } catch {
-            Toasts.shared.showProblem("Could not load sample routine")
+            Toasts.shared.showProblem(String(localized: "Could not load sample routine"))
         }
     }
     #endif

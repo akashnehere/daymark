@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 
 struct SettingsBackupsView: View {
     @Environment(DaymarkStore.self) private var store
+    @Environment(\.locale) private var locale
     @State private var syncManager = DataSyncManager.shared
     @State private var showFolderPicker = false
     @State private var entryToRestore: AutoBackupEntry?
@@ -43,7 +44,7 @@ struct SettingsBackupsView: View {
                     Button {
                         Task {
                             await store.triggerBackupNow()
-                            Toasts.shared.showDone("Backup saved")
+                            Toasts.shared.showDone(String(localized: "Backup saved"))
                         }
                     } label: {
                         HStack {
@@ -67,7 +68,7 @@ struct SettingsBackupsView: View {
                 }
                 .settingsSectionRows()
 
-                SettingsSectionFooter(statusFooterText)
+                SettingsSectionFooter(verbatim: statusFooterText)
             }
 
             VStack(alignment: .leading, spacing: 0) {
@@ -109,7 +110,7 @@ struct SettingsBackupsView: View {
 
                         Button {
                             syncManager.unlinkMirrorFolder()
-                            Toasts.shared.showDone("Folder unlinked")
+                            Toasts.shared.showDone(String(localized: "Folder unlinked"))
                         } label: {
                             HStack {
                                 Text("Unlink Folder")
@@ -145,7 +146,7 @@ struct SettingsBackupsView: View {
             }
 
             VStack(alignment: .leading, spacing: 0) {
-                SettingsSectionTitle("Automatic Snapshots (\(syncManager.backups.count))")
+                SettingsSectionTitle(verbatim: String(localized: "Automatic Snapshots (\(syncManager.backups.count))"))
 
                 if syncManager.backups.isEmpty {
                     Text("No automatic snapshots saved yet. Snapshots are created automatically after you log or edit habits.")
@@ -162,7 +163,7 @@ struct SettingsBackupsView: View {
                             } label: {
                                 HStack {
                                     VStack(alignment: .leading, spacing: 2) {
-                                        Text(entry.createdAt.formatted(date: .abbreviated, time: .shortened))
+                                        Text(L10n.abbreviatedDateTime(entry.createdAt, locale: locale))
                                             .font(.app(.body, weight: .medium))
                                             .foregroundColor(Color.PrimaryText)
                                         Text(syncManager.formattedSummary(for: entry))
@@ -201,10 +202,10 @@ struct SettingsBackupsView: View {
                     try syncManager.linkMirrorFolder(url: url)
                     Task {
                         await store.triggerBackupNow()
-                        Toasts.shared.showDone("Sync folder linked")
+                        Toasts.shared.showDone(String(localized: "Sync folder linked"))
                     }
                 } catch {
-                    Toasts.shared.showProblem("Could not link folder")
+                    Toasts.shared.showProblem(String(localized: "Could not link folder"))
                 }
             case .failure:
                 break
@@ -227,21 +228,21 @@ struct SettingsBackupsView: View {
                     let data = try Data(contentsOf: entry.url)
                     try store.importBackupData(data)
                 } catch {
-                    Toasts.shared.showProblem("Could not restore snapshot")
+                    Toasts.shared.showProblem(String(localized: "Could not restore snapshot"))
                 }
             }
         } message: {
             if let entry = entryToRestore {
-                Text("This replaces current habits and history with the snapshot from \(entry.createdAt.formatted(date: .abbreviated, time: .shortened)).")
+                Text("This replaces current habits and history with the snapshot from \(L10n.abbreviatedDateTime(entry.createdAt, locale: locale)).")
             }
         }
     }
 
     private var lastBackupLabel: String {
         if let date = syncManager.lastBackupDate {
-            return date.formatted(.relative(presentation: .named))
+            return L10n.relativeDate(date, locale: locale)
         }
-        return "None yet"
+        return String(localized: "None yet")
     }
 
     private var statusTint: Color {
@@ -254,11 +255,11 @@ struct SettingsBackupsView: View {
 
     private var statusFooterText: String {
         if case .problem(let message) = syncManager.syncState {
-            return "Last sync error: \(message)"
+            return String(localized: "Last sync error: \(message)")
         }
         if SyncConfiguration.isCloudKitEnabled {
-            return "CloudKit private sync is enabled alongside local rolling JSON snapshots."
+            return String(localized: "Saved only on your device or private iCloud — never on developer servers.")
         }
-        return "DayMark keeps your last \(SyncConfiguration.maxRetainedAutoBackups) local JSON snapshots automatically. CloudKit sync can be enabled in SyncConfiguration.swift."
+        return String(localized: "DayMark keeps your last \(SyncConfiguration.maxRetainedAutoBackups) local JSON snapshots on your device — zero server storage.")
     }
 }

@@ -45,6 +45,26 @@ public final class HabitRepository: Sendable {
                 try applyMigrationV3()
                 try db.setUserVersion(3)
             }
+            if version < 4 {
+                try applyMigrationV4()
+                try db.setUserVersion(4)
+            }
+        }
+    }
+
+    private func applyMigrationV4() throws {
+        let habitColumns = try db.query("PRAGMA table_info(habit);") { row in
+            try row.text(1)
+        }
+        if !habitColumns.contains("default_increment") {
+            try db.execute("ALTER TABLE habit ADD COLUMN default_increment REAL;")
+        }
+
+        let reminderColumns = try db.query("PRAGMA table_info(reminder);") { row in
+            try row.text(1)
+        }
+        if !reminderColumns.contains("is_time_sensitive") {
+            try db.execute("ALTER TABLE reminder ADD COLUMN is_time_sensitive INTEGER NOT NULL DEFAULT 0;")
         }
     }
 
@@ -245,7 +265,7 @@ public final class HabitRepository: Sendable {
             """
             SELECT id, name, category_id, tracking_type, target_value, unit,
                    color_hex, symbol_name, start_date, status, sort_order,
-                   pinned_for_widget, created_at, updated_at
+                   pinned_for_widget, created_at, updated_at, default_increment
             FROM habit
             ORDER BY sort_order ASC, created_at ASC;
             """
@@ -263,6 +283,7 @@ public final class HabitRepository: Sendable {
                 categoryId: categoryId,
                 trackingType: trackingType,
                 targetValue: row.double(4),
+                defaultIncrement: row.optionalDouble(14),
                 unit: try row.text(5),
                 colorHex: try row.text(6),
                 symbolName: try row.text(7),
@@ -329,7 +350,7 @@ public final class HabitRepository: Sendable {
     public func fetchReminders() throws -> [Reminder] {
         try db.query(
             """
-            SELECT id, habit_id, mode, reminder_time, interval_hours, window_start, window_end, enabled, notification_ids_json, interval_minutes
+            SELECT id, habit_id, mode, reminder_time, interval_hours, window_start, window_end, enabled, notification_ids_json, interval_minutes, is_time_sensitive
             FROM reminder;
             """
         ) { row in
@@ -349,6 +370,7 @@ public final class HabitRepository: Sendable {
                 windowStart: row.optionalText(5),
                 windowEnd: row.optionalText(6),
                 enabled: row.bool(7),
+                isTimeSensitive: row.bool(10),
                 notificationIds: ids
             )
         }
@@ -622,15 +644,16 @@ public final class HabitRepository: Sendable {
         try db.execute(
             """
             INSERT INTO habit (
-                id, name, category_id, tracking_type, target_value, unit,
+                id, name, category_id, tracking_type, target_value, default_increment, unit,
                 color_hex, symbol_name, start_date, status, sort_order,
                 pinned_for_widget, created_at, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(id) DO UPDATE SET
                 name = excluded.name,
                 category_id = excluded.category_id,
                 tracking_type = excluded.tracking_type,
                 target_value = excluded.target_value,
+                default_increment = excluded.default_increment,
                 unit = excluded.unit,
                 color_hex = excluded.color_hex,
                 symbol_name = excluded.symbol_name,
@@ -646,6 +669,7 @@ public final class HabitRepository: Sendable {
                 habit.categoryId.map { .text($0.uuidString) } ?? .null,
                 .text(habit.trackingType.rawValue),
                 .real(habit.targetValue),
+                habit.defaultIncrement.map { .real($0) } ?? .null,
                 .text(habit.unit),
                 .text(habit.colorHex),
                 .text(habit.symbolName),
@@ -711,8 +735,8 @@ public final class HabitRepository: Sendable {
         try db.execute(
             """
             INSERT INTO reminder (
-                id, habit_id, mode, reminder_time, interval_hours, interval_minutes, window_start, window_end, enabled, notification_ids_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                id, habit_id, mode, reminder_time, interval_hours, interval_minutes, window_start, window_end, enabled, is_time_sensitive, notification_ids_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(habit_id) DO UPDATE SET
                 id = excluded.id,
                 mode = excluded.mode,
@@ -722,6 +746,7 @@ public final class HabitRepository: Sendable {
                 window_start = excluded.window_start,
                 window_end = excluded.window_end,
                 enabled = excluded.enabled,
+                is_time_sensitive = excluded.is_time_sensitive,
                 notification_ids_json = excluded.notification_ids_json;
             """,
             bindings: [
@@ -734,6 +759,7 @@ public final class HabitRepository: Sendable {
                 reminder.windowStart.map { .text($0) } ?? .null,
                 reminder.windowEnd.map { .text($0) } ?? .null,
                 .integer(reminder.enabled ? 1 : 0),
+                .integer(reminder.isTimeSensitive ? 1 : 0),
                 .text(Self.encodeJSON(reminder.notificationIds))
             ]
         )

@@ -40,14 +40,20 @@ final class AppLockManager {
         }
     }
 
+    var isFaceID: Bool {
+        let context = LAContext()
+        _ = context.canEvaluatePolicy(.deviceOwnerAuthentication, error: nil)
+        return context.biometryType == .faceID
+    }
+
     var biometryLabel: String {
         let context = LAContext()
         _ = context.canEvaluatePolicy(.deviceOwnerAuthentication, error: nil)
         switch context.biometryType {
-        case .faceID: return "Face ID"
-        case .touchID: return "Touch ID"
-        case .opticID: return "Optic ID"
-        default: return "Passcode"
+        case .faceID: return String(localized: "Face ID")
+        case .touchID: return String(localized: "Touch ID")
+        case .opticID: return String(localized: "Optic ID")
+        default: return String(localized: "Passcode")
         }
     }
 
@@ -108,25 +114,25 @@ final class AppLockManager {
         defer { isAuthenticating = false }
 
         let context = LAContext()
-        context.localizedCancelTitle = "Cancel"
+        context.localizedCancelTitle = String(localized: "Cancel")
 
         var error: NSError?
         guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) else {
-            authError = error?.localizedDescription ?? "Authentication unavailable on this device."
+            authError = error?.localizedDescription ?? String(localized: "Authentication unavailable on this device.")
             return
         }
 
         do {
             let success = try await context.evaluatePolicy(
                 .deviceOwnerAuthentication,
-                localizedReason: "Unlock DayMark to view your habits."
+                localizedReason: String(localized: "Unlock DayMark to view your habits.")
             )
             if success {
                 isLocked = false
                 backgroundedAt = nil
             }
         } catch {
-            authError = "Authentication canceled. Tap Unlock to try again."
+            authError = String(localized: "Authentication canceled. Tap Unlock to try again.")
         }
     }
 }

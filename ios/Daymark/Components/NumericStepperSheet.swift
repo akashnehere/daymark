@@ -10,6 +10,7 @@ struct NumericStepperSheet: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.locale) private var locale
     @State private var currentValue: Double
 
     init(
@@ -25,14 +26,12 @@ struct NumericStepperSheet: View {
         _currentValue = State(initialValue: initialValue)
     }
 
+    private var defaultStep: Double {
+        habit.resolvedDefaultIncrement
+    }
+
     private var quickIncrements: [Double] {
-        if habit.trackingType == .duration {
-            return [5, 10, 15]
-        }
-        if habit.targetValue <= 5 {
-            return [0.25, 0.5, 1.0]
-        }
-        return [1, 5, 10]
+        habit.quickIncrementOptions
     }
 
     private var ratio: Double {
@@ -45,7 +44,7 @@ struct NumericStepperSheet: View {
     }
 
     var body: some View {
-        VStack(spacing: 18) {
+        VStack(spacing: 16) {
             HStack(spacing: 12) {
                 Image(systemName: habit.symbolName)
                     .font(.system(size: 16, weight: .semibold))
@@ -80,17 +79,47 @@ struct NumericStepperSheet: View {
             }
 
             VStack(spacing: 10) {
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text(Self.formatNumber(currentValue))
-                        .font(.app(size: 42, weight: .bold))
-                        .monospacedDigit()
-                        .foregroundColor(Color.PrimaryText)
-                        .contentTransition(.numericText(value: currentValue))
+                HStack(alignment: .center, spacing: 14) {
+                    Button {
+                        HapticsManager.impact(.light)
+                        adjust(by: -defaultStep)
+                    } label: {
+                        Image(systemName: "minus")
+                            .font(.system(size: 15, weight: .bold))
+                            .foregroundColor(currentValue > 0 ? Color.PrimaryText : Color.EvenLighterText)
+                            .frame(width: 36, height: 36)
+                            .background(Color.SecondaryBackground, in: Circle())
+                            .overlay { Circle().stroke(Color.Outline, lineWidth: 1) }
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(currentValue <= 0)
+                    .accessibilityLabel("Decrease")
 
-                    Text("/ \(Self.formatNumber(habit.targetValue)) \(habit.unit)")
-                        .font(.app(.title3, weight: .semibold))
-                        .monospacedDigit()
-                        .foregroundColor(Color.SubtitleText)
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Text(Self.formatNumber(currentValue))
+                            .font(.app(size: 40, weight: .bold))
+                            .monospacedDigit()
+                            .foregroundColor(Color.PrimaryText)
+                            .contentTransition(.numericText(value: currentValue))
+
+                        Text("/ \(Self.formatNumber(habit.targetValue)) \(habit.unit)")
+                            .font(.app(.title3, weight: .semibold))
+                            .monospacedDigit()
+                            .foregroundColor(Color.SubtitleText)
+                    }
+
+                    Button {
+                        HapticsManager.impact(.light)
+                        adjust(by: defaultStep)
+                    } label: {
+                        Image(systemName: "plus")
+                            .font(.system(size: 15, weight: .bold))
+                            .foregroundColor(Color.AccentLimeText)
+                            .frame(width: 36, height: 36)
+                            .background(Color.AccentLime.opacity(0.16), in: Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Increase")
                 }
 
                 LinearProgressBar(
@@ -111,21 +140,16 @@ struct NumericStepperSheet: View {
                 ForEach(quickIncrements, id: \.self) { delta in
                     Button {
                         HapticsManager.impact(.light)
-                        let nextValue = ((currentValue + delta) * 100).rounded() / 100
-                        if reduceMotion {
-                            currentValue = nextValue
-                        } else {
-                            withAnimation(.spring(response: 0.32, dampingFraction: 0.84)) {
-                                currentValue = nextValue
-                            }
-                        }
+                        adjust(by: delta)
                     } label: {
                         Text("+\(Self.formatNumber(delta)) \(habit.unit)")
                             .font(.app(.subheadline, weight: .bold))
                             .monospacedDigit()
                             .foregroundColor(Color.PrimaryText)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
                             .frame(maxWidth: .infinity)
-                            .frame(height: 44)
+                            .frame(height: 42)
                             .background(
                                 Color.SecondaryBackground,
                                 in: RoundedRectangle(cornerRadius: 13, style: .continuous)
@@ -139,7 +163,24 @@ struct NumericStepperSheet: View {
                 }
             }
 
-            HStack(spacing: 10) {
+            HStack(spacing: 8) {
+                Button {
+                    HapticsManager.impact(.light)
+                    onSave(0, .skipped)
+                    dismiss()
+                } label: {
+                    Text("Skip Today")
+                        .font(.app(.caption, weight: .semibold))
+                        .foregroundColor(Color.SubtitleText)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 38)
+                        .background(
+                            Color.SecondaryBackground,
+                            in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        )
+                }
+                .buttonStyle(.plain)
+
                 Button {
                     HapticsManager.impact(.light)
                     currentValue = 0
@@ -147,50 +188,82 @@ struct NumericStepperSheet: View {
                     dismiss()
                 } label: {
                     Text("Reset")
-                        .font(.app(.subheadline, weight: .semibold))
+                        .font(.app(.caption, weight: .semibold))
                         .foregroundColor(Color.SubtitleText)
-                        .frame(width: 96, height: 48)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 38)
                         .background(
                             Color.SecondaryBackground,
-                            in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            in: RoundedRectangle(cornerRadius: 12, style: .continuous)
                         )
                 }
                 .buttonStyle(.plain)
 
-                Button {
-                    HapticsManager.notify(.success)
-                    let finalValue = max(currentValue, habit.targetValue)
-                    onSave(finalValue, .completed)
-                    dismiss()
-                } label: {
-                    Text(currentValue >= habit.targetValue ? "Save (\(Self.formatNumber(currentValue)))" : "Mark Complete")
-                        .font(.app(.subheadline, weight: .bold))
-                        .foregroundColor(Color.AccentLimeInk)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 48)
-                        .background(
-                            Color.AccentLime,
-                            in: RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        )
+                if currentValue < habit.targetValue {
+                    Button {
+                        HapticsManager.notify(.success)
+                        let finalValue = max(currentValue, habit.targetValue)
+                        onSave(finalValue, .completed)
+                        dismiss()
+                    } label: {
+                        Text("Mark Complete")
+                            .font(.app(.caption, weight: .bold))
+                            .foregroundColor(Color.AccentLimeText)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 38)
+                            .background(
+                                Color.AccentLime.opacity(0.16),
+                                in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            )
+                    }
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
             }
+
+            Button {
+                let derived: LogStatus = if currentValue >= habit.targetValue {
+                    .completed
+                } else if currentValue > 0 {
+                    .partial
+                } else {
+                    .pending
+                }
+                if derived == .completed {
+                    HapticsManager.notify(.success)
+                } else {
+                    HapticsManager.impact(.medium)
+                }
+                onSave(currentValue, derived)
+                dismiss()
+            } label: {
+                Text("Save (\(Self.formatNumber(currentValue)))")
+                    .font(.app(.subheadline, weight: .bold))
+                    .foregroundColor(Color.AccentLimeInk)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 48)
+                    .background(
+                        Color.AccentLime,
+                        in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    )
+            }
+            .buttonStyle(.plain)
         }
         .padding(20)
         .background(Color.TertiaryBackground.ignoresSafeArea())
-        .onDisappear {
-            // Save partial progress automatically if user adjusted the stepper and swiped down
-            if currentValue != initialValue && currentValue < habit.targetValue {
-                onSave(currentValue, currentValue > 0 ? .partial : .pending)
+    }
+
+    private func adjust(by delta: Double) {
+        let nextValue = max(0, ((currentValue + delta) * 100).rounded() / 100)
+        if reduceMotion {
+            currentValue = nextValue
+        } else {
+            withAnimation(.spring(response: 0.32, dampingFraction: 0.84)) {
+                currentValue = nextValue
             }
         }
     }
 
     static func formatNumber(_ value: Double) -> String {
-        if value.rounded() == value {
-            return String(Int(value))
-        }
-        return String(format: "%.2f", value)
-            .replacingOccurrences(of: #"\.?0+$"#, with: "", options: .regularExpression)
+        L10n.formatNumber(value)
     }
 }

@@ -4,6 +4,7 @@ import SwiftUI
 struct HistoryView: View {
     @Environment(DaymarkStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.locale) private var locale
     var scrollToTopTrigger: Int = 0
     var onOpenCatalog: () -> Void
 
@@ -18,9 +19,7 @@ struct HistoryView: View {
     }
 
     private var monthTitle: String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "MMMM yyyy"
-        return formatter.string(from: displayedMonthDate)
+        L10n.formattedDate(displayedMonthDate, template: "MMMMyyyy", locale: locale)
     }
 
     private var monthDates: [LocalDateKey?] {
@@ -44,7 +43,7 @@ struct HistoryView: View {
     }
 
     private var weekdayHeaders: [String] {
-        let base = ["S", "M", "T", "W", "T", "F", "S"]
+        let base = L10n.weekdayLetters(locale: locale)
         let shift = max(0, store.firstWeekday - 1)
         return Array(base[shift...] + base[..<shift])
     }
@@ -54,13 +53,11 @@ struct HistoryView: View {
     }
 
     private var selectedDateTitle: String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "EEEE, d MMM"
-        let base = formatter.string(from: selectedDate.startOfDay()).uppercased()
+        let base = L10n.formattedDate(selectedDate.startOfDay(), template: "EEEEdMMM", locale: locale).uppercased(with: locale)
         if daySummary.scheduledCount == 0 {
             return base
         }
-        return "\(base) · \(daySummary.completedCount)/\(daySummary.scheduledCount) (\(daySummary.percentageInt)%)"
+        return "\(base) · \(daySummary.completedCount)/\(daySummary.scheduledCount) (\(L10n.formatPercent(daySummary.percentageInt, locale: locale)))"
     }
 
     var body: some View {
@@ -95,7 +92,7 @@ struct HistoryView: View {
                     )
                 }
             }
-            .presentationDetents([.height(360)])
+            .presentationDetents([.height(415)])
             .presentationDragIndicator(.visible)
         }
     }
@@ -246,7 +243,7 @@ struct HistoryView: View {
         }
         .buttonStyle(.plain)
         .disabled(isFuture)
-        .accessibilityLabel(key.startOfDay().formatted(date: .abbreviated, time: .omitted))
+        .accessibilityLabel(L10n.abbreviatedDate(key.startOfDay(), locale: locale))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 

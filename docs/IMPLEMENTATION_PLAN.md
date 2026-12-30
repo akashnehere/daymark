@@ -39,13 +39,13 @@ Observed on this workstation:
 ---
 
 ## Phase 1 — Xcode Project, Design Tokens & App Shell
-**Goal:** Create `ios/Daymark.xcodeproj` with Dime-inspired SwiftUI design infrastructure and navigation shell.
+**Goal:** Create `ios/Daymark.xcodeproj` with minimal SwiftUI design infrastructure and navigation shell.
 
 ### Deliverables
 1. Create Xcode project (`Daymark` app target + `DaymarkWidgets` extension target + `DaymarkTests` + App Group capability `group.<bundle-id>.daymark`), linking `Packages/DaymarkCore`.
 2. Add semantic color assets in `Assets.xcassets/Colors/` (`PrimaryBackground` OLED black, `SecondaryBackground` `#24272D`, `TertiaryBackground` `#16181D`, `Outline`, `PrimaryText`, `SubtitleText`, `EvenLighterText`, `AccentLime` `#C4F36B`, `AlertRed`, `WarningAmber`) + `Color+Daymark.swift` (24-color palette + `nextHabitColour(used:)`).
 3. Implement `Font+App.swift` (`SF Pro Rounded` default + `AppFont` stored in App Group `UserDefaults`), `HapticsManager.swift`, and `View+Extensions.swift` (`glassBackground`, `tabHeader`, `bottomBar`, `tabBarClearance`).
-4. Implement signature reusable UI components inspired by `dimeApp`:
+4. Implement signature reusable UI components following clean iOS-native conventions:
    - `CustomTabBar` (4 tabs: `Today`, `Insights`, `History`, `Settings` + center floating `+` capsule with tap + long-press quick menu)
    - `RingView`
    - `ToastWindow` / `Toasts.shared`
@@ -87,7 +87,7 @@ Observed on this workstation:
    - Calendar month/week picker back to earliest `startDate`.
    - Retroactive toggle/edit for any past date, updating `HabitRepository` and triggering immediate streak & widget recalculation.
 3. **`SettingsView` & Subviews:**
-   - Grouped sections matching `dimeApp` styling: Theme, Font (`SF Pro Rounded` / `SF Pro`), Haptics (`None` / `Subtle` / `Crisp`), Face ID App Lock (`LocalAuthentication`), Week Start Day, JSON Backup Export (`ShareLink`) & Import, and Erase All Data.
+   - Grouped sections in native grouped cards: Theme, Font (`SF Pro Rounded` / `SF Pro`), Haptics (`None` / `Subtle` / `Crisp`), Face ID App Lock (`LocalAuthentication`), Week Start Day, JSON Backup Export (`ShareLink`) & Import, and Erase All Data.
 
 ### Verification
 - Editing a past log in `HistoryView` immediately updates `InsightsView` streaks and consistency %.

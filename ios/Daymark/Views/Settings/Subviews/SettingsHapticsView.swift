@@ -18,7 +18,7 @@ struct SettingsHapticsView: View {
                 ForEach(HapticIntensity.allCases) { level in
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(level.title)
+                            Text(LocalizedStringKey(level.title))
                                 .font(.app(.body, weight: .medium))
                                 .foregroundColor(Color.PrimaryText)
                             Text(description(for: level))
@@ -61,7 +61,7 @@ struct SettingsHapticsView: View {
         .settingsSubviewPage(title: "Haptics")
     }
 
-    private func description(for level: HapticIntensity) -> String {
+    private func description(for level: HapticIntensity) -> LocalizedStringKey {
         switch level {
         case .none: return "Disable tactile feedback across check-ins."
         case .subtle: return "Gentle pulse on habit toggles and steppers."

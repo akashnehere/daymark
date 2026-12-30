@@ -55,6 +55,7 @@ private struct InsightsDashboardModel {
 struct InsightsView: View {
     @Environment(DaymarkStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.locale) private var locale
     var scrollToTopTrigger: Int = 0
     @State private var timeframe: InsightsTimeframe = .week
     @State private var heatmapRange: HeatmapRange = .thirtyDays
@@ -122,7 +123,7 @@ struct InsightsView: View {
                             }
                         }
                     } label: {
-                        Text(option.rawValue)
+                        Text(LocalizedStringKey(option.rawValue))
                             .font(.app(.caption, weight: selected ? .bold : .semibold))
                             .foregroundColor(selected ? Color.AccentLimeText : Color.SubtitleText)
                             .padding(.horizontal, 10)
@@ -149,14 +150,14 @@ struct InsightsView: View {
     private func summaryPair(_ model: InsightsDashboardModel) -> some View {
         HStack(spacing: 10) {
             InsightsSummaryBlockView(
-                title: "\(timeframe.rawValue) Rate",
-                value: "\(model.consistencyPercent)%",
+                title: String(localized: "\(L10n.tr(timeframe.rawValue)) Rate"),
+                value: L10n.formatPercent(model.consistencyPercent, locale: locale),
                 systemImage: "arrow.up.right",
                 tint: Color.AccentLime
             )
             InsightsSummaryBlockView(
-                title: "Best Streak",
-                value: "\(model.bestStreak) days",
+                title: String(localized: "Best Streak"),
+                value: String(localized: "\(model.bestStreak) days"),
                 systemImage: "flame.fill",
                 tint: Color.WarningAmber
             )
@@ -190,7 +191,7 @@ struct InsightsView: View {
                                 }
                             }
                         } label: {
-                            Text(option.rawValue)
+                            Text(LocalizedStringKey(option.rawValue))
                                 .font(.app(size: 11, weight: selected ? .bold : .semibold))
                                 .foregroundColor(selected ? Color.AccentLimeText : Color.SubtitleText)
                                 .padding(.horizontal, 8)
@@ -264,8 +265,7 @@ struct InsightsView: View {
     }
 
     private func shortWeekdaySymbol(for key: LocalDateKey) -> String {
-        let letters = ["S", "M", "T", "W", "T", "F", "S"]
-        return letters[max(0, min(6, key.foundationWeekday - 1))]
+        L10n.isoWeekdayLetter(key.isoWeekday, locale: locale)
     }
 
     private func trendChartCard(_ points: [TrendPoint]) -> some View {
@@ -305,7 +305,7 @@ struct InsightsView: View {
                         .foregroundStyle(Color.Outline)
                     AxisValueLabel {
                         if let intVal = value.as(Int.self) {
-                            Text("\(intVal)%")
+                            Text(L10n.formatPercent(intVal, locale: locale))
                                 .font(.app(.caption2))
                                 .foregroundColor(Color.EvenLighterText)
                         }
@@ -341,8 +341,8 @@ struct InsightsView: View {
 
                     Spacer()
 
-                    let suffix = perf.streak.unit == .weeks ? "w" : "d"
-                    Text("\(perf.consistencyPercent)% · \(perf.streak.currentStreak)\(suffix)")
+                    let suffix = L10n.tr(perf.streak.unit == .weeks ? "w" : "d")
+                    Text("\(L10n.formatPercent(perf.consistencyPercent, locale: locale)) · \(perf.streak.currentStreak)\(suffix)")
                         .font(.app(.subheadline, weight: .bold))
                         .monospacedDigit()
                         .foregroundColor(perf.consistencyPercent >= 80 ? Color.AccentLimeText : Color.PrimaryText)

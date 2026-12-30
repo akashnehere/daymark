@@ -31,6 +31,46 @@ public enum ReminderMode: String, Codable, CaseIterable, Sendable {
     case interval
 }
 
+public struct HabitUnitOption: Identifiable, Hashable, Sendable {
+    public var id: String { symbol }
+    public let symbol: String
+    public let label: String
+    public let defaultTarget: Double
+    public let defaultIncrement: Double
+
+    public init(symbol: String, label: String, defaultTarget: Double, defaultIncrement: Double) {
+        self.symbol = symbol
+        self.label = label
+        self.defaultTarget = defaultTarget
+        self.defaultIncrement = defaultIncrement
+    }
+}
+
+public enum HabitUnitCatalog {
+    public static let numericPresets: [HabitUnitOption] = [
+        HabitUnitOption(symbol: "L", label: "Liters", defaultTarget: 3, defaultIncrement: 0.25),
+        HabitUnitOption(symbol: "ml", label: "Milliliters", defaultTarget: 2000, defaultIncrement: 250),
+        HabitUnitOption(symbol: "glasses", label: "Glasses", defaultTarget: 8, defaultIncrement: 1),
+        HabitUnitOption(symbol: "km", label: "Kilometers", defaultTarget: 5, defaultIncrement: 1),
+        HabitUnitOption(symbol: "mi", label: "Miles", defaultTarget: 3, defaultIncrement: 0.5),
+        HabitUnitOption(symbol: "steps", label: "Steps", defaultTarget: 10000, defaultIncrement: 1000),
+        HabitUnitOption(symbol: "pages", label: "Pages", defaultTarget: 20, defaultIncrement: 5),
+        HabitUnitOption(symbol: "reps", label: "Reps", defaultTarget: 50, defaultIncrement: 10),
+        HabitUnitOption(symbol: "hrs", label: "Hours", defaultTarget: 2, defaultIncrement: 0.5),
+        HabitUnitOption(symbol: "kcal", label: "Calories", defaultTarget: 500, defaultIncrement: 100),
+        HabitUnitOption(symbol: "kg", label: "Kilograms", defaultTarget: 1, defaultIncrement: 0.5)
+    ]
+
+    public static func preset(for unit: String) -> HabitUnitOption? {
+        let trimmed = unit.trimmingCharacters(in: .whitespacesAndNewlines)
+        return numericPresets.first { $0.symbol.caseInsensitiveCompare(trimmed) == .orderedSame }
+    }
+
+    public static func isNumericPreset(_ unit: String) -> Bool {
+        preset(for: unit) != nil
+    }
+}
+
 public struct HabitCategory: Identifiable, Codable, Equatable, Sendable {
     public let id: UUID
     public var name: String
@@ -59,6 +99,7 @@ public struct Habit: Identifiable, Codable, Equatable, Sendable {
     public var categoryId: UUID?
     public var trackingType: TrackingType
     public var targetValue: Double
+    public var defaultIncrement: Double?
     public var unit: String
     public var colorHex: String
     public var symbolName: String
@@ -69,12 +110,17 @@ public struct Habit: Identifiable, Codable, Equatable, Sendable {
     public var createdAt: Date
     public var updatedAt: Date
 
+    private enum CodingKeys: String, CodingKey {
+        case id, name, categoryId, trackingType, targetValue, defaultIncrement, unit, colorHex, symbolName, startDate, status, sortOrder, pinnedForWidget, createdAt, updatedAt
+    }
+
     public init(
         id: UUID = UUID(),
         name: String,
         categoryId: UUID? = nil,
         trackingType: TrackingType = .checkbox,
         targetValue: Double = 1,
+        defaultIncrement: Double? = nil,
         unit: String = "",
         colorHex: String = HabitPalette.colors[0],
         symbolName: String = "checkmark.circle.fill",
@@ -90,6 +136,7 @@ public struct Habit: Identifiable, Codable, Equatable, Sendable {
         self.categoryId = categoryId
         self.trackingType = trackingType
         self.targetValue = trackingType == .checkbox ? 1 : max(0.01, targetValue)
+        self.defaultIncrement = trackingType == .checkbox ? nil : defaultIncrement.map { max(0.01, $0) }
         self.unit = unit
         self.colorHex = colorHex
         self.symbolName = symbolName
@@ -99,6 +146,70 @@ public struct Habit: Identifiable, Codable, Equatable, Sendable {
         self.pinnedForWidget = pinnedForWidget
         self.createdAt = createdAt
         self.updatedAt = updatedAt
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let id = try container.decode(UUID.self, forKey: .id)
+        let name = try container.decode(String.self, forKey: .name)
+        let categoryId = try container.decodeIfPresent(UUID.self, forKey: .categoryId)
+        let trackingType = try container.decode(TrackingType.self, forKey: .trackingType)
+        let targetValue = try container.decode(Double.self, forKey: .targetValue)
+        let defaultIncrement = try container.decodeIfPresent(Double.self, forKey: .defaultIncrement)
+        let unit = try container.decode(String.self, forKey: .unit)
+        let colorHex = try container.decode(String.self, forKey: .colorHex)
+        let symbolName = try container.decode(String.self, forKey: .symbolName)
+        let startDate = try container.decode(LocalDateKey.self, forKey: .startDate)
+        let status = try container.decode(HabitStatus.self, forKey: .status)
+        let sortOrder = try container.decode(Int.self, forKey: .sortOrder)
+        let pinnedForWidget = try container.decode(Bool.self, forKey: .pinnedForWidget)
+        let createdAt = try container.decode(Date.self, forKey: .createdAt)
+        let updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+        self.init(
+            id: id,
+            name: name,
+            categoryId: categoryId,
+            trackingType: trackingType,
+            targetValue: targetValue,
+            defaultIncrement: defaultIncrement,
+            unit: unit,
+            colorHex: colorHex,
+            symbolName: symbolName,
+            startDate: startDate,
+            status: status,
+            sortOrder: sortOrder,
+            pinnedForWidget: pinnedForWidget,
+            createdAt: createdAt,
+            updatedAt: updatedAt
+        )
+    }
+
+    /// Default quick-step / notification increment amount for measuring habits.
+    public var resolvedDefaultIncrement: Double {
+        if let defaultIncrement, defaultIncrement > 0 {
+            return defaultIncrement
+        }
+        if trackingType == .duration {
+            return min(targetValue, 5)
+        }
+        if let preset = HabitUnitCatalog.preset(for: unit) {
+            return min(targetValue, preset.defaultIncrement)
+        }
+        if targetValue <= 5 {
+            return 0.25
+        }
+        if targetValue >= 1000 {
+            return 100
+        }
+        return 1
+    }
+
+    /// Three distinct quick-increment presets anchored around `resolvedDefaultIncrement`.
+    public var quickIncrementOptions: [Double] {
+        let base = resolvedDefaultIncrement
+        let second = (base * 2 * 100).rounded() / 100
+        let third = (base * 4 * 100).rounded() / 100
+        return [base, second, third]
     }
 }
 
@@ -173,7 +284,12 @@ public struct Reminder: Identifiable, Codable, Equatable, Sendable {
     public var windowStart: String?
     public var windowEnd: String?
     public var enabled: Bool
+    public var isTimeSensitive: Bool
     public var notificationIds: [String]
+
+    private enum CodingKeys: String, CodingKey {
+        case id, habitId, mode, reminderTime, intervalHours, intervalMinutes, windowStart, windowEnd, enabled, isTimeSensitive, notificationIds
+    }
 
     public var resolvedIntervalMinutes: Int {
         if let minutes = intervalMinutes {
@@ -195,6 +311,7 @@ public struct Reminder: Identifiable, Codable, Equatable, Sendable {
         windowStart: String? = nil,
         windowEnd: String? = nil,
         enabled: Bool = true,
+        isTimeSensitive: Bool = false,
         notificationIds: [String] = []
     ) {
         self.id = id
@@ -206,7 +323,25 @@ public struct Reminder: Identifiable, Codable, Equatable, Sendable {
         self.windowStart = windowStart
         self.windowEnd = windowEnd
         self.enabled = enabled
+        self.isTimeSensitive = isTimeSensitive
         self.notificationIds = notificationIds
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            id: try container.decode(UUID.self, forKey: .id),
+            habitId: try container.decode(UUID.self, forKey: .habitId),
+            mode: try container.decode(ReminderMode.self, forKey: .mode),
+            reminderTime: try container.decodeIfPresent(String.self, forKey: .reminderTime),
+            intervalHours: try container.decodeIfPresent(Int.self, forKey: .intervalHours),
+            intervalMinutes: try container.decodeIfPresent(Int.self, forKey: .intervalMinutes),
+            windowStart: try container.decodeIfPresent(String.self, forKey: .windowStart),
+            windowEnd: try container.decodeIfPresent(String.self, forKey: .windowEnd),
+            enabled: try container.decode(Bool.self, forKey: .enabled),
+            isTimeSensitive: try container.decodeIfPresent(Bool.self, forKey: .isTimeSensitive) ?? false,
+            notificationIds: try container.decodeIfPresent([String].self, forKey: .notificationIds) ?? []
+        )
     }
 }
 

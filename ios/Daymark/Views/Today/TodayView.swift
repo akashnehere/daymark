@@ -1,16 +1,28 @@
 import DaymarkCore
 import SwiftUI
 
+private enum TodayActiveSheet: Identifiable {
+    case stepper(TodayHabitItem)
+    case edit(Habit)
+
+    var id: String {
+        switch self {
+        case .stepper(let item): return "stepper-\(item.id)"
+        case .edit(let habit): return "edit-\(habit.id.uuidString)"
+        }
+    }
+}
+
 struct TodayView: View {
     @Environment(DaymarkStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.locale) private var locale
     @Binding var deepLinkedHabitId: UUID?
     var scrollToTopTrigger: Int = 0
     var onOpenCatalog: () -> Void
     var onAddHabit: () -> Void
 
-    @State private var stepperItem: TodayHabitItem?
-    @State private var habitToEdit: Habit?
+    @State private var activeSheet: TodayActiveSheet?
 
     private var summary: DailyDashboardSummary {
         store.todaySummary
@@ -21,9 +33,7 @@ struct TodayView: View {
     }
 
     private var formattedHeaderDate: String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "EEEE, d MMMM"
-        return formatter.string(from: store.todayKey.startOfDay()).uppercased()
+        L10n.formattedDate(store.todayKey.startOfDay(), template: "EEEEdMMMM", locale: locale).uppercased(with: locale)
     }
 
     var body: some View {
@@ -50,43 +60,47 @@ struct TodayView: View {
         .background(Color.PrimaryBackground.ignoresSafeArea())
         .tabBarClearance()
         .scrollToTop(trigger: scrollToTopTrigger)
-        .sheet(item: $stepperItem) { item in
-            NumericStepperSheet(
-                habit: item.habit,
-                date: store.todayKey,
-                initialValue: item.currentValue
-            ) { newValue, explicitStatus in
-                withAnimation(reduceMotion ? nil : .spring(response: 0.40, dampingFraction: 0.84)) {
-                    store.updateProgress(
-                        habitId: item.habit.id,
-                        on: store.todayKey,
-                        value: newValue,
-                        status: explicitStatus
-                    )
+        .sheet(item: $activeSheet) { sheet in
+            switch sheet {
+            case .stepper(let item):
+                NumericStepperSheet(
+                    habit: item.habit,
+                    date: store.todayKey,
+                    initialValue: item.currentValue
+                ) { newValue, explicitStatus in
+                    withAnimation(reduceMotion ? nil : .spring(response: 0.40, dampingFraction: 0.84)) {
+                        store.updateProgress(
+                            habitId: item.habit.id,
+                            on: store.todayKey,
+                            value: newValue,
+                            status: explicitStatus
+                        )
+                    }
                 }
+                .presentationDetents([.height(415)])
+                .presentationDragIndicator(.visible)
+            case .edit(let habit):
+                HabitEditorSheet(habitToEdit: habit)
+                    .environment(store)
             }
-            .presentationDetents([.height(360)])
-            .presentationDragIndicator(.visible)
-        }
-        .sheet(item: $habitToEdit) { habit in
-            HabitEditorSheet(habitToEdit: habit)
-                .environment(store)
         }
         .onChange(of: deepLinkedHabitId, initial: true) { _, newId in
             guard let newId else { return }
-            if !summary.items.contains(where: { $0.habit.id == newId }) {
-                store.refreshFromDisk()
-            }
-            if let item = summary.items.first(where: { $0.habit.id == newId }) {
-                if item.habit.trackingType == .checkbox {
+            deepLinkedHabitId = nil
+            store.refreshFromDisk()
+            guard let item = summary.items.first(where: { $0.habit.id == newId }) else { return }
+            if item.habit.trackingType == .checkbox {
+                if !item.isCompleted {
                     withAnimation(reduceMotion ? nil : .spring(response: 0.36, dampingFraction: 0.82)) {
                         store.toggleCheckbox(habitId: item.habit.id, on: store.todayKey)
                     }
-                } else {
-                    stepperItem = item
+                }
+            } else {
+                activeSheet = nil
+                Task { @MainActor in
+                    activeSheet = .stepper(item)
                 }
             }
-            deepLinkedHabitId = nil
         }
     }
 
@@ -179,7 +193,7 @@ struct TodayView: View {
                     trackColor: Color.SecondaryBackground
                 )
 
-                Text("\(summary.percentageInt)%")
+                Text(L10n.formatPercent(summary.percentageInt, locale: locale))
                     .font(.app(.subheadline, weight: .bold))
                     .monospacedDigit()
                     .foregroundColor(Color.PrimaryText)
@@ -211,7 +225,7 @@ struct TodayView: View {
                     }
                     .contextMenu {
                         Button {
-                            habitToEdit = item.habit
+                            activeSheet = .edit(item.habit)
                         } label: {
                             Label("Edit Habit", systemImage: "pencil")
                         }
@@ -337,16 +351,16 @@ struct TodayView: View {
             }
         } else {
             HapticsManager.impact(.light)
-            stepperItem = item
+            activeSheet = .stepper(item)
         }
     }
 
     private func progressStatusCopy(done: Int, total: Int) -> String {
-        if total == 0 { return "No habits scheduled." }
-        if done == 0 { return "Tap any habit below to begin." }
-        if done == total { return "Every scheduled habit is complete." }
+        if total == 0 { return String(localized: "No habits scheduled.") }
+        if done == 0 { return String(localized: "Tap any habit below to begin.") }
+        if done == total { return String(localized: "Every scheduled habit is complete.") }
         let remaining = total - done
-        return "\(remaining) more \(remaining == 1 ? "habit" : "habits") to complete today."
+        return String(localized: "\(remaining) more habits to complete today.")
     }
 }
 
@@ -355,6 +369,7 @@ private struct TodayHabitRow: View {
     let onTap: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.locale) private var locale
 
     private var habitColor: Color {
         Color(hex: item.habit.colorHex)
@@ -376,7 +391,7 @@ private struct TodayHabitRow: View {
             parts.append(item.habit.unit)
         }
         if item.streak.currentStreak > 0 {
-            let unitSuffix = item.streak.unit == .weeks ? "w" : "d"
+            let unitSuffix = L10n.tr(item.streak.unit == .weeks ? "w" : "d")
             parts.append("\(item.streak.currentStreak)\(unitSuffix)")
         }
         return parts.joined(separator: " · ")
@@ -438,11 +453,14 @@ private struct TodayHabitRow: View {
     }
 
     private var accessibilityStatusText: String {
-        if isSkipped { return "Skipped" }
+        if isSkipped { return String(localized: "Skipped") }
         if isNumeric {
-            return "\(NumericStepperSheet.formatNumber(item.currentValue)) of \(NumericStepperSheet.formatNumber(item.habit.targetValue)) \(item.habit.unit)"
+            let current = NumericStepperSheet.formatNumber(item.currentValue)
+            let target = NumericStepperSheet.formatNumber(item.habit.targetValue)
+            return String(localized: "\(current) of \(target) \(item.habit.unit)")
+                .trimmingCharacters(in: .whitespaces)
         }
-        return item.isCompleted ? "Completed" : "Not completed"
+        return item.isCompleted ? String(localized: "Completed") : String(localized: "Not completed")
     }
 
     @ViewBuilder

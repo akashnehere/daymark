@@ -3,7 +3,7 @@ import DaymarkCore
 import Foundation
 import WidgetKit
 
-/// Transient 2-second highlight stored in App Group `UserDefaults` (inspired by `dimeApp` `QuickAddFeedback`).
+/// Transient 2-second highlight stored in App Group `UserDefaults` for responsive widget feedback.
 enum QuickCheckInFeedback {
     static let duration: TimeInterval = 2.0
 

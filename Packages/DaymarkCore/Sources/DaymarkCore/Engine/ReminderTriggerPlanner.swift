@@ -9,6 +9,7 @@ public struct ReminderTriggerSpec: Equatable, Sendable {
     public let minute: Int
     /// Foundation weekday (`1` = Sunday ... `7` = Saturday), or `nil` for daily repeat.
     public let foundationWeekday: Int?
+    public let isTimeSensitive: Bool
 
     public init(
         identifier: String,
@@ -17,7 +18,8 @@ public struct ReminderTriggerSpec: Equatable, Sendable {
         body: String,
         hour: Int,
         minute: Int,
-        foundationWeekday: Int?
+        foundationWeekday: Int?,
+        isTimeSensitive: Bool = false
     ) {
         self.identifier = identifier
         self.habitId = habitId
@@ -26,6 +28,7 @@ public struct ReminderTriggerSpec: Equatable, Sendable {
         self.hour = hour
         self.minute = minute
         self.foundationWeekday = foundationWeekday
+        self.isTimeSensitive = isTimeSensitive
     }
 }
 
@@ -59,7 +62,8 @@ public enum ReminderTriggerPlanner {
                             body: bodyText,
                             hour: hm.hour,
                             minute: hm.minute,
-                            foundationWeekday: foundationDay
+                            foundationWeekday: foundationDay,
+                            isTimeSensitive: reminder.isTimeSensitive
                         )
                     }
                 } else {
@@ -71,7 +75,8 @@ public enum ReminderTriggerPlanner {
                             body: bodyText,
                             hour: hm.hour,
                             minute: hm.minute,
-                            foundationWeekday: nil
+                            foundationWeekday: nil,
+                            isTimeSensitive: reminder.isTimeSensitive
                         )
                     ]
                 }
@@ -90,7 +95,8 @@ public enum ReminderTriggerPlanner {
                         body: bodyText,
                         hour: hm.hour,
                         minute: hm.minute,
-                        foundationWeekday: nil
+                        foundationWeekday: nil,
+                        isTimeSensitive: reminder.isTimeSensitive
                     )
                 }
             }

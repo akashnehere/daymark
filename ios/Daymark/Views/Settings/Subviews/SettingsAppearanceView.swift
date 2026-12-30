@@ -18,7 +18,7 @@ struct SettingsAppearanceView: View {
             VStack(spacing: 0) {
                 ForEach(AppThemeMode.allCases) { mode in
                     HStack {
-                        Text(mode.title)
+                        Text(LocalizedStringKey(mode.title))
                             .font(.app(.body, weight: .medium))
                             .foregroundColor(Color.PrimaryText)
 
@@ -85,7 +85,7 @@ struct SettingsFontView: View {
                             Text(option.displayName)
                                 .font(.app(.body, weight: .semibold, font: option))
                                 .foregroundColor(Color.PrimaryText)
-                            Text(option.subtitle)
+                            Text(LocalizedStringKey(option.subtitle))
                                 .font(.app(.caption, font: option))
                                 .foregroundColor(Color.SubtitleText)
                         }

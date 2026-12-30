@@ -37,6 +37,9 @@ struct SettingsView: View {
     @Environment(AppLockManager.self) private var appLock
     @ObservedObject private var reminderScheduler = ReminderScheduler.shared
 
+    @Environment(\.locale) private var locale
+    @Environment(\.openURL) private var openURL
+
     @Binding var path: NavigationPath
     var scrollToTopTrigger: Int = 0
     var onOpenCatalog: () -> Void
@@ -91,21 +94,17 @@ struct SettingsView: View {
         HapticIntensity(rawValue: hapticsRaw) ?? .subtle
     }
 
+    private var languageStatusLabel: String {
+        let code = Bundle.main.preferredLocalizations.first ?? "en"
+        return (locale.localizedString(forIdentifier: code) ?? locale.localizedString(forLanguageCode: code) ?? "English").localizedCapitalized
+    }
+
     private var weekStartLabel: String {
-        switch firstWeekday {
-        case 1: return "Sunday"
-        case 2: return "Monday"
-        case 3: return "Tuesday"
-        case 4: return "Wednesday"
-        case 5: return "Thursday"
-        case 6: return "Friday"
-        case 7: return "Saturday"
-        default: return "Monday"
-        }
+        L10n.foundationWeekdayFullName(firstWeekday, locale: locale)
     }
 
     private var authStatusLabel: String {
-        appLock.isEnabled ? appLock.gracePeriod.title : "Off"
+        appLock.isEnabled ? L10n.tr(appLock.gracePeriod.title) : String(localized: "Off")
     }
 
     private var activeRemindersCount: Int {
@@ -115,13 +114,13 @@ struct SettingsView: View {
     private var notificationStatusLabel: String {
         switch reminderScheduler.authorizationStatus {
         case .authorized, .provisional, .ephemeral:
-            return "\(activeRemindersCount) active"
+            return String(localized: "\(activeRemindersCount) active")
         case .denied:
-            return "Denied"
+            return String(localized: "Denied")
         case .notDetermined:
-            return "Off"
+            return String(localized: "Off")
         @unknown default:
-            return "Unknown"
+            return String(localized: "Unknown")
         }
     }
 
@@ -141,7 +140,7 @@ struct SettingsView: View {
                             icon: "checklist",
                             iconBg: Color(hex: "#5B8F00"),
                             title: "Manage Habits",
-                            trailing: "\(store.snapshot.habits.filter { $0.status == .active }.count) active"
+                            trailing: String(localized: "\(store.snapshot.habits.filter { $0.status == .active }.count) active")
                         ) {
                             onOpenCatalog()
                         }
@@ -163,7 +162,7 @@ struct SettingsView: View {
                             icon: "waveform",
                             iconBg: Color(hex: "#C56AF7"),
                             title: "Haptics",
-                            trailing: currentHaptics.title
+                            trailing: L10n.tr(currentHaptics.title)
                         )
 
                         divider
@@ -175,6 +174,19 @@ struct SettingsView: View {
                             title: "Authentication",
                             trailing: authStatusLabel
                         )
+
+                        divider
+
+                        settingsButtonRow(
+                            icon: "globe",
+                            iconBg: Color(hex: "#61C7FA"),
+                            title: "Language",
+                            trailing: languageStatusLabel
+                        ) {
+                            if let url = URL(string: UIApplication.openSettingsURLString) {
+                                openURL(url)
+                            }
+                        }
                     }
 
                     section("APPEARANCE & WIDGETS") {
@@ -183,7 +195,7 @@ struct SettingsView: View {
                             icon: "circle.righthalf.filled",
                             iconBg: Color(hex: "#6E7BF1"),
                             title: "Theme",
-                            trailing: themeMode.title
+                            trailing: L10n.tr(themeMode.title)
                         )
 
                         divider
@@ -232,7 +244,7 @@ struct SettingsView: View {
                                 icon: "arrow.triangle.2.circlepath.icloud.fill",
                                 iconBg: Color(hex: "#6E7BF1"),
                                 title: "Auto-Backup & Sync",
-                                trailing: SyncConfiguration.isCloudKitEnabled ? "iCloud" : "Local"
+                                trailing: SyncConfiguration.isCloudKitEnabled ? String(localized: "iCloud") : String(localized: "Local")
                             )
                         }
 
@@ -276,7 +288,7 @@ struct SettingsView: View {
                             icon: "wand.and.stars",
                             iconBg: Color(hex: "#C56AF7"),
                             title: "Load Sample Routine",
-                            trailing: "7 habits"
+                            trailing: String(localized: "\(7) habits")
                         ) {
                             store.loadSampleRoutine()
                         }
@@ -320,7 +332,7 @@ struct SettingsView: View {
             defaultFilename: "daymark-backup-\(store.todayKey.rawValue)"
         ) { result in
             if case .success = result {
-                Toasts.shared.showDone("Backup exported")
+                Toasts.shared.showDone(String(localized: "Backup exported"))
             }
         }
         .fileImporter(isPresented: $showImporter, allowedContentTypes: [.json]) { result in
@@ -353,17 +365,10 @@ struct SettingsView: View {
                 .buttonStyle(.plain)
             }
 
-            (
-                Text("made with ❤️ by ")
-                    .foregroundColor(Color.SubtitleText)
-                + Text("Akash")
-                    .foregroundColor(Color.PrimaryText)
-                    .fontWeight(.semibold)
-                + Text(" from 🇮🇳")
-                    .foregroundColor(Color.SubtitleText)
-            )
-            .font(.app(.footnote, weight: .medium))
-            .multilineTextAlignment(.center)
+            Text("made with ❤️ by \(Text("Akash").foregroundColor(Color.PrimaryText).fontWeight(.semibold)) from 🇮🇳")
+                .foregroundColor(Color.SubtitleText)
+                .font(.app(.footnote, weight: .medium))
+                .multilineTextAlignment(.center)
 
             VStack(spacing: 2) {
                 Text("BUILD YOUR EVERYDAY.")
@@ -374,6 +379,13 @@ struct SettingsView: View {
                 Text("Your daily habits and routines.")
                     .font(.app(.caption))
                     .foregroundColor(Color.SubtitleText)
+
+                Text("No servers, no tracking. Saved only on your device or private iCloud — inaccessible to the developer.")
+                    .font(.app(.caption2))
+                    .foregroundColor(Color.EvenLighterText)
+                    .multilineTextAlignment(.center)
+                    .padding(.top, 4)
+                    .padding(.horizontal, 12)
             }
             .padding(.top, 4)
         }
@@ -382,7 +394,7 @@ struct SettingsView: View {
         .padding(.bottom, 12)
     }
 
-    private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+    private func section<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(.app(.caption2, weight: .bold))
@@ -418,7 +430,7 @@ struct SettingsView: View {
         route: SettingsRoute,
         icon: String,
         iconBg: Color,
-        title: String,
+        title: LocalizedStringKey,
         titleColor: Color = Color.PrimaryText,
         trailing: String?
     ) -> some View {
@@ -431,7 +443,7 @@ struct SettingsView: View {
     private func settingsButtonRow(
         icon: String,
         iconBg: Color,
-        title: String,
+        title: LocalizedStringKey,
         titleColor: Color = Color.PrimaryText,
         trailing: String?,
         action: @escaping () -> Void
@@ -445,7 +457,7 @@ struct SettingsView: View {
     private func rowBody(
         icon: String,
         iconBg: Color,
-        title: String,
+        title: LocalizedStringKey,
         titleColor: Color,
         trailing: String?
     ) -> some View {
@@ -475,7 +487,7 @@ struct SettingsView: View {
             exportDocument = BackupDocument(data: data)
             showExporter = true
         } catch {
-            Toasts.shared.showProblem("Export failed")
+            Toasts.shared.showProblem(String(localized: "Export failed"))
         }
     }
 
@@ -487,7 +499,7 @@ struct SettingsView: View {
             let data = try Data(contentsOf: url)
             try store.importBackupData(data)
         } catch {
-            Toasts.shared.showProblem("Invalid backup file")
+            Toasts.shared.showProblem(String(localized: "Invalid backup file"))
         }
     }
 }

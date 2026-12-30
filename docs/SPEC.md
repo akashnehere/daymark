@@ -12,7 +12,7 @@ DAYMARK is built **exclusively for iOS (iOS 17.0+, with iOS 18+ Control Center /
 - **Instant tactile responsiveness:** Native `SF Pro Rounded` typography, `UIScreen` safe areas, native haptics, Face ID lock, and continuous-corner SwiftUI surfaces.
 - **Deep OS integration:** Interactive Home Screen widgets (even when the app is terminated), Lock Screen gauges, Control Center / Action Button triggers (`ControlWidget`), and deterministic `UNUserNotificationCenter` reminders.
 
-For visual conventions and Swift patterns adapted from `dimeApp`, see [CODING_GUIDELINES.md](./CODING_GUIDELINES.md).
+For visual conventions and Swift patterns tailored for DayMark, see [CODING_GUIDELINES.md](./CODING_GUIDELINES.md).
 
 ---
 
@@ -32,7 +32,7 @@ For visual conventions and Swift patterns adapted from `dimeApp`, see [CODING_GU
 - **Accent (`AccentLime` `#C4F36B`):** Completion rings, active checkmarks, positive consistency indicators, and heatmaps.
 - **Typography:** `SF Pro Rounded` default (`Font.app(_:weight:)` stored in App Group `UserDefaults` so app and widgets stay visually unified), with `.monospacedDigit()` on all percentages, streaks, and targets.
 
-### Signature UI Components (Inspired by `dimeApp`)
+### Signature UI Components (Core UI Components)
 1. **Floating Custom Tab Bar + Central `+` Capsule (`CustomTabBar`):**
    - 4 primary destinations (**Today**, **Insights**, **History**, **Settings**) flanking a central floating capsule `+` button (`65×38`, `glassBackground(in: Capsule())`).
    - Tap `+`: opens New Habit sheet (or Quick Check-In picker).

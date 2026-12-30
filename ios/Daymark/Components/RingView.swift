@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Progress ring adapted from `dimeApp/Views/Shapes/Ring.swift`.
+/// Animated circular progress ring with completion pulse.
 struct RingView: View {
     var percent: Double
     var lineWidth: CGFloat

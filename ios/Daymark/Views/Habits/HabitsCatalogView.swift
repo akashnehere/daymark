@@ -79,7 +79,7 @@ struct HabitsCatalogView: View {
                     Text(habit.name)
                         .font(.app(.body, weight: .semibold))
                         .foregroundColor(Color.PrimaryText)
-                    Text(habit.trackingType.rawValue.capitalized)
+                    Text(LocalizedStringKey(habit.trackingType.rawValue.capitalized))
                         .font(.app(.caption))
                         .foregroundColor(Color.SubtitleText)
                 }
@@ -87,7 +87,7 @@ struct HabitsCatalogView: View {
                 Spacer()
 
                 if habit.status != .active {
-                    Text(habit.status.rawValue.capitalized)
+                    Text(LocalizedStringKey(habit.status.rawValue.capitalized))
                         .font(.app(.caption2, weight: .bold))
                         .foregroundColor(Color.SubtitleText)
                         .padding(.horizontal, 8)

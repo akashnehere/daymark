@@ -299,4 +299,43 @@ struct HabitRepositoryAndBackupTests {
         let logs = try repo.fetchLogs()
         #expect(logs.contains { $0.habitId == workout.id })
     }
+
+    @Test("HabitUnitCatalog, defaultIncrement, and isTimeSensitive persist across v4 schema and JSON backups")
+    func defaultIncrementAndTimeSensitiveRoundTrip() throws {
+        #expect(HabitUnitCatalog.isNumericPreset("ml"))
+        #expect(HabitUnitCatalog.isNumericPreset("L"))
+        #expect(!HabitUnitCatalog.isNumericPreset("cups"))
+
+        let repo = try HabitRepository(inMemory: true)
+        let water = Habit(
+            name: "Drink water",
+            trackingType: .numeric,
+            targetValue: 2000,
+            defaultIncrement: 300,
+            unit: "ml"
+        )
+        #expect(water.resolvedDefaultIncrement == 300)
+        #expect(water.quickIncrementOptions == [300, 600, 1200])
+
+        let reminder = Reminder(
+            habitId: water.id,
+            mode: .interval,
+            intervalMinutes: 45,
+            windowStart: "08:00",
+            windowEnd: "20:00",
+            enabled: true,
+            isTimeSensitive: true
+        )
+        try repo.upsertHabit(water, schedule: HabitSchedule(habitId: water.id), reminder: reminder)
+
+        let data = try BackupCodec.encode(try repo.exportBackup())
+        let decoded = try BackupCodec.decodeAndValidate(data)
+        #expect(decoded.habits.first?.defaultIncrement == 300)
+        #expect(decoded.reminders.first?.isTimeSensitive == true)
+
+        let specs = ReminderTriggerPlanner.planTriggers(
+            for: [(water, HabitSchedule(habitId: water.id), reminder)]
+        )
+        #expect(specs.allSatisfy { $0.isTimeSensitive })
+    }
 }

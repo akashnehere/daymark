@@ -16,7 +16,7 @@ struct ToastMessage: Equatable {
     }
 }
 
-/// Centralized non-blocking top capsule toast manager inspired by `dimeApp/Components/Toolbar/Toast.swift`.
+/// Centralized non-blocking top capsule toast manager.
 @MainActor
 final class Toasts: ObservableObject {
     static let shared = Toasts()

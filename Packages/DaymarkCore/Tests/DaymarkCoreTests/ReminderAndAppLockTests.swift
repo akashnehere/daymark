@@ -118,4 +118,48 @@ struct ReminderAndAppLockTests {
             now: bg.addingTimeInterval(300)
         ) == true)
     }
+
+    @Test("HabitQuickRecorder parses amounts and applies notification quick-record mutations")
+    func quickRecorderMutationsAndParsing() throws {
+        #expect(HabitQuickRecorder.parsePositiveAmount("0.5") == 0.5)
+        #expect(HabitQuickRecorder.parsePositiveAmount("+250") == 250)
+        #expect(HabitQuickRecorder.parsePositiveAmount(" 1,25 ") == 1.25)
+        #expect(HabitQuickRecorder.parsePositiveAmount("0") == nil)
+        #expect(HabitQuickRecorder.parsePositiveAmount("-5") == nil)
+        #expect(HabitQuickRecorder.parsePositiveAmount("abc") == nil)
+
+        let repo = try HabitRepository(inMemory: true)
+        let water = Habit(
+            name: "Drink Water",
+            trackingType: .numeric,
+            targetValue: 3.0,
+            defaultIncrement: 0.5,
+            unit: "L",
+            colorHex: "#279AF4",
+            symbolName: "drop.fill"
+        )
+        try repo.upsertHabit(water, schedule: HabitSchedule(habitId: water.id))
+        let today = try #require(LocalDateKey(year: 2026, month: 12, day: 16))
+
+        let first = try HabitQuickRecorder.perform(.addDefault, habitId: water.id, date: today, repository: repo)
+        #expect(first?.log.value == 0.5)
+        #expect(first?.log.status == .partial)
+
+        let custom = try HabitQuickRecorder.perform(.addAmount(1.75), habitId: water.id, date: today, repository: repo)
+        #expect(custom?.log.value == 2.25)
+        #expect(custom?.log.status == .partial)
+
+        let skipped = try HabitQuickRecorder.perform(.skipToday, habitId: water.id, date: today, repository: repo)
+        #expect(skipped?.log.status == .skipped)
+        #expect(skipped?.log.value == 0)
+
+        // Adding after skipped starts fresh from 0 rather than carrying stale partial value
+        let afterSkip = try HabitQuickRecorder.perform(.addAmount(3.0), habitId: water.id, date: today, repository: repo)
+        #expect(afterSkip?.log.value == 3.0)
+        #expect(afterSkip?.log.status == .completed)
+
+        let reset = try HabitQuickRecorder.perform(.resetToday, habitId: water.id, date: today, repository: repo)
+        #expect(reset?.log.value == 0)
+        #expect(reset?.log.status == .pending)
+    }
 }

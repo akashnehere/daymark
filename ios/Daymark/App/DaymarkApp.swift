@@ -11,6 +11,11 @@ struct DaymarkApp: App {
 
     @Environment(\.scenePhase) private var scenePhase
 
+    init() {
+        // Ensure UNUserNotificationCenter delegate and notification action categories register before cold-launch routing.
+        _ = ReminderScheduler.shared
+    }
+
     @AppStorage(
         AppGroupConfig.DefaultsKey.colourScheme,
         store: AppGroupConfig.sharedDefaults
@@ -33,6 +38,7 @@ struct DaymarkApp: App {
                 if appLock.isLocked {
                     AppLockView(
                         biometryLabel: appLock.biometryLabel,
+                        isFaceID: appLock.isFaceID,
                         errorMessage: appLock.authError
                     ) {
                         Task { await appLock.authenticate() }
@@ -46,6 +52,9 @@ struct DaymarkApp: App {
                 ReminderScheduler.shared.onOpenHabit = { habitId in
                     currentTab = .today
                     deepLinkedHabitId = habitId
+                }
+                ReminderScheduler.shared.onDidMutateFromNotification = {
+                    store.refreshFromDisk()
                 }
                 Task { await ReminderScheduler.shared.refreshAuthorizationStatus() }
             }

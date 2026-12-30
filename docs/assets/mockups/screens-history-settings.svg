@@ -2,7 +2,7 @@
   <rect width="840" height="860" fill="#0D0F13"/>
 
   <text x="220" y="34" fill="#9CA3AF" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="1.2">04 · HISTORY &amp; RETROACTIVE EDIT</text>
-  <text x="620" y="34" fill="#9CA3AF" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="1.2">05 · SETTINGS (DIME-INSPIRED) + TOAST</text>
+  <text x="620" y="34" fill="#9CA3AF" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="1.2">05 · SETTINGS + TOAST</text>
 
   <!-- ==================== PHONE 4: HISTORY ==================== -->
   <g transform="translate(40, 52)">
@@ -107,7 +107,7 @@
     <rect x="128" y="22" width="104" height="28" rx="14" fill="#000000" stroke="#1F222A" stroke-width="1"/>
     <text x="38" y="40" fill="#F5F7FA" font-size="13" font-weight="600">9:41</text>
 
-    <!-- Floating Top ToastCapsule (Dime signature) -->
+    <!-- Floating Top ToastCapsule (Minimal capsule) -->
     <rect x="78" y="58" width="204" height="34" rx="17" fill="#24272D" stroke="#383C47" stroke-width="1"/>
     <circle cx="98" cy="75" r="7" fill="#C4F36B"/>
     <path d="M95 75 L97.5 77.5 L101.5 73" fill="none" stroke="#08090B" stroke-width="1.6" stroke-linecap="round"/>

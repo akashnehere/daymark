@@ -42,8 +42,8 @@ enum WhatsNew {
             ),
             WhatsNewFeature(
                 icon: "lock.shield.fill",
-                title: "Private & Local-First",
-                subtitle: "Face ID lock, local SQLite storage, automatic snapshots, and portable JSON backups."
+                title: "Zero-Server Privacy",
+                subtitle: "No servers or developer access. Everything stays strictly on your device or in your private iCloud."
             )
         ])
     ]
@@ -217,11 +217,11 @@ struct WhatsNewSheet: View {
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(feature.title)
+                Text(LocalizedStringKey(feature.title))
                     .font(.app(.headline, weight: .semibold))
                     .foregroundColor(Color.PrimaryText)
 
-                Text(feature.subtitle)
+                Text(LocalizedStringKey(feature.subtitle))
                     .font(.app(.subheadline))
                     .foregroundColor(Color.SubtitleText)
                     .fixedSize(horizontal: false, vertical: true)

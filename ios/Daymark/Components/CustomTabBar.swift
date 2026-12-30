@@ -28,7 +28,7 @@ enum DaymarkTab: String, CaseIterable, Identifiable {
     }
 }
 
-/// Floating 4-tab bar with central `+` capsule inspired by `dimeApp/Views/CustomTabBar.swift`.
+/// Floating 4-tab bar with central `+` capsule button.
 struct CustomTabBar: View {
     @Binding var currentTab: DaymarkTab
     var onTapPlus: () -> Void
@@ -110,7 +110,7 @@ struct CustomTabBar: View {
                     .symbolEffect(.bounce.down, value: isSelected)
                     .frame(height: 22)
 
-                Text(tab.rawValue)
+                Text(LocalizedStringKey(tab.rawValue))
                     .font(.app(size: 10.5, weight: isSelected ? .bold : .medium, font: AppFont(rawValue: appFontRaw) ?? .sfProRounded))
                     .foregroundColor(isSelected ? Color.PrimaryText : Color.EvenLighterText)
                     .lineLimit(1)
@@ -133,7 +133,7 @@ struct CustomTabBar: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(tab.rawValue)
+        .accessibilityLabel(LocalizedStringKey(tab.rawValue))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

@@ -17,12 +17,12 @@ struct TodayHabitsWidget: Widget {
 }
 
 struct TodayHabitsWidgetView: View {
+    @Environment(\.locale) private var locale
     let entry: DaymarkWidgetEntry
 
     private var shortDateHeader: String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "EEE d MMM"
-        return "TODAY · " + formatter.string(from: entry.dateKey.startOfDay()).uppercased()
+        let formatted = L10n.formattedDate(entry.dateKey.startOfDay(), template: "EEEdMMM", locale: locale).uppercased(with: locale)
+        return String(localized: "TODAY · \(formatted)")
     }
 
     var body: some View {
@@ -35,7 +35,7 @@ struct TodayHabitsWidgetView: View {
 
                 Spacer()
 
-                Text("\(entry.percentage)%")
+                Text(L10n.formatPercent(entry.percentage, locale: locale))
                     .font(.app(size: 12, weight: .bold))
                     .monospacedDigit()
                     .foregroundColor(Color.AccentLimeText)

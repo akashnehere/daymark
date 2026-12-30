@@ -1,6 +1,6 @@
 # DAYMARK — Structural Wireframes
 
-Low-fidelity structural blueprints combining **ChatGPT's DAYMARK screen layout** with **`dimeApp`'s floating tab bar, top toast band, continuous-corner cards, and grouped settings**.
+Low-fidelity structural blueprints combining **ChatGPT's DAYMARK screen layout** with **floating tab bar, top toast band, continuous-corner cards, and grouped settings**.
 
 > All interactive rows maintain a minimum `44pt` hit target. All cards use `RoundedRectangle(cornerRadius: R, style: .continuous)`.
 
@@ -46,7 +46,7 @@ Low-fidelity structural blueprints combining **ChatGPT's DAYMARK screen layout**
 |  +------------------------------------+  |
 |                                          |
 |~~~~~~ LinearGradient Scrim Fade ~~~~~~~~~|  <- Fades scroll content into PrimaryBackground (#000000)
-|  [Today]  [Insights]  ( + )  [Hist] [Set]|  <- dimeApp CustomTabBar + 65x38 glass + capsule
+|  [Today]  [Insights]  ( + )  [Hist] [Set]|  <- native iOS patterns CustomTabBar + 65x38 glass + capsule
 +------------------------------------------+
 |         [Home Indicator Safe Area]       |
 +------------------------------------------+
@@ -112,7 +112,7 @@ Low-fidelity structural blueprints combining **ChatGPT's DAYMARK screen layout**
 |  Insights.              [ 7D | 30D | All]|  <- Title + segmented period pill
 +------------------------------------------+
 |  +-----------------+ +-----------------+ |
-|  | [Icon] 7D RATE  | | [Icon] STREAK   | |  <- dimeApp InsightsSummaryBlockView (12pt radius)
+|  | [Icon] 7D RATE  | | [Icon] STREAK   | |  <- native iOS patterns InsightsSummaryBlockView (12pt radius)
 |  |        82%      | |        12 days  | |     TertiaryBackground (#16181D) + Outline
 |  +-----------------+ +-----------------+ |
 |                                          |
@@ -173,7 +173,7 @@ Low-fidelity structural blueprints combining **ChatGPT's DAYMARK screen layout**
 
 ---
 
-## 5. Settings Screen (`SettingsView` — `dimeApp` Grouped Style)
+## 5. Settings Screen (`SettingsView` — Grouped Settings Style)
 
 ```text
 +------------------------------------------+

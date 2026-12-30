@@ -115,7 +115,7 @@ public struct DailyProgressSnapshot: Equatable, Sendable {
   - `updateProgress(habitId: UUID, on date: LocalDateKey, value: Double, status: LogStatus?)` — persists numeric/duration progress, fires toast `.done("Target reached")` on completion transition, reloads widgets.
   - `saveHabit(...)` / `pauseHabit(...)` / `deleteHabit(...)` — persists + calls `ReminderScheduler.sync(for:)` + reloads widgets.
 
-### 2.2 Dime-Inspired UI Components (`Components/` & `Utilities/`)
+### 2.2 Core UI Components (`Components/` & `Utilities/`)
 - **`Color+Daymark.swift`:** `Color(hex:)`, `toHex()`, semantic colors (`PrimaryBackground`, `SecondaryBackground`, `TertiaryBackground`, `Outline`, `PrimaryText`, `SubtitleText`, `EvenLighterText`, `AccentLime`, `AlertRed`, `WarningAmber`), and `habitColorArray` + `nextHabitColour(used:)`.
 - **`Font+App.swift`:** `AppFont` enum backed by App Group `UserDefaults`, `Font.app(_ style:weight:)` and `Font.app(size:weight:)`.
 - **`View+Extensions.swift`:** `glassBackground(in:tint:interactive:fallback:)`, `tabHeader`, `bottomBar`, `tabBarClearance()`, `diagnosedSheet(...)`.
@@ -123,7 +123,7 @@ public struct DailyProgressSnapshot: Equatable, Sendable {
   - 4 tab buttons (`Today`, `Insights`, `History`, `Settings`) + center `65×38` `+` capsule with `glassBackground` + `LongPressGesture(minimumDuration: 0.35)` popover (`New Habit`, `Quick Log`).
 - **`ToastWindow.swift`:** `Toasts.shared` + `ToastCapsule` floating at the top safe-area inset.
 - **`RingView.swift`:** Animated circular progress ring (`lineCap: .round`, `-90°` rotation).
-- **`NumericStepperSheet.swift`:** Compact sheet (`presentationDetents([.height(340)])`) showing current progress vs. target, quick increment chips (`+1`, `+5`, `+15`, or unit-tuned increments like `+250 ml` / `+10 min`), custom numeric keypad (`dimeApp` `NumberPad` inspiration), and `Mark Complete` primary button in `AccentLime`.
+- **`NumericStepperSheet.swift`:** Compact sheet (`presentationDetents([.height(340)])`) showing current progress vs. target, quick increment chips (`+1`, `+5`, `+15`, or unit-tuned increments like `+250 ml` / `+10 min`), custom numeric keypad (inline quick-step controls), and `Mark Complete` primary button in `AccentLime`.
 
 ### 2.3 `InsightsView` Performance Pattern
 - Uses `struct InsightsDashboardKey: Equatable { let timeframe: InsightsTimeframe; let firstWeekday: Int; let dataVersion: Int }` + `.task(id: dashboardKey)` with a `200ms` debounce sleep before computing `AnalyticsEngine` summaries off the main render pass.

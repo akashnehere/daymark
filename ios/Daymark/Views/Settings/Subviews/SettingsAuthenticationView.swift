@@ -30,7 +30,7 @@ struct SettingsAuthenticationView: View {
                     VStack(spacing: 0) {
                         ForEach(AppLockGracePeriod.allCases) { period in
                             HStack {
-                                Text(period.title)
+                                Text(LocalizedStringKey(period.title))
                                     .font(.app(.body, weight: .medium))
                                     .foregroundColor(Color.PrimaryText)
 

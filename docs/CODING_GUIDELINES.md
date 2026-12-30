@@ -1,13 +1,13 @@
 # DAYMARK — Coding Guidelines & UI Conventions
 
-> Adapted for **DAYMARK** (100% native iOS in Swift / SwiftUI) from the architectural, styling, and testing patterns in `dimeApp` (`rafsoh/dimeApp`).
+> Adapted for **DAYMARK** (100% native iOS in Swift / SwiftUI) from the architectural, styling, and testing patterns in native iOS patterns .
 
 ---
 
 ## 1. Visual Design System & Color Tokens
 
 ### Semantic Color Palette (OLED Dark Primary)
-Define all semantic colors in `Assets.xcassets/Colors/` with explicit Dark (OLED) and Light appearances, accessed via `Color.<Token>` static properties (matching `dimeApp/Utilities/Color.swift`):
+Define all semantic colors in `Assets.xcassets/Colors/` with explicit Dark (OLED) and Light appearances, accessed via `Color.<Token>` static properties (matching `Color+Daymark.swift`):
 
 | Token | Dark (OLED) | Light (Optional) | Role |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Define all semantic colors in `Assets.xcassets/Colors/` with explicit Dark (OLED
 
 ## 2. Typography (`Font.app` Pattern)
 
-Follow `dimeApp/Utilities/FontExtension.swift`:
+Follow `Font+App.swift`:
 - Store the user's font choice (`AppFont` enum: `.sfProRounded` default, `.sfPro`, optional bundled accessible/display fonts) in the **shared App Group `UserDefaults`** (`suiteName: "group.<bundle-id>.daymark"`) so the main app and WidgetKit extension render identical typography.
 - Never scatter raw `.font(.system(...))` calls across feature views. Use centralized helpers:
   - `Font.app(_ style: Font.TextStyle, weight: Font.Weight? = nil)` — Dynamic Type–scaled text.
